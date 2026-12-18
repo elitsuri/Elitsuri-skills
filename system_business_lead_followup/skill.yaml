@@ -1,0 +1,5 @@
+name: system_business_lead_followup
+title: System Business Lead Follow-up
+description: Handle System Business outreach replies and silent leads with verified facts, timed follow-ups and a hard stop, for business and student tracks.
+category: "Work and knowledge"
+include_in_prompt: true

@@ -1,0 +1,17 @@
+# Elitsuri Skills
+
+A monorepo of agent skills. Each skill lives in its own folder with its
+own README, protocol docs, templates, scripts and tests.
+
+## Skills
+
+- `system_business_lead_followup` — lead follow-up protocol: verified
+  replies, timed follow-ups and a hard stop, for business and student tracks.
+- `social_publishing_recurring_limits` — one shared daily publishing
+  budget per social account, with a cross-job stop after a daily limit
+  or disconnection.
+- `leumi_trade_portfolio_research` — US-stock portfolio research with
+  concentration checks, earnings homework, commission-aware sizing and a
+  hard approval gate before any trade.
+- `home_appliance_warranty_service` — appliance receipts, warranty
+  expiry tracking and routing faults only to the authorized provider.

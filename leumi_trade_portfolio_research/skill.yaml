@@ -1,0 +1,5 @@
+name: leumi_trade_portfolio_research
+title: Leumi Trade Portfolio Research
+description: Review a US-stock portfolio in Leumi Trade with verified snapshots, concentration and earnings homework, commission-aware trade sizing, and a hard user-approval gate before any buy or sell.
+category: "Work and knowledge"
+include_in_prompt: true

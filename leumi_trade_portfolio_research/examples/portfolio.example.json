@@ -1,0 +1,1 @@
+{"as_of":"2026-01-01T10:00:00+02:00","currency":"ILS","free_cash":0,"note":"Fictional example only. Replace with a dated user snapshot before real use.","positions":[{"pnl_pct":-2.0,"ticker":"AAA","value":6000},{"pnl_pct":5.0,"ticker":"BBB","value":3000},{"pnl_pct":-30.0,"ticker":"CCC","value":800},{"pnl_pct":-60.0,"ticker":"DDD","value":200}]}

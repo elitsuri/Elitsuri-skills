@@ -1,0 +1,5 @@
+name: home_appliance_warranty_service
+title: Home Appliance Warranty & Service
+description: Track home appliances, receipts and warranty expiry, route faults only to the authorized service provider, and prepare service calls without voiding coverage.
+category: "Home and life"
+include_in_prompt: true

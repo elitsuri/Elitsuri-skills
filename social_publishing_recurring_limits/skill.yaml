@@ -1,0 +1,11 @@
+name: social_publishing_recurring_limits
+title: Recurring Social Publishing Limits
+description: Keep recurring or high frequency social publishing inside one shared daily account budget, with a cross job stop after a daily limit or disconnection.
+category: Media
+include_in_prompt: true
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: active

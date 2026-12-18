@@ -1,0 +1,26 @@
+{
+  "leads": [
+    {
+      "id": "demo-salon",
+      "track": "business",
+      "account": "@demo_salon",
+      "first_message_at": "2026-12-18T10:00:00+02:00",
+      "last_message_at": "2026-12-18T10:00:00+02:00",
+      "followups_sent": 0,
+      "replied": false,
+      "stopped": false,
+      "events": [{"at": "2026-12-18T10:00:00+02:00", "kind": "first_message"}]
+    },
+    {
+      "id": "demo-student",
+      "track": "student",
+      "account": "@demo_student",
+      "first_message_at": "2026-12-18T11:00:00+02:00",
+      "last_message_at": "2026-12-18T11:00:00+02:00",
+      "followups_sent": 0,
+      "replied": false,
+      "stopped": false,
+      "events": [{"at": "2026-12-18T11:00:00+02:00", "kind": "first_message"}]
+    }
+  ]
+}
