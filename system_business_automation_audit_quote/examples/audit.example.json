@@ -1,0 +1,8 @@
+[
+  {"name": "דוגמה מומצאת: מעקב אחרי לידים שלא נענו", "frequency_per_month": 80, "minutes_each": 6,
+   "hourly_cost_ils": 60, "error_rate": 0.25, "pain_multiplier": 1, "readiness": "high",
+   "setup_cost_ils": 900, "monthly_maintenance_ils": 150, "monthly_tool_cost_ils": 50},
+  {"name": "דוגמה מומצאת: סידור קבצים ידני פעם בחודש", "frequency_per_month": 1, "minutes_each": 30,
+   "hourly_cost_ils": 60, "error_rate": 0, "pain_multiplier": 0, "readiness": "high",
+   "setup_cost_ils": 1200, "monthly_maintenance_ils": 100, "monthly_tool_cost_ils": 0}
+]

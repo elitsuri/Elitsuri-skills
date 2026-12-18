@@ -15,3 +15,5 @@ own README, protocol docs, templates, scripts and tests.
   hard approval gate before any trade.
 - `home_appliance_warranty_service` — appliance receipts, warranty
   expiry tracking and routing faults only to the authorized provider.
+- `system_business_automation_audit_quote` — scored automation audit,
+  conservative ROI range and tiered Hebrew proposal for business clients.
