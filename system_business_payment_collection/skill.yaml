@@ -1,0 +1,5 @@
+name: system_business_payment_collection
+title: System Business Payment Collection
+description: Track payment requests for business projects and tutoring packages, prepare polite graded Hebrew reminders with anti-spam gaps, freeze on dispute or cancellation, and measure money actually collected — no invented fees, interest or legal threats, and nothing sent without human approval.
+category: "Work and knowledge"
+include_in_prompt: true

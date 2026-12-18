@@ -28,3 +28,7 @@ own README, protocol docs, templates, scripts and tests.
 - `system_business_automation_watchdog` — watch live client automations
   after go-live: silent-failure detection, P1-P4 triage, plain-Hebrew
   alerts, no auto-retry of irreversible actions, honest monthly report.
+- `system_business_payment_collection` — after the sale: track payment
+  requests, prepare polite graded Hebrew reminders with anti-spam gaps,
+  freeze on dispute or cancellation, measure money actually collected
+  against the monthly target, with no invented fees or legal threats.
