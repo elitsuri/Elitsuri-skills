@@ -22,3 +22,6 @@ own README, protocol docs, templates, scripts and tests.
 - `system_business_client_delivery` — deliver a sold project end to end:
   frozen scope, secure access without passwords, QA/UAT gates before
   go-live, handover and a defined support window.
+- `hebrew_reel_hook_lab` — one pain, one proof, one CTA: testable Hebrew
+  Reel hooks scored before filming, measured by qualified leads per
+  1,000 views, with an A/B judge that refuses small-sample winners.
