@@ -19,3 +19,6 @@ own README, protocol docs, templates, scripts and tests.
   conservative ROI range and tiered Hebrew proposal for business clients.
 - `student_tutoring_diagnostic_plan` — Diagnoses a student's knowledge gaps
   and builds a personalized tutoring, practice, and progress-tracking plan.
+- `system_business_client_delivery` — deliver a sold project end to end:
+  frozen scope, secure access without passwords, QA/UAT gates before
+  go-live, handover and a defined support window.

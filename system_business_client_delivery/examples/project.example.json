@@ -1,0 +1,84 @@
+{
+  "client_label": "Example Clinic (fictional)",
+  "deliverable": "Appointment-reminder automation with a daily summary",
+  "gates": {
+    "access_revocation_planned": true,
+    "backup_ready": false,
+    "deposit_paid": true,
+    "final_payment_terms_clear": true,
+    "handover_docs": false,
+    "rollback_plan": false,
+    "scope_approved": true,
+    "secure_access": true,
+    "support_window_defined": true,
+    "test_data_only_until_uat": true,
+    "training_done": false,
+    "uat_signed": false
+  },
+  "milestones": [
+    {
+      "due": "2026-01-05",
+      "id": "kickoff",
+      "owner": "client",
+      "stage": "kickoff",
+      "status": "done",
+      "title": "Scope page approved"
+    },
+    {
+      "due": "2026-01-07",
+      "id": "access",
+      "owner": "client",
+      "stage": "access",
+      "status": "done",
+      "title": "Dedicated API user created (no password shared)"
+    },
+    {
+      "due": "2026-01-14",
+      "id": "build-v1",
+      "owner": "us",
+      "stage": "build",
+      "status": "pending",
+      "title": "Reminder flow v1 on sample data"
+    },
+    {
+      "due": "2026-01-16",
+      "id": "qa",
+      "owner": "us",
+      "stage": "internal_qa",
+      "status": "pending",
+      "title": "QA: empty, duplicate, wrong input, service down"
+    },
+    {
+      "due": "2026-01-20",
+      "id": "uat",
+      "owner": "client",
+      "stage": "client_uat",
+      "status": "pending",
+      "title": "Client acceptance checklist signed"
+    },
+    {
+      "due": "2026-01-22",
+      "id": "launch",
+      "owner": "us",
+      "stage": "go_live",
+      "status": "pending",
+      "title": "Go-live in a quiet window, first runs watched"
+    },
+    {
+      "due": "2026-01-26",
+      "id": "handover",
+      "owner": "us",
+      "stage": "handover",
+      "status": "pending",
+      "title": "Handover pack + training call"
+    },
+    {
+      "due": "2026-02-22",
+      "id": "support-end",
+      "owner": "us",
+      "stage": "support",
+      "status": "pending",
+      "title": "Support window ends; care plan offered"
+    }
+  ]
+}
