@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lead-desk"
+version = "0.1.0"
+description = "LeadDesk — ניהול לידים מקומי בפייתון (stdlib בלבד)"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+lead-desk = "lead_desk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
