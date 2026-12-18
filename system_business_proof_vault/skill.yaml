@@ -1,0 +1,5 @@
+name: system_business_proof_vault
+title: System Business Proof Vault
+description: Turn finished work into publishable proof only with written consent, verified metrics with source and period, exact-approved quotes and anonymization review — fail-closed gate, no fabricated results, revocation removes everywhere.
+category: "Work and knowledge"
+include_in_prompt: true

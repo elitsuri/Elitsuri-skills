@@ -1,0 +1,40 @@
+{
+  "alias": "מרפאת שיניים לדוגמה",
+  "anonymization": {
+    "identifiers_removed": true,
+    "reviewed": true
+  },
+  "claims": [
+    "מענה ראשוני מהיר יותר לפניות חדשות, לפי נתוני הלקוח בתקופה שנמדדה"
+  ],
+  "consent": {
+    "channels": [
+      "instagram",
+      "landing",
+      "proposal"
+    ],
+    "date": "2026-12-01",
+    "expires": "2027-12-01",
+    "name_use": "anonymous",
+    "status": "written",
+    "evidence_ref": "consent/proof-001 (fictional example)"
+  },
+  "id": "proof-001",
+  "metrics": [
+    {
+      "after": 15,
+      "before": 240,
+      "label": "זמן מענה ראשוני לפנייה (דקות, חציון)",
+      "period": "2026-11-01..2026-11-30 מול 2026-10-01..2026-10-31",
+      "source": "גיליון מעקב הפניות של הלקוח, ייצוא מאומת מולו",
+      "unit": "minutes"
+    }
+  ],
+  "quote": {
+    "approved_text_exact": true,
+    "text": "הפניות כבר לא נופלות בין הכיסאות. כל פנייה מתועדת ומקבלת מענה ראשוני מהר."
+  },
+  "track": "business",
+  "work_summary": "אוטומציית מענה ראשוני לפניות חדשות ותיאום תור ראשון, עם תיעוד כל פנייה בגיליון מעקב.",
+  "published_log": []
+}

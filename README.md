@@ -39,3 +39,7 @@ own README, protocol docs, templates, scripts and tests.
 - `system_business_demo_builder` — one verified pain, one labeled
   fake-data demo: readiness gate, three-minute walkthrough, expiry and
   cleanup, no real data and no promised results.
+- `system_business_proof_vault` — finished work becomes publishable
+  proof only with written consent, verified metrics (source + period),
+  exact-approved quotes and anonymization review; fail-closed gate,
+  consent expiry and total removal on revocation.
