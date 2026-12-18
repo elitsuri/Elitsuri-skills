@@ -32,3 +32,7 @@ own README, protocol docs, templates, scripts and tests.
   requests, prepare polite graded Hebrew reminders with anti-spam gaps,
   freeze on dispute or cancellation, measure money actually collected
   against the monthly target, with no invented fees or legal threats.
+- `anonymous_brand_privacy_shield` — mandatory pre-publish gate for an
+  anonymous brand: scan text, filenames, links and metadata against a
+  private local rules list, block identity leaks, report in Hebrew
+  without printing the sensitive value, fail-closed.

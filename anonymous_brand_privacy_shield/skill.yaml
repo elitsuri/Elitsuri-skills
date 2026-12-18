@@ -1,0 +1,5 @@
+name: anonymous_brand_privacy_shield
+title: Anonymous Brand Privacy Shield
+description: Mandatory pre-publish gate for an anonymous brand — scan text, filenames, links and file metadata against a private local rules list, block identity leaks, and report in Hebrew without ever printing the sensitive value; fail-closed, with a human visual checklist for what the tool cannot see.
+category: "Work and knowledge"
+include_in_prompt: true

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+# Private rules and raw material must never enter a public repo
+*.private.json
+rules*.json
+!examples/rules.example.json
+.env*
+credentials*
+*secret*
+*.key
+*.pem
+id_rsa*
+*.db
+*.log
