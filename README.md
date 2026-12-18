@@ -36,3 +36,6 @@ own README, protocol docs, templates, scripts and tests.
   anonymous brand: scan text, filenames, links and metadata against a
   private local rules list, block identity leaks, report in Hebrew
   without printing the sensitive value, fail-closed.
+- `system_business_demo_builder` — one verified pain, one labeled
+  fake-data demo: readiness gate, three-minute walkthrough, expiry and
+  cleanup, no real data and no promised results.

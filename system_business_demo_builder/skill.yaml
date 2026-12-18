@@ -1,0 +1,5 @@
+name: system_business_demo_builder
+title: System Business Demo Builder
+description: Turn one verified prospect pain into a labeled, fake-data sales demo inside a fixed timebox — readiness gate, three-minute walkthrough, expiry and cleanup, with no real client data, no credentials and no promised results.
+category: "Work and knowledge"
+include_in_prompt: true
