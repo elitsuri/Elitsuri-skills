@@ -1,0 +1,5 @@
+name: system_business_automation_watchdog
+title: System Business Automation Watchdog
+description: Watch live client automations (Make/n8n/API) after go-live — detect silent failures, triage by severity, alert in plain Hebrew, never auto-retry irreversible actions, and report monthly value with honest denominators.
+category: "Work and knowledge"
+include_in_prompt: true

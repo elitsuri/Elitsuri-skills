@@ -1,0 +1,1 @@
+{"failed_impacted":3,"failed_rescued":3,"incidents":[{"detected_at":"2026-12-01T10:00:00Z","restored_at":"2026-12-01T10:18:00Z","signature":"api_timeout"},{"detected_at":"2026-12-05T10:00:00Z","restored_at":"2026-12-05T11:14:00Z","signature":"api_timeout"}],"planned_runs":50,"succeeded_clean":44}

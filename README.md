@@ -25,3 +25,6 @@ own README, protocol docs, templates, scripts and tests.
 - `hebrew_reel_hook_lab` — one pain, one proof, one CTA: testable Hebrew
   Reel hooks scored before filming, measured by qualified leads per
   1,000 views, with an A/B judge that refuses small-sample winners.
+- `system_business_automation_watchdog` — watch live client automations
+  after go-live: silent-failure detection, P1-P4 triage, plain-Hebrew
+  alerts, no auto-retry of irreversible actions, honest monthly report.
