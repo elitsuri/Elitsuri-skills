@@ -1,0 +1,5 @@
+name: student_tutoring_diagnostic_plan
+title: Student Tutoring Diagnostic Plan
+description: Diagnose a student level in a 20 to 30 minute session, turn scored gaps into a prioritized lesson plan with spaced reviews, and track progress, for tutoring and guidance only.
+category: "Work and knowledge"
+include_in_prompt: true

@@ -17,3 +17,5 @@ own README, protocol docs, templates, scripts and tests.
   expiry tracking and routing faults only to the authorized provider.
 - `system_business_automation_audit_quote` — scored automation audit,
   conservative ROI range and tiered Hebrew proposal for business clients.
+- `student_tutoring_diagnostic_plan` — Diagnoses a student's knowledge gaps
+  and builds a personalized tutoring, practice, and progress-tracking plan.
