@@ -43,3 +43,7 @@ own README, protocol docs, templates, scripts and tests.
   proof only with written consent, verified metrics (source + period),
   exact-approved quotes and anonymization review; fail-closed gate,
   consent expiry and total removal on revocation.
+- `system_business_discovery_call_coach` — the 20-minute discovery
+  call between a lead reply and a quote: scored pre-call brief, 40%-talk
+  Hebrew script, objection bank, honest qualification with a polite-no
+  path, and a post-call review with a dated next step.

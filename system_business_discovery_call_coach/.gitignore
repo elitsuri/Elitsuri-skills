@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+brief.json
+qualify.json
+review.json
+*.local.json
