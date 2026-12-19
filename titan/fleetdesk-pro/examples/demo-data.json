@@ -1,0 +1,116 @@
+{
+  "drivers": [
+    {
+      "email": "driver.one@example.invalid",
+      "licence_category": "B",
+      "licence_expiry": "2027-05-31",
+      "licence_number": "DEMO-LIC-001",
+      "name": "Demo Driver One",
+      "notes": "Fictional demo driver.",
+      "phone": ""
+    },
+    {
+      "email": "driver.two@example.invalid",
+      "licence_category": "C1",
+      "licence_expiry": "2026-12-31",
+      "licence_number": "DEMO-LIC-002",
+      "name": "Demo Driver Two",
+      "notes": "Fictional demo driver.",
+      "phone": ""
+    },
+    {
+      "email": "",
+      "licence_category": "B",
+      "licence_expiry": "2028-02-29",
+      "licence_number": "DEMO-LIC-003",
+      "name": "Demo Driver Three",
+      "notes": "Fictional demo driver.",
+      "phone": ""
+    }
+  ],
+  "expenses": [
+    {
+      "amount_cents": 64000,
+      "category": "insurance",
+      "date": "2026-10-01",
+      "notes": "Fictional demo expense.",
+      "plate": "DEMO-102",
+      "vendor": "Example Insurance Co"
+    }
+  ],
+  "fuel_logs": [
+    {
+      "cost_cents": 8840,
+      "date": "2026-11-02",
+      "full_tank": true,
+      "notes": "Fictional demo fill.",
+      "odometer_km": 83800,
+      "plate": "DEMO-101",
+      "volume_ml": 52000
+    },
+    {
+      "cost_cents": 8075,
+      "date": "2026-11-20",
+      "full_tank": true,
+      "notes": "Fictional demo fill.",
+      "odometer_km": 84500,
+      "plate": "DEMO-101",
+      "volume_ml": 47500
+    }
+  ],
+  "maintenance_plans": [
+    {
+      "interval_days": 365,
+      "interval_km": 10000,
+      "kind": "Oil and filter change",
+      "notes": "Fictional demo plan.",
+      "plate": "DEMO-101"
+    },
+    {
+      "interval_days": null,
+      "interval_km": 15000,
+      "kind": "Tyre rotation",
+      "notes": "Fictional demo plan.",
+      "plate": "DEMO-102"
+    }
+  ],
+  "notice": "FICTIONAL DEMO DATA - invented for illustration only. No real vehicles, drivers, or businesses. The built-in 'fleetdesk demo' command seeds equivalent labelled data (DEMO plates) directly into a database; this file documents the shape of that demo set.",
+  "vehicles": [
+    {
+      "fuel_type": "diesel",
+      "make": "Demo Motors",
+      "model": "Cargo Van",
+      "notes": "Fictional demo vehicle.",
+      "odometer_km": 84500,
+      "plate": "DEMO-101",
+      "purchase_cents": 1850000,
+      "purchase_date": "2023-03-15",
+      "status": "active",
+      "year": 2021
+    },
+    {
+      "fuel_type": "petrol",
+      "make": "Demo Motors",
+      "model": "City Pickup",
+      "notes": "Fictional demo vehicle.",
+      "odometer_km": 41200,
+      "plate": "DEMO-102",
+      "purchase_cents": 1490000,
+      "purchase_date": "2023-09-01",
+      "status": "active",
+      "year": 2022
+    },
+    {
+      "fuel_type": "electric",
+      "make": "Example EV",
+      "model": "Metro Hatch",
+      "notes": "Fictional demo vehicle.",
+      "odometer_km": 19800,
+      "plate": "DEMO-103",
+      "purchase_cents": 2100000,
+      "purchase_date": "2024-01-20",
+      "status": "maintenance",
+      "year": 2023
+    }
+  ]
+}

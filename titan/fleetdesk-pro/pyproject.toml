@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fleetdesk-pro"
+version = "1.0.0"
+description = "FleetDesk Pro: fleet management for small businesses (Python standard library only, SQLite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["fleet", "vehicles", "maintenance", "fuel", "sqlite", "cli"]
+dependencies = []
+
+[project.scripts]
+fleetdesk = "fleetdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
