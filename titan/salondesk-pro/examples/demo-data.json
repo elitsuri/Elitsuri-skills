@@ -1,0 +1,164 @@
+{
+  "note": "Fictional demo data only, mirroring the built-in seed_demo. Every person, phone number, and figure is invented. Amounts are integer cents net of VAT (1800 bp default); percentages are basis points. Demo appointments are booked for today and tomorrow at seed time.",
+  "clients": [
+    {
+      "id": 1,
+      "name": "Demo Client One",
+      "phone": "050-0000001",
+      "email": "one@example.com"
+    },
+    {
+      "id": 2,
+      "name": "Demo Client Two",
+      "phone": "050-0000002",
+      "email": "two@example.com"
+    },
+    {
+      "id": 3,
+      "name": "Demo Client Three",
+      "phone": "050-0000003"
+    },
+    {
+      "id": 4,
+      "name": "Demo Client Four",
+      "phone": "050-0000004"
+    }
+  ],
+  "stylists": [
+    {
+      "id": 1,
+      "name": "Demo Stylist Alpha",
+      "role": "senior stylist",
+      "commission_bp": 3500
+    },
+    {
+      "id": 2,
+      "name": "Demo Stylist Beta",
+      "role": "stylist",
+      "commission_bp": 3000
+    },
+    {
+      "id": 3,
+      "name": "Demo Barber Gamma",
+      "role": "barber",
+      "commission_bp": 3000
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "name": "Haircut",
+      "duration_min": 45,
+      "price_cents": 12000,
+      "category": "hair"
+    },
+    {
+      "id": 2,
+      "name": "Color Treatment",
+      "duration_min": 90,
+      "price_cents": 32000,
+      "category": "color"
+    },
+    {
+      "id": 3,
+      "name": "Beard Trim",
+      "duration_min": 30,
+      "price_cents": 6000,
+      "category": "barber"
+    },
+    {
+      "id": 4,
+      "name": "Blowout",
+      "duration_min": 40,
+      "price_cents": 9000,
+      "category": "hair"
+    },
+    {
+      "id": 5,
+      "name": "Kids Haircut",
+      "duration_min": 30,
+      "price_cents": 7000,
+      "category": "hair"
+    }
+  ],
+  "stations": [
+    {
+      "id": 1,
+      "name": "Station 1"
+    },
+    {
+      "id": 2,
+      "name": "Station 2"
+    },
+    {
+      "id": 3,
+      "name": "Barber Chair"
+    }
+  ],
+  "packages": [
+    {
+      "id": 1,
+      "client_id": 1,
+      "name": "Haircut 5-Pack",
+      "total_sessions": 5,
+      "used_sessions": 0,
+      "price_cents": 50000
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "sku": "DEMO-SHAMPOO",
+      "name": "Demo Shampoo 250ml",
+      "stock": 12,
+      "cost_cents": 2500,
+      "price_cents": 5900,
+      "reorder_level": 4
+    },
+    {
+      "id": 2,
+      "sku": "DEMO-OIL",
+      "name": "Demo Hair Oil 100ml",
+      "stock": 8,
+      "cost_cents": 3000,
+      "price_cents": 7900,
+      "reorder_level": 3
+    },
+    {
+      "id": 3,
+      "sku": "DEMO-WAX",
+      "name": "Demo Styling Wax",
+      "stock": 3,
+      "cost_cents": 1500,
+      "price_cents": 4500,
+      "reorder_level": 5
+    }
+  ],
+  "gift_cards": [
+    {
+      "code": "DEMO-GIFT-100",
+      "client_id": 4,
+      "initial_cents": 10000,
+      "balance_cents": 10000
+    }
+  ],
+  "waitlist": [
+    {
+      "client_id": 4,
+      "service_id": 1,
+      "notes": "Prefers morning"
+    }
+  ],
+  "expenses": [
+    {
+      "description": "Demo supplies order",
+      "category": "supplies",
+      "amount_cents": 25000
+    },
+    {
+      "description": "Demo laundry service",
+      "category": "operations",
+      "amount_cents": 8000
+    }
+  ]
+}
