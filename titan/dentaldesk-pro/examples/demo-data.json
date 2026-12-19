@@ -1,0 +1,49 @@
+{
+  "_notice": "FICTIONAL DEMO DATA. All people, clinics, phone numbers, and figures in this file are invented examples for exploring DentalDesk Pro. They are not real patients and not results or testimonials. Field names mirror the database columns; this file is a shape sample, not an import format (use CSV export/import for data movement).",
+  "clinic": "Demo Dental Clinic (fictional)",
+  "dentists": [
+    {"id": 1, "name": "Dr. Maya Levi (fictional)", "specialty": "General dentistry", "active": 1},
+    {"id": 2, "name": "Dr. Noam Bar (fictional)", "specialty": "Endodontics", "active": 1},
+    {"id": 3, "name": "Dr. Sara Klein (fictional)", "specialty": "Hygiene and prevention", "active": 1}
+  ],
+  "patients": [
+    {"id": 1, "name": "Fictional Patient A", "phone": "050-0000001", "email": "patient-a@example.invalid", "birth_date": "1990-04-12", "allergies": "Penicillin", "notes": "Demo record only."},
+    {"id": 2, "name": "Fictional Patient B", "phone": "050-0000002", "email": "patient-b@example.invalid", "birth_date": "1985-09-03", "allergies": "", "notes": "Demo record only."},
+    {"id": 3, "name": "Fictional Patient C", "phone": "050-0000003", "email": "patient-c@example.invalid", "birth_date": "1995-11-30", "allergies": "Latex", "notes": "Demo record only."}
+  ],
+  "appointments": [
+    {"id": 1, "patient_id": 1, "dentist_id": 1, "start_at": "2026-12-21T09:00:00", "end_at": "2026-12-21T09:45:00", "reason": "Checkup and cleaning (demo)", "status": "confirmed"},
+    {"id": 2, "patient_id": 2, "dentist_id": 2, "start_at": "2026-12-21T10:00:00", "end_at": "2026-12-21T11:00:00", "reason": "Root canal review (demo)", "status": "scheduled"},
+    {"id": 3, "patient_id": 3, "dentist_id": 1, "start_at": "2026-12-22T08:30:00", "end_at": "2026-12-22T09:15:00", "reason": "Filling (demo)", "status": "scheduled"}
+  ],
+  "treatment_plans": [
+    {"id": 1, "patient_id": 1, "dentist_id": 1, "title": "Restorative plan (demo)", "status": "approved"}
+  ],
+  "plan_items": [
+    {"id": 1, "plan_id": 1, "tooth": 26, "surfaces": "MOD", "procedure": "Composite filling", "price_cents": 45000, "status": "completed", "completed_date": "2026-12-21", "charge_id": 1},
+    {"id": 2, "plan_id": 1, "tooth": 36, "surfaces": "O", "procedure": "Composite filling", "price_cents": 32000, "status": "pending", "completed_date": null, "charge_id": null}
+  ],
+  "visits": [
+    {"id": 1, "patient_id": 1, "dentist_id": 1, "appointment_id": 1, "visit_date": "2026-12-21", "summary": "Checkup and cleaning completed (demo).", "diagnosis": ""}
+  ],
+  "lab_orders": [
+    {"id": 1, "patient_id": 1, "lab_name": "Precision Lab (fictional)", "work_type": "Crown", "tooth": 26, "due_date": "2026-12-28", "cost_cents": 25000, "status": "sent"}
+  ],
+  "supplies": [
+    {"id": 1, "name": "Composite A2 (demo)", "unit": "syringe", "quantity": 4, "reorder_level": 5, "unit_cost_cents": 8500},
+    {"id": 2, "name": "Nitrile gloves M (demo)", "unit": "box", "quantity": 12, "reorder_level": 3, "unit_cost_cents": 3200}
+  ],
+  "supply_movements": [
+    {"id": 1, "supply_id": 1, "delta": 4, "reason": "initial stock"}
+  ],
+  "charges": [
+    {"id": 1, "patient_id": 1, "visit_id": null, "plan_item_id": 1, "description": "Composite filling (tooth 26, surfaces MOD)", "amount_cents": 45000, "charge_date": "2026-12-21", "voided": 0, "void_reason": ""}
+  ],
+  "payments": [
+    {"id": 1, "patient_id": 1, "amount_cents": 20000, "payment_date": "2026-12-21", "method": "card"}
+  ],
+  "recalls": [
+    {"id": 1, "patient_id": 1, "recall_type": "hygiene", "due_date": "2027-06-21", "completed_date": null, "status": "pending"},
+    {"id": 2, "patient_id": 3, "recall_type": "checkup", "due_date": "2026-12-20", "completed_date": null, "status": "pending"}
+  ]
+}
