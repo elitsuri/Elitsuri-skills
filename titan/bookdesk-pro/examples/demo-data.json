@@ -1,0 +1,158 @@
+{
+  "bookings": [
+    {
+      "customer": "Demo Customer A (fictional)",
+      "date_offset_working_days": 0,
+      "deposit_cents": 1000,
+      "notes": "Fictional demo booking.",
+      "price_cents": 6000,
+      "resource": "Demo Stylist (fictional)",
+      "service": "Demo Haircut (fictional)",
+      "start": "10:00",
+      "start_minute": 600,
+      "status": "confirmed"
+    },
+    {
+      "customer": "Demo Customer B (fictional)",
+      "date_offset_working_days": 1,
+      "deposit_cents": 2000,
+      "notes": "Fictional demo booking.",
+      "price_cents": 9000,
+      "resource": "Demo Room (fictional)",
+      "service": "Demo Consultation (fictional)",
+      "start": "11:00",
+      "start_minute": 660,
+      "status": "confirmed"
+    },
+    {
+      "customer": "Demo Customer C (fictional)",
+      "date_offset_working_days": 2,
+      "deposit_cents": 1000,
+      "notes": "Fictional demo booking.",
+      "price_cents": 6000,
+      "resource": "Demo Stylist (fictional)",
+      "service": "Demo Haircut (fictional)",
+      "start": "13:00",
+      "start_minute": 780,
+      "status": "completed"
+    }
+  ],
+  "customers": [
+    {
+      "email": "demo-a@example.invalid",
+      "name": "Demo Customer A (fictional)",
+      "notes": "Fictional demo customer.",
+      "phone": ""
+    },
+    {
+      "email": "demo-b@example.invalid",
+      "name": "Demo Customer B (fictional)",
+      "notes": "Fictional demo customer.",
+      "phone": ""
+    },
+    {
+      "email": "demo-c@example.invalid",
+      "name": "Demo Customer C (fictional)",
+      "notes": "Fictional demo customer.",
+      "phone": ""
+    }
+  ],
+  "description": "Fictional, labelled example dataset mirroring the shape created by `bookdesk seed-demo`. All people, services, and resources are fictional demo records; emails use example.invalid. Dates are expressed as offsets from the seed anchor date (skipping Sundays for bookings), exactly as seed_demo computes them. Money is integer cents; times are minutes since midnight with HH:MM shown for readability.",
+  "ledger_entries": [
+    {
+      "amount_cents": 1000,
+      "booking_index": 0,
+      "customer": "Demo Customer A (fictional)",
+      "kind": "deposit_paid",
+      "note": "Deposit for the first demo booking (booking deposit default)."
+    },
+    {
+      "amount_cents": 6000,
+      "booking_index": 2,
+      "customer": "Demo Customer C (fictional)",
+      "kind": "payment",
+      "note": "Fictional demo payment."
+    }
+  ],
+  "resources": [
+    {
+      "active": true,
+      "kind": "staff",
+      "name": "Demo Stylist (fictional)"
+    },
+    {
+      "active": true,
+      "kind": "room",
+      "name": "Demo Room (fictional)"
+    }
+  ],
+  "seeded_report_shape": {
+    "bookings": 3,
+    "customers": 3,
+    "ledger_entries": 2,
+    "note": "A second seed-demo call creates nothing and reports seeded=false with zero counts.",
+    "resources": 2,
+    "seeded": true,
+    "services": 2,
+    "waitlist": 1
+  },
+  "services": [
+    {
+      "active": true,
+      "buffer_minutes": 10,
+      "deposit_cents": 1000,
+      "duration_minutes": 45,
+      "name": "Demo Haircut (fictional)",
+      "price_cents": 6000
+    },
+    {
+      "active": true,
+      "buffer_minutes": 5,
+      "deposit_cents": 2000,
+      "duration_minutes": 30,
+      "name": "Demo Consultation (fictional)",
+      "price_cents": 9000
+    }
+  ],
+  "waitlist": [
+    {
+      "customer": "Demo Customer B (fictional)",
+      "date_offset_working_days": 0,
+      "earliest": "09:00",
+      "earliest_minute": 540,
+      "latest": "12:00",
+      "latest_minute": 720,
+      "resource": null,
+      "resource_meaning": "any resource",
+      "service": "Demo Haircut (fictional)",
+      "status": "waiting"
+    }
+  ],
+  "working_hours": {
+    "applies_to": [
+      "Demo Stylist (fictional)",
+      "Demo Room (fictional)"
+    ],
+    "end": "17:00",
+    "end_minute": 1020,
+    "note": "Sunday (weekday 6) has no working hours.",
+    "start": "09:00",
+    "start_minute": 540,
+    "weekday_names": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "weekdays_monday_0": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}
