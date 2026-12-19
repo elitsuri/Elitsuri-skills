@@ -1,0 +1,46 @@
+{
+  "project": "Demo website",
+  "currency": "USD",
+  "contracted_hours": 100,
+  "hourly_rate": 80,
+  "contingency_pct": 10,
+  "goodwill_hours_cap": 2,
+  "hours_per_day": 6,
+  "deliverables": [
+    "Five-page marketing website",
+    "Contact form",
+    "Basic SEO setup"
+  ],
+  "exclusions": [
+    "Copywriting",
+    "Logo design",
+    "E-commerce checkout"
+  ],
+  "changes": [
+    {
+      "id": "CR-1",
+      "title": "Add booking calendar page",
+      "estimated_hours": 6,
+      "status": "approved",
+      "approved_by": "Client",
+      "requested_by": "Client",
+      "reason": "Online bookings instead of phone tag"
+    },
+    {
+      "id": "CR-2",
+      "title": "Extra revision round on homepage",
+      "estimated_hours": 1.5,
+      "status": "absorbed",
+      "requested_by": "Client"
+    },
+    {
+      "id": "CR-3",
+      "title": "Multilingual checkout flow",
+      "estimated_hours": 12,
+      "status": "requested",
+      "requested_by": "Client",
+      "reason": "New market launch",
+      "requested_on": "2026-12-15"
+    }
+  ]
+}
