@@ -1,0 +1,30 @@
+# Keep secrets, local data, and build noise out of the Docker
+# build context (and therefore out of the image).
+.git
+.gitignore
+.github
+.env
+.env.*
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+demo.db*
+__pycache__
+**/__pycache__
+*.py[cod]
+*.egg-info
+build
+dist
+.venv
+venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+*.csv
+!examples/*.csv
+.idea
+.vscode
+.DS_Store

@@ -1,0 +1,72 @@
+{
+  "notice": "FICTIONAL DEMO DATA - invented for illustration only. No real properties, tenants, or businesses. The built-in 'propertydesk demo' command seeds this labelled data (DEMO-prefixed names, fixed 2026 dates, demo as-of 2026-04-15) directly into an empty database; this file documents the shape of that demo set. All money is integer cents.",
+  "demo_as_of": "2026-04-15",
+  "properties": [
+    {
+      "name": "DEMO Maple Court",
+      "address": "1 DEMO Example Street",
+      "city": "DEMO City",
+      "kind": "residential",
+      "created_on": "2026-01-01"
+    },
+    {
+      "name": "DEMO Harbor Offices",
+      "address": "2 DEMO Example Avenue",
+      "city": "DEMO City",
+      "kind": "commercial",
+      "created_on": "2026-01-01"
+    }
+  ],
+  "units": [
+    {"property": "DEMO Maple Court", "label": "DEMO A1", "bedrooms": 2, "bathrooms": 1, "area_sqm": 70, "monthly_rent_cents": 120000},
+    {"property": "DEMO Maple Court", "label": "DEMO A2", "bedrooms": 1, "bathrooms": 1, "area_sqm": 50, "monthly_rent_cents": 100000},
+    {"property": "DEMO Harbor Offices", "label": "DEMO B1", "bedrooms": 0, "bathrooms": 1, "area_sqm": 90, "monthly_rent_cents": 200000},
+    {"property": "DEMO Harbor Offices", "label": "DEMO B2", "bedrooms": 0, "bathrooms": 1, "area_sqm": 60, "monthly_rent_cents": 150000}
+  ],
+  "tenants": [
+    {"name": "DEMO Tenant One", "email": "demo.one@example.invalid", "phone": ""},
+    {"name": "DEMO Tenant Two", "email": "demo.two@example.invalid", "phone": ""},
+    {"name": "DEMO Tenant Three", "email": "demo.three@example.invalid", "phone": ""}
+  ],
+  "leases": [
+    {
+      "unit_label": "DEMO A1",
+      "tenant": "DEMO Tenant One",
+      "start_on": "2026-01-01",
+      "end_on": "2026-12-31",
+      "monthly_rent_cents": 120000,
+      "deposit_cents": 240000,
+      "rent_due_day": 1,
+      "note": "Fictional. Paid 2026-01..2026-03; one month in arrears as of 2026-04-15."
+    },
+    {
+      "unit_label": "DEMO A2",
+      "tenant": "DEMO Tenant Two",
+      "start_on": "2026-02-01",
+      "end_on": "2026-12-31",
+      "monthly_rent_cents": 100000,
+      "deposit_cents": 100000,
+      "rent_due_day": 5,
+      "note": "Fictional. Paid 2026-02..2026-04; current as of 2026-04-15."
+    },
+    {
+      "unit_label": "DEMO B1",
+      "tenant": "DEMO Tenant Three",
+      "start_on": "2026-01-15",
+      "end_on": "2026-11-30",
+      "monthly_rent_cents": 200000,
+      "deposit_cents": 400000,
+      "rent_due_day": 15,
+      "note": "Fictional. Paid 2026-01..2026-04; current as of 2026-04-15."
+    }
+  ],
+  "maintenance_requests": [
+    {"unit_label": "DEMO A1", "title": "DEMO leaking tap", "priority": "urgent", "reported_on": "2026-04-10", "status": "open"},
+    {"unit_label": "DEMO B1", "title": "DEMO broken light", "priority": "normal", "reported_on": "2026-03-18", "status": "resolved", "resolved_on": "2026-03-20", "cost_cents": 25000, "vendor": "DEMO Vendor"}
+  ],
+  "expenses": [
+    {"property": "DEMO Maple Court", "category": "insurance", "amount_cents": 60000, "incurred_on": "2026-01-10", "vendor": "DEMO Insurer"},
+    {"property": "DEMO Harbor Offices", "unit_label": "DEMO B1", "category": "utilities", "amount_cents": 30000, "incurred_on": "2026-02-10", "vendor": "DEMO Utility"},
+    {"property": "DEMO Maple Court", "category": "tax", "amount_cents": 90000, "incurred_on": "2026-03-01", "vendor": ""}
+  ]
+}
