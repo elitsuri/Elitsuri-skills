@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "systemdesk-ops"
+version = "1.0.0"
+description = "מערכת הפעלה עסקית מקומית ל-System Business — לידים, לקוחות, פרויקטים, כספים ואוטומציות (Python stdlib + SQLite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary — System Business internal" }
+# stdlib בלבד: אין תלויות זמן־ריצה, אין רשת חיצונית.
+dependencies = []
+
+[project.scripts]
+systemdesk = "systemdesk.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

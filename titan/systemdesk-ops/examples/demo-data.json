@@ -1,0 +1,586 @@
+{
+  "leads": [
+    {
+      "id": 1,
+      "name": "[דמו] עסק א",
+      "business_type": "חנות מקומית",
+      "track": "business",
+      "source": "instagram",
+      "status": "new",
+      "interest": 70,
+      "budget_ils": 3000,
+      "last_contact_at": null,
+      "followups": 0,
+      "next_followup_at": "2026-12-19T09:00:00+02:00",
+      "notes": "נתון דמו בלבד",
+      "created_at": "2026-12-15T09:00:00+02:00",
+      "updated_at": "2026-12-15T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "name": "[דמו] עסק ב",
+      "business_type": "משרד שירותים",
+      "track": "business",
+      "source": "referral",
+      "status": "qualified",
+      "interest": 85,
+      "budget_ils": 6000,
+      "last_contact_at": "2026-12-16T09:00:00+02:00",
+      "followups": 1,
+      "next_followup_at": "2026-12-19T09:00:00+02:00",
+      "notes": "נתון דמו בלבד",
+      "created_at": "2026-12-14T09:00:00+02:00",
+      "updated_at": "2026-12-16T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "name": "[דמו] סטודנט א",
+      "business_type": null,
+      "track": "student",
+      "source": "instagram",
+      "status": "contacted",
+      "interest": 60,
+      "budget_ils": 800,
+      "last_contact_at": "2026-12-17T09:00:00+02:00",
+      "followups": 1,
+      "next_followup_at": "2026-12-20T09:00:00+02:00",
+      "notes": "נתון דמו בלבד — ליווי לימודי",
+      "created_at": "2026-12-15T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 4,
+      "name": "[דמו] עסק ג",
+      "business_type": "מסעדה",
+      "track": "business",
+      "source": "website",
+      "status": "proposal",
+      "interest": 75,
+      "budget_ils": 4500,
+      "last_contact_at": "2026-12-17T09:00:00+02:00",
+      "followups": 2,
+      "next_followup_at": "2026-12-21T09:00:00+02:00",
+      "notes": "נתון דמו בלבד",
+      "created_at": "2026-12-13T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 5,
+      "name": "[דמו] עסק ד",
+      "business_type": "קליניקה",
+      "track": "business",
+      "source": "referral",
+      "status": "won",
+      "interest": 95,
+      "budget_ils": 5000,
+      "last_contact_at": "2026-12-16T09:00:00+02:00",
+      "followups": 1,
+      "next_followup_at": null,
+      "notes": "נתון דמו בלבד",
+      "created_at": "2026-12-12T09:00:00+02:00",
+      "updated_at": "2026-12-16T09:00:00+02:00"
+    },
+    {
+      "id": 6,
+      "name": "[דמו] סטודנט ב",
+      "business_type": null,
+      "track": "student",
+      "source": "website",
+      "status": "lost",
+      "interest": 20,
+      "budget_ils": 500,
+      "last_contact_at": "2026-12-15T09:00:00+02:00",
+      "followups": 3,
+      "next_followup_at": null,
+      "notes": "נתון דמו בלבד",
+      "created_at": "2026-12-11T09:00:00+02:00",
+      "updated_at": "2026-12-15T09:00:00+02:00"
+    }
+  ],
+  "clients": [
+    {
+      "id": 1,
+      "name": "[דמו] לקוח עסקי א",
+      "track": "business",
+      "status": "active",
+      "monthly_value_ils": 1500,
+      "started_at": "2026-12-01T09:00:00+02:00",
+      "notes": "נתון דמו בלבד",
+      "created_at": "2026-12-01T09:00:00+02:00",
+      "updated_at": "2026-12-01T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "name": "[דמו] לקוח עסקי ב",
+      "track": "business",
+      "status": "active",
+      "monthly_value_ils": 2500,
+      "started_at": "2026-12-02T09:00:00+02:00",
+      "notes": "נתון דמו בלבד",
+      "created_at": "2026-12-02T09:00:00+02:00",
+      "updated_at": "2026-12-02T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "name": "[דמו] לקוח מושהה",
+      "track": "student",
+      "status": "paused",
+      "monthly_value_ils": 600,
+      "started_at": "2026-12-03T09:00:00+02:00",
+      "notes": "נתון דמו בלבד",
+      "created_at": "2026-12-03T09:00:00+02:00",
+      "updated_at": "2026-12-03T09:00:00+02:00"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "client_id": 1,
+      "title": "[דמו] אוטומציית לידים",
+      "status": "build",
+      "value_ils": 5000,
+      "due_at": "2026-12-28T09:00:00+02:00",
+      "progress": 60,
+      "created_at": "2026-12-05T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "client_id": 2,
+      "title": "[דמו] דשבורד מכירות",
+      "status": "review",
+      "value_ils": 7000,
+      "due_at": "2026-12-24T09:00:00+02:00",
+      "progress": 85,
+      "created_at": "2026-12-04T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "client_id": 1,
+      "title": "[דמו] דף נחיתה",
+      "status": "live",
+      "value_ils": 3000,
+      "due_at": "2026-12-10T09:00:00+02:00",
+      "progress": 100,
+      "created_at": "2026-12-02T09:00:00+02:00",
+      "updated_at": "2026-12-10T09:00:00+02:00"
+    },
+    {
+      "id": 4,
+      "client_id": 2,
+      "title": "[דמו] סרטוני AI",
+      "status": "discovery",
+      "value_ils": 4000,
+      "due_at": "2027-01-15T09:00:00+02:00",
+      "progress": 10,
+      "created_at": "2026-12-16T09:00:00+02:00",
+      "updated_at": "2026-12-16T09:00:00+02:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "[דמו] חיבור טופס ל-CRM",
+      "project_id": 1,
+      "assignee": "צוות דמו",
+      "status": "doing",
+      "priority": "high",
+      "due_at": "2026-12-20T09:00:00+02:00",
+      "created_at": "2026-12-15T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "title": "[דמו] בדיקת דשבורד",
+      "project_id": 2,
+      "assignee": "צוות דמו",
+      "status": "todo",
+      "priority": "normal",
+      "due_at": "2026-12-21T09:00:00+02:00",
+      "created_at": "2026-12-16T09:00:00+02:00",
+      "updated_at": "2026-12-16T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "title": "[דמו] המתנה לאישור לקוח",
+      "project_id": 2,
+      "assignee": "צוות דמו",
+      "status": "blocked",
+      "priority": "high",
+      "due_at": "2026-12-22T09:00:00+02:00",
+      "created_at": "2026-12-16T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 4,
+      "title": "[דמו] פרסום דף נחיתה",
+      "project_id": 3,
+      "assignee": "צוות דמו",
+      "status": "done",
+      "priority": "normal",
+      "due_at": "2026-12-10T09:00:00+02:00",
+      "created_at": "2026-12-08T09:00:00+02:00",
+      "updated_at": "2026-12-10T09:00:00+02:00"
+    },
+    {
+      "id": 5,
+      "title": "[דמו] תסריט סרטון ראשון",
+      "project_id": 4,
+      "assignee": "צוות דמו",
+      "status": "todo",
+      "priority": "low",
+      "due_at": "2026-12-23T09:00:00+02:00",
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 6,
+      "title": "[דמו] גיבוי שבועי",
+      "project_id": null,
+      "assignee": "צוות דמו",
+      "status": "todo",
+      "priority": "critical",
+      "due_at": "2026-12-19T09:00:00+02:00",
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    }
+  ],
+  "quotes": [
+    {
+      "id": 1,
+      "client_id": 1,
+      "lead_id": null,
+      "title": "[דמו] הצעת אוטומציה",
+      "amount_ils": 5000,
+      "status": "accepted",
+      "valid_until": "2026-12-30T09:00:00+02:00",
+      "probability": 100,
+      "created_at": "2026-12-05T09:00:00+02:00",
+      "updated_at": "2026-12-06T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "client_id": null,
+      "lead_id": 4,
+      "title": "[דמו] הצעת מערכת הזמנות",
+      "amount_ils": 4500,
+      "status": "sent",
+      "valid_until": "2026-12-27T09:00:00+02:00",
+      "probability": 60,
+      "created_at": "2026-12-16T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "client_id": 2,
+      "lead_id": null,
+      "title": "[דמו] הצעת דשבורד",
+      "amount_ils": 7000,
+      "status": "sent",
+      "valid_until": "2026-12-26T09:00:00+02:00",
+      "probability": 70,
+      "created_at": "2026-12-04T09:00:00+02:00",
+      "updated_at": "2026-12-05T09:00:00+02:00"
+    },
+    {
+      "id": 4,
+      "client_id": null,
+      "lead_id": 2,
+      "title": "[דמו] טיוטת הצעה",
+      "amount_ils": 6000,
+      "status": "draft",
+      "valid_until": "2026-12-29T09:00:00+02:00",
+      "probability": 40,
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    }
+  ],
+  "payments": [
+    {
+      "id": 1,
+      "client_id": 1,
+      "quote_id": 1,
+      "amount_ils": 2500,
+      "status": "paid",
+      "due_at": "2026-12-07T09:00:00+02:00",
+      "paid_at": "2026-12-07T09:00:00+02:00",
+      "method": "bank_transfer",
+      "created_at": "2026-12-06T09:00:00+02:00",
+      "updated_at": "2026-12-07T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "client_id": 1,
+      "quote_id": 1,
+      "amount_ils": 2500,
+      "status": "pending",
+      "due_at": "2026-12-28T09:00:00+02:00",
+      "paid_at": null,
+      "method": "bank_transfer",
+      "created_at": "2026-12-06T09:00:00+02:00",
+      "updated_at": "2026-12-06T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "client_id": 2,
+      "quote_id": 3,
+      "amount_ils": 3500,
+      "status": "paid",
+      "due_at": "2026-12-09T09:00:00+02:00",
+      "paid_at": "2026-12-09T09:00:00+02:00",
+      "method": "card",
+      "created_at": "2026-12-05T09:00:00+02:00",
+      "updated_at": "2026-12-09T09:00:00+02:00"
+    },
+    {
+      "id": 4,
+      "client_id": 2,
+      "quote_id": 3,
+      "amount_ils": 3500,
+      "status": "overdue",
+      "due_at": "2026-12-15T09:00:00+02:00",
+      "paid_at": null,
+      "method": "card",
+      "created_at": "2026-12-05T09:00:00+02:00",
+      "updated_at": "2026-12-15T09:00:00+02:00"
+    },
+    {
+      "id": 5,
+      "client_id": 1,
+      "quote_id": null,
+      "amount_ils": 1500,
+      "status": "paid",
+      "due_at": "2026-12-01T09:00:00+02:00",
+      "paid_at": "2026-12-01T09:00:00+02:00",
+      "method": "bank_transfer",
+      "created_at": "2026-12-01T09:00:00+02:00",
+      "updated_at": "2026-12-01T09:00:00+02:00"
+    },
+    {
+      "id": 6,
+      "client_id": 2,
+      "quote_id": null,
+      "amount_ils": 2500,
+      "status": "pending",
+      "due_at": "2026-12-25T09:00:00+02:00",
+      "paid_at": null,
+      "method": "bank_transfer",
+      "created_at": "2026-12-16T09:00:00+02:00",
+      "updated_at": "2026-12-16T09:00:00+02:00"
+    }
+  ],
+  "automations": [
+    {
+      "id": 1,
+      "name": "[דמו] קליטת לידים",
+      "client_id": 1,
+      "platform": "make",
+      "status": "active",
+      "last_run_at": "2026-12-18T09:00:00+02:00",
+      "last_success_at": "2026-12-18T09:00:00+02:00",
+      "expected_interval_hours": 24,
+      "sla_hours": 48,
+      "created_at": "2026-12-05T09:00:00+02:00",
+      "updated_at": "2026-12-18T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "name": "[דמו] דוח יומי",
+      "client_id": 2,
+      "platform": "n8n",
+      "status": "active",
+      "last_run_at": "2026-12-18T09:00:00+02:00",
+      "last_success_at": "2026-12-17T09:00:00+02:00",
+      "expected_interval_hours": 24,
+      "sla_hours": 36,
+      "created_at": "2026-12-06T09:00:00+02:00",
+      "updated_at": "2026-12-18T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "name": "[דמו] תזכורת תשלום",
+      "client_id": 1,
+      "platform": "api",
+      "status": "paused",
+      "last_run_at": "2026-12-12T09:00:00+02:00",
+      "last_success_at": "2026-12-12T09:00:00+02:00",
+      "expected_interval_hours": 168,
+      "sla_hours": 240,
+      "created_at": "2026-12-07T09:00:00+02:00",
+      "updated_at": "2026-12-12T09:00:00+02:00"
+    }
+  ],
+  "automation_runs": [
+    {
+      "id": 1,
+      "automation_id": 1,
+      "status": "success",
+      "started_at": "2026-12-18T09:00:00+02:00",
+      "finished_at": "2026-12-18T09:00:00+02:00",
+      "error": null,
+      "created_at": "2026-12-18T09:00:00+02:00",
+      "updated_at": "2026-12-18T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "automation_id": 1,
+      "status": "success",
+      "started_at": "2026-12-17T09:00:00+02:00",
+      "finished_at": "2026-12-17T09:00:00+02:00",
+      "error": null,
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "automation_id": 2,
+      "status": "failed",
+      "started_at": "2026-12-18T09:00:00+02:00",
+      "finished_at": "2026-12-18T09:00:00+02:00",
+      "error": "[דמו] שגיאת חיבור לדוגמה",
+      "created_at": "2026-12-18T09:00:00+02:00",
+      "updated_at": "2026-12-18T09:00:00+02:00"
+    },
+    {
+      "id": 4,
+      "automation_id": 2,
+      "status": "success",
+      "started_at": "2026-12-17T09:00:00+02:00",
+      "finished_at": "2026-12-17T09:00:00+02:00",
+      "error": null,
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 5,
+      "automation_id": 3,
+      "status": "success",
+      "started_at": "2026-12-12T09:00:00+02:00",
+      "finished_at": "2026-12-12T09:00:00+02:00",
+      "error": null,
+      "created_at": "2026-12-12T09:00:00+02:00",
+      "updated_at": "2026-12-12T09:00:00+02:00"
+    }
+  ],
+  "content_items": [
+    {
+      "id": 1,
+      "title": "[דמו] ריל: חיסכון בזמן לעסק",
+      "channel": "instagram",
+      "status": "published",
+      "scheduled_at": "2026-12-16T09:00:00+02:00",
+      "published_at": "2026-12-16T09:00:00+02:00",
+      "leads_generated": 3,
+      "created_at": "2026-12-15T09:00:00+02:00",
+      "updated_at": "2026-12-16T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "title": "[דמו] פוסט: טיפ אוטומציה",
+      "channel": "facebook",
+      "status": "scheduled",
+      "scheduled_at": "2026-12-20T09:00:00+02:00",
+      "published_at": null,
+      "leads_generated": 0,
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "title": "[דמו] ריל: ליווי בפייתון",
+      "channel": "instagram",
+      "status": "draft",
+      "scheduled_at": null,
+      "published_at": null,
+      "leads_generated": 0,
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 4,
+      "title": "[דמו] סיפור לקוח (דמו)",
+      "channel": "instagram",
+      "status": "review",
+      "scheduled_at": "2026-12-21T09:00:00+02:00",
+      "published_at": null,
+      "leads_generated": 0,
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-18T09:00:00+02:00"
+    },
+    {
+      "id": 5,
+      "title": "[דמו] רעיון: דשבורד בזמן אמת",
+      "channel": "threads",
+      "status": "idea",
+      "scheduled_at": null,
+      "published_at": null,
+      "leads_generated": 0,
+      "created_at": "2026-12-18T09:00:00+02:00",
+      "updated_at": "2026-12-18T09:00:00+02:00"
+    }
+  ],
+  "tutoring_sessions": [
+    {
+      "id": 1,
+      "student_alias": "[דמו] תלמיד א",
+      "subject": "Python",
+      "status": "done",
+      "starts_at": "2026-12-15T09:00:00+02:00",
+      "duration_min": 60,
+      "price_ils": 200,
+      "paid": 1,
+      "created_at": "2026-12-14T09:00:00+02:00",
+      "updated_at": "2026-12-15T09:00:00+02:00"
+    },
+    {
+      "id": 2,
+      "student_alias": "[דמו] תלמיד ב",
+      "subject": "SQL",
+      "status": "done",
+      "starts_at": "2026-12-16T09:00:00+02:00",
+      "duration_min": 90,
+      "price_ils": 300,
+      "paid": 0,
+      "created_at": "2026-12-15T09:00:00+02:00",
+      "updated_at": "2026-12-16T09:00:00+02:00"
+    },
+    {
+      "id": 3,
+      "student_alias": "[דמו] תלמיד א",
+      "subject": "Python",
+      "status": "scheduled",
+      "starts_at": "2026-12-20T09:00:00+02:00",
+      "duration_min": 60,
+      "price_ils": 200,
+      "paid": 0,
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 4,
+      "student_alias": "[דמו] תלמיד ג",
+      "subject": "C++",
+      "status": "no_show",
+      "starts_at": "2026-12-17T09:00:00+02:00",
+      "duration_min": 60,
+      "price_ils": 200,
+      "paid": 0,
+      "created_at": "2026-12-16T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    },
+    {
+      "id": 5,
+      "student_alias": "[דמו] תלמיד ב",
+      "subject": "Power BI",
+      "status": "scheduled",
+      "starts_at": "2026-12-22T09:00:00+02:00",
+      "duration_min": 60,
+      "price_ils": 250,
+      "paid": 0,
+      "created_at": "2026-12-17T09:00:00+02:00",
+      "updated_at": "2026-12-17T09:00:00+02:00"
+    }
+  ],
+  "audit_log": []
+}

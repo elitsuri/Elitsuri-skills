@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# נתוני זמן־ריצה — לעולם לא נכנסים לגיט (עלולים להכיל נתוני עסק)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backups/
+exports/
+export.json
+report.md
+
+# סודות וסביבה
+.env
+.env.*
+!.env.example
+*.token
+
+# כלי פיתוח / מערכת הפעלה
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+.idea/
+.vscode/
+*.log
