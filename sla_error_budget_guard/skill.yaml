@@ -1,0 +1,5 @@
+name: sla-error-budget-guard
+title: SLA / SLO Error Budget Guard
+description: Stop releases from spending an error budget that is already gone — compute SLO error-budget consumption over the full window, multi-window burn-rate page/ticket alerts, exhaustion projections, statistical confidence, capped bad-event exclusions, and a release freeze gate with audited overrides. Offline, read-only, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true

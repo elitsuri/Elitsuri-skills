@@ -1,0 +1,43 @@
+# Example CI gate: fail the release job when the error budget says freeze.
+# Adapt the export step to your monitoring system; the guard itself is
+# offline and read-only. Exit codes: 0 pass, 2 pass with warnings (ships,
+# warnings on the record), 3 freeze, 1 broken export (also fails).
+name: error-budget-gate
+on:
+  pull_request:
+  schedule:
+    - cron: "0 7 * * *"
+jobs:
+  error-budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Replace with your real export. The file must mark the pending
+      # release as planned with its honest risk level, carry a fresh
+      # as_of, and include the burn-rate windows.
+      - name: Export SLO counts
+        run: ./ops/export-slo-counts.sh > slo.json
+      - name: Pin SLO configuration fingerprint
+        env:
+          EXPECTED_FINGERPRINT: "replace-with-pinned-hash"
+        run: |
+          actual="$(python3 scripts/sla_guard.py fingerprint slo.json)"
+          if [ "$actual" != "$EXPECTED_FINGERPRINT" ]; then
+            echo "SLO policy/targets changed: $actual"
+            echo "Review the change like a policy change, then re-pin."
+            exit 1
+          fi
+      - name: Check error budget
+        run: |
+          set +e
+          python3 scripts/sla_guard.py check slo.json
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "::warning::Error budget gate passed with warnings; see log above."
+            exit 0
+          fi
+          exit "$code"
+      - name: Publish report
+        if: always()
+        run: python3 scripts/sla_guard.py report slo.json >> "$GITHUB_STEP_SUMMARY" || true

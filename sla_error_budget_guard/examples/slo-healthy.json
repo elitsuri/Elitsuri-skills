@@ -1,0 +1,63 @@
+{
+  "as_of": "2026-01-15T12:00:00Z",
+  "policy": {
+    "min_events_for_verdict": 1000,
+    "freeze_remaining_percent": 10,
+    "warn_remaining_percent": 25
+  },
+  "services": [
+    {
+      "name": "checkout-api",
+      "owner": "payments-team",
+      "tier": "critical",
+      "slo_target_percent": 99.9,
+      "window_days": 30,
+      "elapsed_days": 15,
+      "total_events": 2000000,
+      "bad_events": 800,
+      "forecast_events_per_day": 133333,
+      "data_updated_at": "2026-01-15T11:30:00Z",
+      "windows": [
+        {
+          "window_minutes": 5,
+          "total_events": 460,
+          "bad_events": 0
+        },
+        {
+          "window_minutes": 60,
+          "total_events": 5555,
+          "bad_events": 3
+        },
+        {
+          "window_minutes": 30,
+          "total_events": 2777,
+          "bad_events": 1
+        },
+        {
+          "window_minutes": 360,
+          "total_events": 33333,
+          "bad_events": 13
+        },
+        {
+          "window_minutes": 120,
+          "total_events": 11111,
+          "bad_events": 4
+        },
+        {
+          "window_minutes": 1440,
+          "total_events": 133333,
+          "bad_events": 53
+        },
+        {
+          "window_minutes": 4320,
+          "total_events": 400000,
+          "bad_events": 160
+        }
+      ],
+      "release": {
+        "planned": true,
+        "risk": "medium"
+      }
+    }
+  ]
+}
