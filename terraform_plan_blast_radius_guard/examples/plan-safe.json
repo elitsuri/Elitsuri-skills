@@ -1,0 +1,51 @@
+{
+  "plan": {
+    "author": "platform-team",
+    "created_at": "2026-01-01T09:00:00+00:00",
+    "workspace": "prod",
+    "apply_planned": true
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.assets",
+      "type": "aws_s3_bucket",
+      "mode": "managed",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "acl": "private",
+          "tags": {
+            "owner": "platform",
+            "environment": "prod"
+          }
+        },
+        "after": {
+          "acl": "private",
+          "tags": {
+            "owner": "platform",
+            "environment": "prod"
+          }
+        }
+      }
+    },
+    {
+      "address": "aws_lambda_function.api",
+      "type": "aws_lambda_function",
+      "mode": "managed",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "tags": {
+            "owner": "platform",
+            "environment": "prod"
+          }
+        }
+      }
+    }
+  ]
+}

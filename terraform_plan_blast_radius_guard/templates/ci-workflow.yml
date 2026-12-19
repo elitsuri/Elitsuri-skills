@@ -1,0 +1,42 @@
+# Gate terraform apply on the plan. Adapt paths/workspace to your repo.
+name: terraform-plan-guard
+on:
+  pull_request:
+    paths: ["infra/**"]
+jobs:
+  plan-guard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init -input=false
+      - run: terraform plan -input=false -out=plan.tfplan
+      - run: terraform show -json plan.tfplan > plan.json
+      # Wrap with metadata so freshness/production checks engage.
+      - name: Wrap plan with metadata
+        run: |
+          python3 - <<'PY'
+          import json, datetime
+          plan = json.load(open("plan.json"))
+          plan["plan"] = {
+              "author": __import__("os").environ.get("PLAN_AUTHOR", "platform-team"),
+              "created_at": datetime.datetime.now(
+                  datetime.timezone.utc).isoformat(),
+              "workspace": __import__("os").environ.get("TF_WORKSPACE", "prod"),
+              "apply_planned": True,
+          }
+          json.dump(plan, open("wrapped.json", "w"))
+          PY
+      # FAIL (3) blocks; warnings (2) are reviewed in the PR thread.
+      # Set PLAN_AUTHOR / TF_WORKSPACE env for your repo, and commit
+      # policy-fingerprint.txt from a first `fingerprint` run.
+      - name: Blast-radius gate
+        run: |
+          python3 ../skills/terraform_plan_blast_radius_guard/scripts/terraform_plan_guard.py check wrapped.json || test $? -eq 2
+      - name: Policy fingerprint must match the committed value
+        run: |
+          actual=$(python3 ../skills/terraform_plan_blast_radius_guard/scripts/terraform_plan_guard.py fingerprint wrapped.json)
+          test "$actual" = "$(cat policy-fingerprint.txt)"

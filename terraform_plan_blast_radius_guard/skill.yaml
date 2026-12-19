@@ -1,0 +1,5 @@
+name: terraform-plan-blast-radius-guard
+title: Terraform Plan Blast-Radius Guard
+description: Gate `terraform apply` on the plan itself — detect destroys and replaces of protected resources, production-workspace deletions, newly introduced public exposure (sensitive ports, public ACLs, publicly accessible databases), IAM wildcard policies, encryption or deletion-protection removal, backup-retention cuts, stale or errored plans, and unknown-after-apply critical attributes, with audited expiring waivers, a 0-100 blast-radius score, and a policy fingerprint for CI. Offline, read-only, no API keys, no network, attribute values never printed.
+category: "Work and knowledge"
+include_in_prompt: true

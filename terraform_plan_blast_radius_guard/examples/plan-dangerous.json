@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "author": "platform-team",
+    "created_at": "2026-01-01T09:00:00+00:00",
+    "workspace": "prod",
+    "apply_planned": true
+  },
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.main",
+      "type": "aws_db_instance",
+      "mode": "managed",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "deletion_protection": true
+        },
+        "after": null
+      }
+    },
+    {
+      "address": "aws_security_group.web",
+      "type": "aws_security_group",
+      "mode": "managed",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "ingress": [
+            {
+              "from_port": 443,
+              "to_port": 443,
+              "cidr_blocks": [
+                "10.0.0.0/8"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "ingress": [
+            {
+              "from_port": 22,
+              "to_port": 22,
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_iam_policy.admin",
+      "type": "aws_iam_policy",
+      "mode": "managed",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}]}"
+        }
+      }
+    }
+  ]
+}
