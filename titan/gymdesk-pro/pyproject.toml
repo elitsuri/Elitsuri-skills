@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gymdesk-pro"
+version = "1.0.0"
+description = "GymDesk Pro: gym and fitness-studio management for small operators (Python standard library only, SQLite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["gym", "fitness", "members", "subscriptions", "bookings", "check-ins", "arrears", "sqlite", "cli"]
+dependencies = []
+
+[project.scripts]
+gymdesk = "gymdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

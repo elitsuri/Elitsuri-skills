@@ -1,0 +1,162 @@
+{
+  "notice": "FICTIONAL DEMO DATA - invented for illustration only. No real members, trainers, or businesses. The built-in 'gymdesk demo' command seeds this labelled data (DEMO-prefixed names, fixed 2026 dates) directly into an empty database and refuses to run if members already exist; this file documents the shape of that demo set. All money is integer cents; max_checkins 0 means unlimited.",
+  "plans": [
+    {
+      "name": "DEMO Monthly",
+      "duration_days": 30,
+      "price_cents": 19900,
+      "max_checkins": 0
+    },
+    {
+      "name": "DEMO Quarterly",
+      "duration_days": 90,
+      "price_cents": 49900,
+      "max_checkins": 0
+    },
+    {
+      "name": "DEMO Starter 10 visits",
+      "duration_days": 60,
+      "price_cents": 14900,
+      "max_checkins": 10
+    }
+  ],
+  "trainers": [
+    {
+      "name": "DEMO Trainer One",
+      "specialty": "Yoga"
+    },
+    {
+      "name": "DEMO Trainer Two",
+      "specialty": "Strength"
+    }
+  ],
+  "members": [
+    {
+      "name": "DEMO Member 1",
+      "email": "demo.member1@example.com",
+      "phone": "",
+      "joined_on": "2026-01-05"
+    },
+    {
+      "name": "DEMO Member 2",
+      "email": "demo.member2@example.com",
+      "phone": "",
+      "joined_on": "2026-01-05"
+    },
+    {
+      "name": "DEMO Member 3",
+      "email": "demo.member3@example.com",
+      "phone": "",
+      "joined_on": "2026-01-05"
+    },
+    {
+      "name": "DEMO Member 4",
+      "email": "demo.member4@example.com",
+      "phone": "",
+      "joined_on": "2026-01-05"
+    },
+    {
+      "name": "DEMO Member 5",
+      "email": "demo.member5@example.com",
+      "phone": "",
+      "joined_on": "2026-01-05"
+    },
+    {
+      "name": "DEMO Member 6",
+      "email": "demo.member6@example.com",
+      "phone": "",
+      "joined_on": "2026-01-05"
+    }
+  ],
+  "subscriptions": [
+    {
+      "member": "DEMO Member 1",
+      "plan": "DEMO Monthly",
+      "start_on": "2026-06-01",
+      "end_on": "2026-06-30",
+      "status": "active"
+    },
+    {
+      "member": "DEMO Member 2",
+      "plan": "DEMO Monthly",
+      "start_on": "2026-06-01",
+      "end_on": "2026-06-30",
+      "status": "active",
+      "note": "Fictional. Part-paid, so it appears in arrears."
+    },
+    {
+      "member": "DEMO Member 3",
+      "plan": "DEMO Monthly",
+      "start_on": "2026-05-20",
+      "end_on": "2026-06-18",
+      "status": "active",
+      "note": "Fictional. Expiring soon relative to the demo dates."
+    },
+    {
+      "member": "DEMO Member 4",
+      "plan": "DEMO Monthly",
+      "start_on": "2026-06-01",
+      "end_on": "2026-07-14",
+      "status": "frozen",
+      "frozen_days_total": 14
+    },
+    {
+      "member": "DEMO Member 5",
+      "plan": "DEMO Starter 10 visits",
+      "start_on": "2026-06-01",
+      "end_on": "2026-07-30",
+      "status": "active"
+    },
+    {
+      "member": "DEMO Member 6",
+      "plan": "DEMO Monthly",
+      "start_on": "2026-06-01",
+      "end_on": "2026-06-30",
+      "status": "active"
+    }
+  ],
+  "class_sessions": [
+    {
+      "trainer": "DEMO Trainer One",
+      "title": "DEMO Sunrise Yoga",
+      "session_on": "2026-06-16",
+      "start_time": "07:00",
+      "duration_min": 60,
+      "capacity": 2,
+      "room": "Studio A",
+      "note": "Fictional. Full, with a waitlisted booking, to demonstrate promotion on cancel."
+    },
+    {
+      "trainer": "DEMO Trainer Two",
+      "title": "DEMO Strength Basics",
+      "session_on": "2026-06-16",
+      "start_time": "18:00",
+      "duration_min": 45,
+      "capacity": 10,
+      "room": "Studio B"
+    },
+    {
+      "trainer": "DEMO Trainer One",
+      "title": "DEMO Morning Yoga",
+      "session_on": "2026-06-17",
+      "start_time": "07:00",
+      "duration_min": 60,
+      "capacity": 10,
+      "room": "Studio A"
+    },
+    {
+      "trainer": "DEMO Trainer Two",
+      "title": "DEMO Lunch Strength",
+      "session_on": "2026-06-18",
+      "start_time": "12:00",
+      "duration_min": 45,
+      "capacity": 10,
+      "room": "Studio B"
+    }
+  ],
+  "also_seeded": [
+    "7 bookings across the sessions, including booked and waitlisted states",
+    "7 check-ins on fixed 2026 dates",
+    "6 payments against subscriptions, including a part-payment that leaves arrears"
+  ]
+}
