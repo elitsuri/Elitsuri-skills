@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# StockDesk data (מקומי בלבד — לא נכנס לגיט)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+stockdesk.db
+demo.db
+data/
+
+# פלטים מקומיים
+dashboard.md
+*.csv
+!examples/*.csv
+
+# עורכים / מערכת הפעלה
+.idea/
+.vscode/
+.DS_Store
+.env
