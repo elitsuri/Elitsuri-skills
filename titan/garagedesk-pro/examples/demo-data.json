@@ -1,0 +1,8 @@
+{
+  "note": "Fictional demo data description. Load the real demo dataset with: garagedesk --db demo.db demo",
+  "customers": ["Dana Levi (private)", "Northwind Delivery (fleet)", "Omar Haddad (private)"],
+  "vehicles": ["12-345-67 Toyota Corolla", "98-765-43 Ford Transit", "55-111-22 Hyundai i20", "77-222-33 Kia Picanto"],
+  "mechanics": ["Alex Cohen (senior)", "Maya Rosen (diagnostician)", "Samir Nasser (mechanic)"],
+  "bays": ["Bay 1 (lift)", "Bay 2 (lift)", "Bay 3 (diagnostics)"],
+  "parts": ["Oil filter", "Brake pads front", "Battery 60Ah", "Spark plug", "Air filter", "Timing belt kit", "Coolant 4L", "Wiper blade"]
+}

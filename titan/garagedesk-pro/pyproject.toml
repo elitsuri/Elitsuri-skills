@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "garagedesk-pro"
+version = "1.0.0"
+description = "Local-first management for small auto workshops and garages"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["garage", "auto workshop", "work orders", "appointments", "parts inventory", "billing", "sqlite", "local-first"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: Other Audience",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.scripts]
+garagedesk = "garagedesk.cli:main"
+
+[project.urls]
+
+[tool.setuptools.packages.find]
+where = ["src"]
