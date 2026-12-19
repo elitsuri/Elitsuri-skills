@@ -1,0 +1,5 @@
+name: cron-collision-dst-guard
+title: Cron Collision & DST Guard
+description: Stop scheduled jobs from colliding, double-running, or vanishing at a daylight-saving change — compute real fire times in named timezones with explicit DST skip/ambiguity policy, detect shared-resource overlaps (including runs started before the window), self-overlap, minimum-gap, quiet-hours and max-fires-per-day violations, and gate schedule changes in CI with honest totals. Offline, read-only, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true

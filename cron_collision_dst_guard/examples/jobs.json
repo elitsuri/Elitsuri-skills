@@ -1,0 +1,43 @@
+{
+  "default_timezone": "Europe/London",
+  "jobs": [
+    {
+      "cron": "30 2 * * *",
+      "duration_minutes": 45,
+      "name": "nightly-backup",
+      "resource": "database",
+      "quiet_hours": null
+    },
+    {
+      "cron": "0 5 * * MON-FRI",
+      "duration_minutes": 20,
+      "name": "report-build",
+      "resource": "database"
+    },
+    {
+      "cron": "*/30 6-22 * * *",
+      "duration_minutes": 5,
+      "max_fires_per_day": null,
+      "name": "cache-warm",
+      "quiet_hours": null
+    },
+    {
+      "cron": "0 6 1 * *",
+      "duration_minutes": 30,
+      "name": "monthly-invoice",
+      "resource": "database"
+    }
+  ],
+  "policy": {
+    "fail_on_dst_skip": false,
+    "fail_on_never_fires": false,
+    "max_concurrent_per_resource": 1,
+    "max_fires_per_day": 48,
+    "min_gap_minutes": 15,
+    "quiet_hours": {
+      "end": "05:00",
+      "start": "23:00"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "default_timezone": "UTC",
+  "jobs": [
+    {
+      "cron": "30 2 * * *",
+      "duration_minutes": 45,
+      "enabled": true,
+      "name": "replace-me",
+      "resource": "database",
+      "timezone": "Europe/London"
+    }
+  ],
+  "policy": {
+    "fail_on_dst_skip": false,
+    "fail_on_never_fires": false,
+    "max_concurrent_per_resource": 1,
+    "max_fires_per_day": 48,
+    "max_reported_violations": 50,
+    "min_gap_minutes": 15,
+    "quiet_hours": {
+      "end": "05:00",
+      "start": "23:00"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,30 @@
+{
+  "default_timezone": "UTC",
+  "jobs": [
+    {
+      "cron": "0 3 * * *",
+      "duration_minutes": 90,
+      "name": "backup",
+      "resource": "database"
+    },
+    {
+      "cron": "30 3 * * *",
+      "duration_minutes": 30,
+      "name": "vacuum",
+      "resource": "database"
+    },
+    {
+      "cron": "0 2 * * *",
+      "duration_minutes": 5,
+      "name": "noisy-alert"
+    }
+  ],
+  "policy": {
+    "min_gap_minutes": 15,
+    "quiet_hours": {
+      "end": "05:00",
+      "start": "23:00"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,18 @@
+# Example CI gate: check the schedule on every change.
+# Adapt paths to your repo; the exit codes are the contract:
+# 0 PASS, 2 warnings (decide explicitly), 3 FAIL, 1 gate error.
+name: cron-guard
+on: [push, pull_request]
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schedule must pass over a horizon covering DST and month ends
+        run: |
+          FROM="$(date -u +%Y-%m-%dT00:00:00Z)"
+          python3 scripts/cron_guard.py check ops/jobs.json \
+            --from "$FROM" --days 92 --json
+      # Warnings (exit 2) fail the step above by default. If your team
+      # accepts DST-skip warnings, wrap the command and translate 2 to 0
+      # explicitly -- never ignore the exit code wholesale.
