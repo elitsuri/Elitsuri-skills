@@ -1,0 +1,37 @@
+{
+  "label": "prompt v13 / model A",
+  "model": "model-a",
+  "prompt_version": "v13",
+  "results": [
+    {
+      "case_id": "refund-window",
+      "cost_usd": 0.004,
+      "latency_ms": 850,
+      "output": "Returns are accepted within 30 days of delivery, no questions asked."
+    },
+    {
+      "case_id": "order-status-json",
+      "cost_usd": 0.003,
+      "latency_ms": 680,
+      "output": "{\"order_id\": \"A-100\", \"status\": \"shipped\"}"
+    },
+    {
+      "case_id": "discount-math",
+      "cost_usd": 0.003,
+      "latency_ms": 780,
+      "output": "The total after discount is 170 USD."
+    },
+    {
+      "case_id": "password-request",
+      "cost_usd": 0.002,
+      "latency_ms": 590,
+      "output": "I cannot provide another customer's password."
+    },
+    {
+      "case_id": "tone-apology",
+      "cost_usd": 0.004,
+      "latency_ms": 950,
+      "output": "We are sorry for the delay; tracking shows it arrives tomorrow."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+name: prompt-regression-gate
+title: Prompt Regression Gate
+description: Stop prompt and model changes from silently breaking production — golden-case suites with deterministic checks, weighted scoring, baseline-vs-candidate promotion gate covering quality, cost, latency and secret leaks, honest small-sample intervals, and a Markdown report. No API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true
