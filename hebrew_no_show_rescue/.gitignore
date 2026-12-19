@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+*.json
+!examples/ledger.example.json

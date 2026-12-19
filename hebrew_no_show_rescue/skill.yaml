@@ -1,0 +1,5 @@
+name: hebrew_no_show_rescue
+title: Hebrew No-Show Rescue
+description: Cut appointment no-shows for a local business in Hebrew — explainable risk scoring, a 3-stage reminder plan behind a hard consent/quiet-hours/anti-spam gate, one-at-a-time waitlist backfill for freed slots, and honest no-show rates with denominators.
+category: "Work and knowledge"
+include_in_prompt: true

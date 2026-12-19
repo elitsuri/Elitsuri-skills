@@ -59,3 +59,6 @@ own README, protocol docs, templates, scripts and tests.
   review growth for local businesses: hard request gate (no fake
   reviews, incentives or gating), 48-hour negative-review SLA, themed
   root-cause fixes and honest small-sample metrics.
+- `hebrew_no_show_rescue` — cut appointment no-shows: explainable risk
+  scoring, 3-stage reminders behind a consent/quiet-hours gate,
+  one-at-a-time waitlist backfill, honest rates with denominators.

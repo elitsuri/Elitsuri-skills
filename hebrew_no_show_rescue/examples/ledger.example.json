@@ -1,0 +1,129 @@
+{
+  "appointments": [
+    {
+      "booked_at": "2026-12-01T09:00",
+      "consent": true,
+      "duration_min": 45,
+      "first_visit": true,
+      "id": "a1",
+      "opted_out": false,
+      "previous_no_shows": 1,
+      "reminders_sent": 0,
+      "service": "checkup",
+      "starts_at": "2026-12-20T10:00",
+      "status": "booked",
+      "value_ils": 350,
+      "stages_sent": []
+    },
+    {
+      "booked_at": "2026-12-18T09:00",
+      "consent": true,
+      "duration_min": 45,
+      "first_visit": false,
+      "id": "a2",
+      "opted_out": false,
+      "previous_no_shows": 0,
+      "reminders_sent": 2,
+      "service": "checkup",
+      "starts_at": "2026-12-20T11:00",
+      "status": "confirmed",
+      "value_ils": 350,
+      "stages_sent": [
+        "value_72h",
+        "confirm_24h"
+      ]
+    },
+    {
+      "booked_at": "2026-12-10T09:00",
+      "consent": true,
+      "duration_min": 45,
+      "first_visit": false,
+      "id": "a3",
+      "opted_out": false,
+      "previous_no_shows": 0,
+      "reminders_sent": 1,
+      "service": "checkup",
+      "starts_at": "2026-12-21T10:00",
+      "status": "cancelled",
+      "value_ils": 350,
+      "stages_sent": [
+        "value_72h"
+      ]
+    },
+    {
+      "booked_at": "2026-11-20T09:00",
+      "consent": true,
+      "duration_min": 45,
+      "first_visit": false,
+      "id": "a4",
+      "opted_out": false,
+      "previous_no_shows": 0,
+      "reminders_sent": 3,
+      "service": "checkup",
+      "starts_at": "2026-12-05T10:00",
+      "status": "no_show",
+      "value_ils": 350,
+      "stages_sent": [
+        "value_72h",
+        "confirm_24h",
+        "directions_3h"
+      ]
+    },
+    {
+      "booked_at": "2026-12-01T09:00",
+      "consent": true,
+      "duration_min": 45,
+      "first_visit": false,
+      "id": "a5",
+      "opted_out": false,
+      "previous_no_shows": 0,
+      "recovered": true,
+      "reminders_sent": 2,
+      "service": "checkup",
+      "starts_at": "2026-12-06T10:00",
+      "status": "completed",
+      "value_ils": 350,
+      "stages_sent": [
+        "confirm_24h",
+        "directions_3h"
+      ]
+    }
+  ],
+  "business_slug": "demo-clinic",
+  "note": "all data fictional; ids are internal slugs, never names or phones",
+  "waitlist": [
+    {
+      "consent": true,
+      "duration_min": 45,
+      "id": "w1",
+      "min_notice_hours": 4,
+      "opted_out": false,
+      "service": "checkup",
+      "waiting_since": "2026-12-12",
+      "offers_sent": 0,
+      "declined_slots": []
+    },
+    {
+      "consent": true,
+      "duration_min": 60,
+      "id": "w2",
+      "min_notice_hours": 4,
+      "opted_out": false,
+      "service": "checkup",
+      "waiting_since": "2026-12-01",
+      "offers_sent": 0,
+      "declined_slots": []
+    },
+    {
+      "consent": false,
+      "duration_min": 45,
+      "id": "w3",
+      "min_notice_hours": 0,
+      "opted_out": false,
+      "service": "checkup",
+      "waiting_since": "2026-12-01",
+      "offers_sent": 0,
+      "declined_slots": []
+    }
+  ]
+}
