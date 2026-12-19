@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoicedesk-pro"
+version = "1.0.0"
+description = "InvoiceDesk Pro: zero-dependency quotes, invoices, credit notes, payments, recurring templates, reports, and CSV import/export for small businesses."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["invoicing", "billing", "sqlite", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+[project.scripts]
+invoicedesk = "invoicedesk.cli:main"
+
+[project.urls]
+Documentation = "docs/USER_GUIDE.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]

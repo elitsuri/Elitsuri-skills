@@ -1,0 +1,73 @@
+{
+  "_notice": "FICTIONAL DEMO DATA. Every name, address, and amount in this file is invented for illustration only. It does not describe any real person, business, or transaction.",
+  "catalog_items": [
+    {
+      "active": true,
+      "name": "Consulting hour (demo)",
+      "sku": "DEMO-CONSULT",
+      "tax_bps": 2000,
+      "unit_price_cents": 10000
+    },
+    {
+      "active": true,
+      "name": "Managed hosting month (demo)",
+      "sku": "DEMO-HOSTING",
+      "tax_bps": 0,
+      "unit_price_cents": 5000
+    }
+  ],
+  "clients": [
+    {
+      "address": "1 Example Street, Example Town",
+      "email": "billing@demo-client-one.example",
+      "name": "Demo Client One Ltd (fictional)",
+      "notes": "Fictional demo client.",
+      "payment_terms_days": 30,
+      "phone": "",
+      "tax_id": "DEMO-0001"
+    },
+    {
+      "address": "2 Sample Avenue, Sample City",
+      "email": "accounts@demo-client-two.example",
+      "name": "Demo Client Two Studio (fictional)",
+      "notes": "Fictional demo client.",
+      "payment_terms_days": 14,
+      "phone": "",
+      "tax_id": "DEMO-0002"
+    }
+  ],
+  "currency": "USD",
+  "example_invoice_lines": [
+    {
+      "_hand_checked": "2 x 10000 = 20000; 10% discount = 2000; net 18000; 20% tax on net = 3600; gross 21600 cents.",
+      "description": "Consulting (demo)",
+      "discount_bps": 1000,
+      "quantity": 2,
+      "tax_bps": 2000,
+      "unit_price_cents": 10000
+    },
+    {
+      "_hand_checked": "gross 5000 cents. Document totals: net 23000, tax 3600, gross 26600 cents.",
+      "description": "Hosting (demo)",
+      "discount_bps": 0,
+      "quantity": 1,
+      "tax_bps": 0,
+      "unit_price_cents": 5000
+    }
+  ],
+  "example_recurring_template": {
+    "currency": "USD",
+    "frequency": "monthly",
+    "lines": [
+      {
+        "description": "Managed hosting month (demo)",
+        "discount_bps": 0,
+        "quantity": 1,
+        "tax_bps": 0,
+        "unit_price_cents": 5000
+      }
+    ],
+    "name": "Monthly hosting (demo)",
+    "payment_terms_days": 30
+  }
+}
