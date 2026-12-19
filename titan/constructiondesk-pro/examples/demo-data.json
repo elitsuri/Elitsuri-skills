@@ -1,0 +1,282 @@
+{
+  "budget_lines": [
+    {
+      "category": "Foundations",
+      "id": 1,
+      "project_id": 1,
+      "notes": "Excavation and concrete",
+      "planned": "28000.00"
+    },
+    {
+      "category": "Framing",
+      "id": 2,
+      "project_id": 1,
+      "notes": "Timber and structural work",
+      "planned": "34000.00"
+    },
+    {
+      "category": "Finishes",
+      "id": 3,
+      "project_id": 1,
+      "notes": "Interior finishes",
+      "planned": "22000.00"
+    }
+  ],
+  "change_orders": [
+    {
+      "amount": "8500.00",
+      "description": "Higher-spec wall and roof insulation requested by the client",
+      "id": 1,
+      "note": "Approved change orders adjust the revised contract: 120000.00 + 8500.00 = 128500.00.",
+      "project_id": 1,
+      "status": "approved",
+      "title": "Upgraded insulation package"
+    }
+  ],
+  "clients": [
+    {
+      "address": "12 Example Avenue",
+      "email": "projects@harborview.example",
+      "id": 1,
+      "name": "Harborview Homes LLC",
+      "phone": "555-0101",
+      "contact": "Example Contact"
+    },
+    {
+      "address": "48 Sample Road",
+      "email": "owner@maplestreet.example",
+      "id": 2,
+      "name": "Maple Street Bakery",
+      "phone": "555-0102",
+      "contact": "Example Contact"
+    }
+  ],
+  "derived_example": {
+    "actual_expenses_excluding_voided": "22000.50",
+    "material_shortage_example": "Concrete blocks: planned 2000, received 1200, used 900, on hand 300, still to receive 800.",
+    "outstanding_balance": "15000.00",
+    "remaining_to_invoice": "73500.00",
+    "revised_contract": "128500.00",
+    "total_invoiced": "55000.00",
+    "total_paid": "40000.00"
+  },
+  "expenses": [
+    {
+      "amount": "9250.50",
+      "budget_line_id": 1,
+      "category": "Foundations",
+      "id": 1,
+      "project_id": 1,
+      "vendor": "Demo Concrete Co",
+      "void_reason": "",
+      "voided": false,
+      "notes": "Ready-mix concrete delivery",
+      "expense_date": "2026-03-20"
+    },
+    {
+      "amount": "12750.00",
+      "budget_line_id": 2,
+      "category": "Framing",
+      "id": 2,
+      "project_id": 1,
+      "vendor": "Sample Timber Yard",
+      "void_reason": "",
+      "voided": false,
+      "notes": "Lumber package",
+      "expense_date": "2026-04-10"
+    },
+    {
+      "amount": "500.00",
+      "budget_line_id": 2,
+      "category": "Framing",
+      "id": 3,
+      "project_id": 1,
+      "vendor": "Sample Timber Yard",
+      "void_reason": "Duplicate of the lumber package invoice",
+      "voided": true,
+      "notes": "Duplicate delivery note entered in error",
+      "expense_date": "2026-04-10"
+    }
+  ],
+  "invoices": [
+    {
+      "amount": "30000.00",
+      "description": "Progress invoice: foundations stage",
+      "due_date": "2026-04-15",
+      "id": 1,
+      "number": "INV-0001",
+      "project_id": 1,
+      "issue_date": "2026-04-01",
+      "status": "paid"
+    },
+    {
+      "amount": "25000.00",
+      "description": "Progress invoice: framing stage deposit",
+      "due_date": "2026-05-15",
+      "id": 2,
+      "number": "INV-0002",
+      "project_id": 1,
+      "issue_date": "2026-05-01",
+      "status": "partially_paid"
+    }
+  ],
+  "materials": [
+    {
+      "id": 1,
+      "name": "Concrete blocks",
+      "planned": 2000,
+      "project_id": 1,
+      "received": 1200,
+      "unit": "pcs",
+      "unit_cost": "2.40",
+      "used": 900,
+      "supplier": "Demo Builders Merchant"
+    },
+    {
+      "id": 2,
+      "name": "Framing lumber",
+      "planned": 300,
+      "project_id": 1,
+      "received": 300,
+      "unit": "boards",
+      "unit_cost": "18.75",
+      "used": 180,
+      "supplier": "Demo Builders Merchant"
+    }
+  ],
+  "note": "Fictional example data for ConstructionDesk Pro. All names, addresses and amounts are invented for demonstration. Money values are decimal strings in major currency units; the application stores them as integer cents.",
+  "payments": [
+    {
+      "amount": "30000.00",
+      "id": 1,
+      "invoice_id": 1,
+      "method": "bank transfer",
+      "payment_date": "2026-04-12"
+    },
+    {
+      "amount": "10000.00",
+      "id": 2,
+      "invoice_id": 2,
+      "method": "bank transfer",
+      "payment_date": "2026-05-01"
+    }
+  ],
+  "projects": [
+    {
+      "client_id": 1,
+      "contract_value": "120000.00",
+      "end_date": "2026-09-30",
+      "id": 1,
+      "name": "Riverside Duplex Build",
+      "site_address": "7 Demo Lane",
+      "start_date": "2026-03-02",
+      "status": "active",
+      "manager": "Example Manager"
+    },
+    {
+      "client_id": 2,
+      "contract_value": "38500.00",
+      "end_date": "2026-12-18",
+      "id": 2,
+      "name": "Bakery Fit-Out",
+      "site_address": "48 Sample Road",
+      "start_date": "2026-10-05",
+      "status": "planned",
+      "manager": "Example Manager"
+    }
+  ],
+  "safety_checks": [
+    {
+      "id": 1,
+      "project_id": 1,
+      "check_date": "2026-04-02",
+      "inspector": "Example Inspector",
+      "item": "Scaffold guardrail, north elevation",
+      "result": "fail",
+      "corrective_due": "2026-04-06",
+      "notes": "Top guardrail absent above the loading bay",
+      "resolved": true,
+      "resolved_date": "2026-04-05"
+    }
+  ],
+  "subcontractors": [
+    {
+      "email": "jobs@brightspark.example",
+      "id": 1,
+      "name": "BrightSpark Electrical",
+      "phone": "555-0111",
+      "trade": "Electrical"
+    },
+    {
+      "email": "crew@flowline.example",
+      "id": 2,
+      "name": "FlowLine Plumbing",
+      "phone": "555-0112",
+      "trade": "Plumbing"
+    }
+  ],
+  "subcontracts": [
+    {
+      "end_date": "2026-08-14",
+      "id": 1,
+      "project_id": 1,
+      "start_date": "2026-04-20",
+      "status": "active",
+      "subcontractor_id": 1,
+      "trade": "Electrical",
+      "agreed": "18500.00"
+    }
+  ],
+  "tasks": [
+    {
+      "depends_on": null,
+      "due_date": "2026-03-13",
+      "id": 1,
+      "milestone": false,
+      "progress_percent": 100,
+      "project_id": 1,
+      "title": "Site preparation",
+      "status": "done"
+    },
+    {
+      "depends_on": 1,
+      "due_date": "2026-04-03",
+      "id": 2,
+      "milestone": true,
+      "progress_percent": 60,
+      "project_id": 1,
+      "title": "Foundation pour",
+      "status": "in_progress"
+    },
+    {
+      "depends_on": 2,
+      "due_date": "2026-05-29",
+      "id": 3,
+      "milestone": true,
+      "progress_percent": 0,
+      "project_id": 1,
+      "title": "Framing",
+      "status": "pending"
+    }
+  ],
+  "daily_logs": [
+    {
+      "id": 1,
+      "project_id": 1,
+      "log_date": "2026-03-20",
+      "crew_count": 6,
+      "weather": "Dry, light wind",
+      "work_done": "Foundation concrete poured for unit A",
+      "delays": ""
+    },
+    {
+      "id": 2,
+      "project_id": 1,
+      "log_date": "2026-03-23",
+      "crew_count": 4,
+      "weather": "Rain until midday",
+      "work_done": "Formwork stripped, blockwork started",
+      "delays": "Rain delayed start by two hours"
+    }
+  ]
+}
