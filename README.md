@@ -55,3 +55,7 @@ own README, protocol docs, templates, scripts and tests.
 - `system_business_ai_cost_guard` — AI/API spend guardrail per project:
   ILS budget ledger, burn-rate forecast, margin floor and a hard spend
   gate before paid generation or automation runs.
+- `hebrew_review_reputation_engine` — ethical Hebrew Google/Facebook
+  review growth for local businesses: hard request gate (no fake
+  reviews, incentives or gating), 48-hour negative-review SLA, themed
+  root-cause fixes and honest small-sample metrics.
