@@ -1,0 +1,276 @@
+{
+  "note": "Fictional demo data for MenuDesk. Prices in ILS, sale prices before 18% VAT.",
+  "target_food_cost_percent": "30",
+  "ingredients": [
+    {
+      "name": "Chicken breast",
+      "unit": "kg",
+      "price_per_unit": "38.00",
+      "waste_percent": "12"
+    },
+    {
+      "name": "Ground beef",
+      "unit": "kg",
+      "price_per_unit": "62.00",
+      "waste_percent": "8"
+    },
+    {
+      "name": "Rice",
+      "unit": "kg",
+      "price_per_unit": "7.50",
+      "waste_percent": "2"
+    },
+    {
+      "name": "Potatoes",
+      "unit": "kg",
+      "price_per_unit": "4.80",
+      "waste_percent": "20"
+    },
+    {
+      "name": "Tomatoes",
+      "unit": "kg",
+      "price_per_unit": "9.00",
+      "waste_percent": "10"
+    },
+    {
+      "name": "Lettuce",
+      "unit": "kg",
+      "price_per_unit": "14.00",
+      "waste_percent": "25"
+    },
+    {
+      "name": "Burger bun",
+      "unit": "unit",
+      "price_per_unit": "1.60",
+      "waste_percent": "5"
+    },
+    {
+      "name": "Cheese slice",
+      "unit": "unit",
+      "price_per_unit": "1.10",
+      "waste_percent": "0"
+    },
+    {
+      "name": "Egg",
+      "unit": "unit",
+      "price_per_unit": "0.85",
+      "waste_percent": "3"
+    },
+    {
+      "name": "Milk",
+      "unit": "liter",
+      "price_per_unit": "6.40",
+      "waste_percent": "4"
+    },
+    {
+      "name": "Coffee beans",
+      "unit": "kg",
+      "price_per_unit": "95.00",
+      "waste_percent": "3"
+    },
+    {
+      "name": "Olive oil",
+      "unit": "liter",
+      "price_per_unit": "32.00",
+      "waste_percent": "1"
+    },
+    {
+      "name": "Pasta",
+      "unit": "kg",
+      "price_per_unit": "8.90",
+      "waste_percent": "1"
+    },
+    {
+      "name": "Cream",
+      "unit": "liter",
+      "price_per_unit": "18.50",
+      "waste_percent": "5"
+    },
+    {
+      "name": "Avocado",
+      "unit": "unit",
+      "price_per_unit": "4.50",
+      "waste_percent": "15"
+    },
+    {
+      "name": "Bread slice",
+      "unit": "unit",
+      "price_per_unit": "0.90",
+      "waste_percent": "6"
+    }
+  ],
+  "dishes": [
+    {
+      "name": "Grilled chicken plate",
+      "category": "Mains",
+      "sale_price_ex_vat": "52.00",
+      "recipe": [
+        {
+          "ingredient": "Chicken breast",
+          "quantity": "0.200"
+        },
+        {
+          "ingredient": "Rice",
+          "quantity": "0.150"
+        },
+        {
+          "ingredient": "Potatoes",
+          "quantity": "0.120"
+        },
+        {
+          "ingredient": "Olive oil",
+          "quantity": "0.010"
+        }
+      ]
+    },
+    {
+      "name": "Classic burger",
+      "category": "Mains",
+      "sale_price_ex_vat": "48.00",
+      "recipe": [
+        {
+          "ingredient": "Ground beef",
+          "quantity": "0.180"
+        },
+        {
+          "ingredient": "Burger bun",
+          "quantity": "1"
+        },
+        {
+          "ingredient": "Cheese slice",
+          "quantity": "1"
+        },
+        {
+          "ingredient": "Tomatoes",
+          "quantity": "0.040"
+        },
+        {
+          "ingredient": "Lettuce",
+          "quantity": "0.030"
+        },
+        {
+          "ingredient": "Potatoes",
+          "quantity": "0.150"
+        }
+      ]
+    },
+    {
+      "name": "Cream pasta",
+      "category": "Mains",
+      "sale_price_ex_vat": "44.00",
+      "recipe": [
+        {
+          "ingredient": "Pasta",
+          "quantity": "0.140"
+        },
+        {
+          "ingredient": "Cream",
+          "quantity": "0.120"
+        },
+        {
+          "ingredient": "Cheese slice",
+          "quantity": "1"
+        },
+        {
+          "ingredient": "Olive oil",
+          "quantity": "0.008"
+        }
+      ]
+    },
+    {
+      "name": "Garden salad",
+      "category": "Starters",
+      "sale_price_ex_vat": "34.00",
+      "recipe": [
+        {
+          "ingredient": "Lettuce",
+          "quantity": "0.120"
+        },
+        {
+          "ingredient": "Tomatoes",
+          "quantity": "0.150"
+        },
+        {
+          "ingredient": "Avocado",
+          "quantity": "0.5"
+        },
+        {
+          "ingredient": "Olive oil",
+          "quantity": "0.015"
+        }
+      ]
+    },
+    {
+      "name": "Avocado toast",
+      "category": "Breakfast",
+      "sale_price_ex_vat": "32.00",
+      "recipe": [
+        {
+          "ingredient": "Bread slice",
+          "quantity": "2"
+        },
+        {
+          "ingredient": "Avocado",
+          "quantity": "1"
+        },
+        {
+          "ingredient": "Egg",
+          "quantity": "1"
+        }
+      ]
+    },
+    {
+      "name": "Shakshuka",
+      "category": "Breakfast",
+      "sale_price_ex_vat": "38.00",
+      "recipe": [
+        {
+          "ingredient": "Egg",
+          "quantity": "3"
+        },
+        {
+          "ingredient": "Tomatoes",
+          "quantity": "0.250"
+        },
+        {
+          "ingredient": "Bread slice",
+          "quantity": "2"
+        },
+        {
+          "ingredient": "Olive oil",
+          "quantity": "0.020"
+        }
+      ]
+    },
+    {
+      "name": "Cappuccino",
+      "category": "Drinks",
+      "sale_price_ex_vat": "14.00",
+      "recipe": [
+        {
+          "ingredient": "Coffee beans",
+          "quantity": "0.018"
+        },
+        {
+          "ingredient": "Milk",
+          "quantity": "0.150"
+        }
+      ]
+    },
+    {
+      "name": "Iced coffee",
+      "category": "Drinks",
+      "sale_price_ex_vat": "16.00",
+      "recipe": [
+        {
+          "ingredient": "Coffee beans",
+          "quantity": "0.020"
+        },
+        {
+          "ingredient": "Milk",
+          "quantity": "0.200"
+        }
+      ]
+    }
+  ]
+}

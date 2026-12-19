@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Local data (never commit a real time-tracking database)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.csv
+!examples/*.json
+report.pdf
+report.html
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

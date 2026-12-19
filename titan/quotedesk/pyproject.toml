@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quotedesk"
+version = "1.0.0"
+description = "QuoteDesk: local quote generator for Israeli tradespeople/professionals (Python standard library only, SQLite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["quotes", "vat", "tradespeople", "israel", "sqlite", "cli"]
+dependencies = []
+
+[project.scripts]
+quotedesk = "quotedesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

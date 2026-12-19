@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "profitdesk"
+version = "1.0.0"
+description = "ProfitDesk: online-store profit calculator for Israeli small businesses (Python standard library only, SQLite, Hebrew RTL web UI)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["profit", "ecommerce", "vat", "roas", "israel", "sqlite", "cli"]
+dependencies = []
+
+[project.scripts]
+profitdesk = "profitdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

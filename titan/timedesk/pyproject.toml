@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timedesk"
+version = "1.0.0"
+description = "TimeDesk: billable-hours time clock for freelancers and offices (Python standard library only, SQLite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["time-tracking", "billing", "freelance", "vat", "sqlite", "cli"]
+dependencies = []
+
+[project.scripts]
+timedesk = "timedesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

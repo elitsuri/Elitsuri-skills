@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "menudesk"
+version = "1.0.0"
+description = "MenuDesk: dish costing for restaurants and cafes (Python standard library only, SQLite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["restaurant", "menu", "food-cost", "dish-costing", "recipes", "sqlite", "cli"]
+dependencies = []
+
+[project.scripts]
+menudesk = "menudesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

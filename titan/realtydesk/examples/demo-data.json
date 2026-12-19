@@ -1,0 +1,70 @@
+{
+  "note": "Fictional demo data only - invented names and 050-0000xxx numbers.",
+  "clients": [
+    {
+      "name": "Demo Buyer",
+      "phone": "050-0000001",
+      "kind": "buyer",
+      "budget_max": 2400000,
+      "areas": [
+        "Ramat Gan",
+        "Givatayim"
+      ],
+      "rooms_min": 4,
+      "requirements": [
+        "parking",
+        "elevator"
+      ],
+      "status": "in_talks"
+    },
+    {
+      "name": "Demo Renter",
+      "phone": "050-0000003",
+      "kind": "renter",
+      "budget_max": 6500,
+      "areas": [
+        "Tel Aviv"
+      ],
+      "rooms_min": 3,
+      "requirements": [
+        "aircon"
+      ],
+      "status": "viewed"
+    }
+  ],
+  "properties": [
+    {
+      "address": "Demo Street 10",
+      "area": "Ramat Gan",
+      "city": "Ramat Gan",
+      "listing_type": "sale",
+      "price": 2290000,
+      "rooms": 4,
+      "floor": 3,
+      "owner_name": "Demo Owner",
+      "owner_phone": "050-0000101",
+      "features": [
+        "parking",
+        "elevator",
+        "balcony",
+        "mamad"
+      ]
+    },
+    {
+      "address": "Example Road 3",
+      "area": "Tel Aviv",
+      "city": "Tel Aviv",
+      "listing_type": "rent",
+      "price": 6200,
+      "rooms": 3,
+      "floor": 4,
+      "owner_name": "Demo Owner 2",
+      "owner_phone": "050-0000104",
+      "features": [
+        "aircon",
+        "balcony",
+        "furnished"
+      ]
+    }
+  ]
+}

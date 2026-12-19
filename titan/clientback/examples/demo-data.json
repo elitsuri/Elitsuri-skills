@@ -1,0 +1,13 @@
+{
+  "note": "Fictional demo data mirroring `clientback seed-demo`. Dates in the seed are relative to today so the due list and birthdays always demonstrate correctly; amounts are in local currency.",
+  "clients": [
+    {"name": "Dana Example", "phone": "050-0000001", "typical_interval_days": 21, "last_treatment": "Gel nails", "state": "overdue, birthday this week"},
+    {"name": "Noa Example", "phone": "050-0000002", "typical_interval_days": 45, "last_treatment": "Highlights", "state": "overdue"},
+    {"name": "Maya Test", "phone": "050-0000003", "typical_interval_days": 21, "last_treatment": "Haircut", "state": "active, birthday this week"},
+    {"name": "Shira Demo", "phone": "050-0000004", "typical_interval_days": 30, "last_treatment": "Facial", "state": "due soon, returned after a past win-back message"},
+    {"name": "Hila Fake", "phone": "050-0000005", "typical_interval_days": 90, "last_treatment": "Hair straightening", "state": "overdue"},
+    {"name": "Roni Example", "phone": "050-0000006", "typical_interval_days": 7, "last_treatment": "Manicure", "state": "active, birthday tomorrow"},
+    {"name": "Tamar Example", "phone": "050-0000007", "typical_interval_days": 28, "last_treatment": "Pedicure", "state": "overdue"},
+    {"name": "Lior Test", "phone": "050-0000008", "typical_interval_days": null, "last_treatment": "Haircut", "state": "new, single visit"}
+  ]
+}

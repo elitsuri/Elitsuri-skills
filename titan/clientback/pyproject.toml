@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clientback"
+version = "1.0.0"
+description = "ClientBack: win-back tool for hair salons, cosmeticians and nail studios (Python standard library only, SQLite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["salon", "win-back", "client-retention", "beauty", "sqlite", "cli"]
+dependencies = []
+
+[project.scripts]
+clientback = "clientback.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

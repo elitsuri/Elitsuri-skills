@@ -1,0 +1,122 @@
+{
+  "note": "Fictional demo data only. Dates are illustrative; seed-demo places entries relative to today.",
+  "clients": [
+    {
+      "name": "Barak Law (demo)",
+      "email": null
+    },
+    {
+      "name": "Levy Accounting (demo)",
+      "email": "office@levy.example"
+    },
+    {
+      "name": "Northwind Studio (demo)",
+      "email": "hello@northwind.example"
+    }
+  ],
+  "projects": [
+    {
+      "client": "Barak Law (demo)",
+      "name": "Contract review support",
+      "hourly_rate": "450.00",
+      "rounding_minutes": 6
+    },
+    {
+      "client": "Levy Accounting (demo)",
+      "name": "Monthly bookkeeping automation",
+      "hourly_rate": "320.00",
+      "rounding_minutes": 0
+    },
+    {
+      "client": "Northwind Studio (demo)",
+      "name": "Brand website",
+      "hourly_rate": "280.00",
+      "rounding_minutes": 6
+    },
+    {
+      "client": "Northwind Studio (demo)",
+      "name": "Landing page fixes",
+      "hourly_rate": "250.00",
+      "rounding_minutes": 15
+    }
+  ],
+  "entries": [
+    {
+      "client": "Northwind Studio (demo)",
+      "project": "Brand website",
+      "description": "Previous month kickoff",
+      "entry_date": "2026-11-21",
+      "raw_seconds": 10800,
+      "billable_seconds": 10800,
+      "amount": "840.00",
+      "billable": true,
+      "billed": true
+    },
+    {
+      "client": "Levy Accounting (demo)",
+      "project": "Monthly bookkeeping automation",
+      "description": "Internal sync (non-billable)",
+      "entry_date": "2026-12-17",
+      "raw_seconds": 1800,
+      "billable_seconds": 1800,
+      "amount": "0.00",
+      "billable": false,
+      "billed": false
+    },
+    {
+      "client": "Northwind Studio (demo)",
+      "project": "Brand website",
+      "description": "Design system components",
+      "entry_date": "2026-12-17",
+      "raw_seconds": 9000,
+      "billable_seconds": 9000,
+      "amount": "700.00",
+      "billable": true,
+      "billed": false
+    },
+    {
+      "client": "Northwind Studio (demo)",
+      "project": "Landing page fixes",
+      "description": "Hero section copy tweaks",
+      "entry_date": "2026-12-17",
+      "raw_seconds": 2820,
+      "billable_seconds": 3600,
+      "amount": "250.00",
+      "billable": true,
+      "billed": false
+    },
+    {
+      "client": "Barak Law (demo)",
+      "project": "Contract review support",
+      "description": "NDA clause review",
+      "entry_date": "2026-12-17",
+      "raw_seconds": 3720,
+      "billable_seconds": 3960,
+      "amount": "495.00",
+      "billable": true,
+      "billed": false
+    },
+    {
+      "client": "Northwind Studio (demo)",
+      "project": "Brand website",
+      "description": "Homepage layout revisions",
+      "entry_date": "2026-12-20",
+      "raw_seconds": 5700,
+      "billable_seconds": 5760,
+      "amount": "448.00",
+      "billable": true,
+      "billed": false
+    },
+    {
+      "client": "Levy Accounting (demo)",
+      "project": "Monthly bookkeeping automation",
+      "description": "Invoice import check",
+      "entry_date": "2026-12-20",
+      "raw_seconds": 2400,
+      "billable_seconds": 2400,
+      "amount": "213.33",
+      "billable": true,
+      "billed": false
+    }
+  ]
+}

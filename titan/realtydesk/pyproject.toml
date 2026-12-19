@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "realtydesk"
+version = "1.0.0"
+description = "RealtyDesk: client & property tracking with automatic matching for Israeli real-estate agents (Python standard library only, SQLite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["real-estate", "crm", "matching", "follow-up", "sqlite", "cli"]
+dependencies = []
+
+[project.scripts]
+realtydesk = "realtydesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

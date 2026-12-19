@@ -1,0 +1,59 @@
+{
+  "note": "Fictional demo data only. No real business or personal data.",
+  "settings": {
+    "business_type": "authorized",
+    "vat_rate_percent": "18.0000",
+    "platform_monthly_fee": "118.00",
+    "platform_monthly_orders": "100"
+  },
+  "products": [
+    {
+      "sku": "DEMO-CANDLE",
+      "name": "נר ריחני בעבודת יד (דמו)",
+      "sale_price_incl_vat": "89.00",
+      "product_cost": "23.60",
+      "shipping_cost": "17.70",
+      "packaging_cost": "3.54",
+      "payment_fee_percent": "2.5000",
+      "returns_percent": "3.0000",
+      "ad_cost_per_sale": "11.80",
+      "monthly_units": "120"
+    },
+    {
+      "sku": "DEMO-MUG",
+      "name": "ספל קרמיקה (דמו)",
+      "sale_price_incl_vat": "59.00",
+      "product_cost": "17.70",
+      "shipping_cost": "17.70",
+      "packaging_cost": "2.36",
+      "payment_fee_percent": "2.5000",
+      "returns_percent": "5.0000",
+      "ad_cost_per_sale": "8.85",
+      "monthly_units": "80"
+    },
+    {
+      "sku": "DEMO-BAG",
+      "name": "תיק בד ממותג (דמו)",
+      "sale_price_incl_vat": "149.00",
+      "product_cost": "47.20",
+      "shipping_cost": "23.60",
+      "packaging_cost": "4.72",
+      "payment_fee_percent": "2.9000",
+      "returns_percent": "8.0000",
+      "ad_cost_per_sale": "29.50",
+      "monthly_units": "45"
+    },
+    {
+      "sku": "DEMO-STICKER",
+      "name": "חבילת מדבקות (דמו)",
+      "sale_price_incl_vat": "29.00",
+      "product_cost": "5.90",
+      "shipping_cost": "11.80",
+      "packaging_cost": "1.18",
+      "payment_fee_percent": "3.5000",
+      "returns_percent": "1.0000",
+      "ad_cost_per_sale": "7.08",
+      "monthly_units": "200"
+    }
+  ]
+}
