@@ -1,0 +1,5 @@
+name: webhook-idempotency-replay-guard
+title: Webhook Idempotency & Replay Guard
+description: Stop duplicate, replayed, and out-of-order webhook deliveries from double-charging, double-emailing, or double-writing — HMAC signature and replay-window verification, a hashes-only idempotency ledger with leases and fencing tokens, payload-conflict blocking, deterministic retry backoff, dead-letter export, and honest duplicate/conflict reporting. Offline, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true
