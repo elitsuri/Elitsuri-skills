@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "stockdesk-pro"
 version = "1.0.0"
-description = "StockDesk Pro — ניהול מלאי, ספקים והזמנות רכש לעסק קטן (מקומי, עברית, stdlib בלבד)"
+description = "StockDesk Pro — inventory, supplier and purchase-order management for a small business (local, Hebrew RTL UI, stdlib only)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Proprietary" }

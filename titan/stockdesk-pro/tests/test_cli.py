@@ -1,4 +1,4 @@
-"""בדיקות CLI של StockDesk Pro — דרך main() עם מסד זמני, בלי traceback למשתמש."""
+"""StockDesk Pro CLI tests — via main() with a temporary database, no traceback to the user."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ class CliTestCase(unittest.TestCase):
         self.dir = Path(self._tmp.name)
         self.db = str(self.dir / "test.db")
 
-    # -- עזרים -------------------------------------------------------------
+    # -- Helpers -------------------------------------------------------------
     def run_cli(self, *args: str) -> tuple[int, str, str]:
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
@@ -133,7 +133,7 @@ class TestPurchaseOrderFlow(CliTestCase):
         self.assertEqual(po["total_agorot"], 5000)
         self.assertEqual(len(po["items"]), 1)
 
-        # אי אפשר לקבל טיוטה שעדיין לא נשלחה
+        # Cannot receive a draft that has not been sent yet
         code, _out, _err = self.run_cli("receive-po", str(po["id"]))
         self.assertEqual(code, 1)
 
@@ -146,7 +146,7 @@ class TestPurchaseOrderFlow(CliTestCase):
         self.assertEqual(partial["status"], "partially_received")
         self.assertEqual(self.on_hand(product["id"]), 4)
 
-        # קבלה מעבר ליתרה נדחית
+        # Receiving in excess of the balance is rejected
         code, _out, _err = self.run_cli(
             "receive-po", str(po["id"]), "--json",
             json.dumps({str(product["id"]): 99}))
@@ -175,7 +175,7 @@ class TestPurchaseOrderFlow(CliTestCase):
         }))
         cancelled = self.run_json("cancel-po", str(po["id"]))
         self.assertEqual(cancelled["status"], "cancelled")
-        # ביטול נוסף של הזמנה סופית נדחה
+        # Further cancellation of a finalized order is rejected
         code, _out, _err = self.run_cli("cancel-po", str(po["id"]))
         self.assertEqual(code, 1)
 
@@ -304,7 +304,7 @@ class TestExportImport(CliTestCase):
         self.assertEqual(code, 0)
         self.assertIn("TST-1", out)
 
-        # ייבוא למסד חדש לגמרי
+        # Import into a brand-new database
         self.db = str(self.dir / "fresh.db")
         self.run_json("init")
         sup_result = self.run_json("import", "suppliers", str(suppliers_csv))
@@ -315,7 +315,7 @@ class TestExportImport(CliTestCase):
         imported = self.run_json("list", "products", "--json")
         self.assertEqual([p["sku"] for p in imported], ["TST-1"])
 
-        # ייבוא חוזר הוא upsert, לא כפילות
+        # Re-import is an upsert, not a duplicate
         again = self.run_json("import", "products", str(products_csv))
         self.assertEqual(again["created"], 0)
         self.assertEqual(len(self.run_json("list", "products", "--json")), 1)

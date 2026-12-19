@@ -1,26 +1,26 @@
-"""ממשק ווב מקומי ל־StockDesk Pro (stdlib ``http.server`` בלבד).
+"""Local web interface for StockDesk Pro (stdlib ``http.server`` only).
 
-עברית RTL, בלי JavaScript בכלל (לא חיצוני ולא inline), escape לכל נתון
-משתמש. אבטחה לפי המפרט:
+RTL Hebrew, absolutely no JavaScript (neither external nor inline), escaping for all user
+data. Security per spec:
 
-- ברירת מחדל bind ל־127.0.0.1 בלבד; host שאינו loopback בלי token
-  גורם ל־``ValueError`` — לא חושפים דשבורד לרשת בלי טוקן.
-- אם הוגדר token: בקשה מתאמתת ב־``?token=`` (כניסה ראשונה), כותרת
-  ``X-StockDesk-Token`` או cookie ``stockdesk_token`` שנקבע אחרי
-  אימות ראשון (``HttpOnly; SameSite=Strict; Path=/``, בלי ``Secure``
-  כי זה http מקומי). הטוקן לא מופיע בקישורים/טפסים בדפים.
-  השוואות על bytes מקודדים UTF-8 (טוקן עברי עובד; קלט לא־ASCII
-  מהתוקף מקבל 401/403 נקי, לא חיבור שנופל).
-- בדיקת כותרת Host (נגד DNS rebinding) → 403: ב־bind loopback או
-  כתובת ספציפית נאכף ה־host של ה־bind; ב־bind לכל הממשקים
-  (``0.0.0.0``/``::``) נאכפת רשימת ``allowed_hosts`` (פרמטר או
-  ``STOCKDESK_ALLOWED_HOSTS``) אם הוגדרה — ואם לא הוגדרה, אין
-  בדיקת Host וההגנה היא ה־token וה־CSRF בלבד (מתועד ב־SECURITY).
-- POST רק עם CSRF token שנוצר בשרת ומוטמע בטפסים → אחרת 403.
-  POST מוצלח מחזיר redirect 303 ל־``/`` (PRG) — רענון לא חוזר עליו.
-- כותרות CSP ו־``X-Content-Type-Options: nosniff`` בכל תשובה,
-  כולל שיטות לא נתמכות (405) ושגיאות פרוטוקול.
-- שגיאת ולידציה ב־POST מחזירה 400 עם הודעה בעברית, לא 500.
+- Default bind to 127.0.0.1 only; a non-loopback host without a token
+  raises a ``ValueError`` — dashboards are never exposed to the network without a token.
+- If a token is configured: requests are authenticated via ``?token=`` (initial login),
+  ``X-StockDesk-Token`` header, or ``stockdesk_token`` cookie set after initial
+  authentication (``HttpOnly; SameSite=Strict; Path=/``, without ``Secure``
+  since it's local http). The token does not appear in links/forms on pages.
+  Comparisons are done on UTF-8 encoded bytes (Hebrew tokens work; non-ASCII input
+  from an attacker receives a clean 401/403, not a crashing connection).
+- Host header check (against DNS rebinding) → 403: on a loopback bind or
+  specific address, the bind's host is enforced; on a bind to all interfaces
+  (``0.0.0.0``/``::``), the ``allowed_hosts`` list (parameter or
+  ``STOCKDESK_ALLOWED_HOSTS``) is enforced if configured — and if not configured, there is
+  no Host check and protection relies solely on the token and CSRF (documented in SECURITY).
+- POST only with a server-generated CSRF token embedded in forms → otherwise 403.
+  Successful POST returns a 303 redirect to ``/`` (PRG) — refreshing doesn't repeat it.
+- CSP and ``X-Content-Type-Options: nosniff`` headers on every response,
+  including unsupported methods (405) and protocol errors.
+- Validation error in POST returns 400 with a Hebrew message, not 500.
 """
 
 from __future__ import annotations
@@ -52,12 +52,12 @@ _ALLOWED_HOSTS_ENV = "STOCKDESK_ALLOWED_HOSTS"
 
 
 def _digest_eq(provided: str, expected: str) -> bool:
-    """השוואת סודות על bytes — טוקן עברי עובד, קלט זר לא מפיל חיבור.
+    """Secret comparison on bytes — Hebrew token works, foreign input does not crash connection.
 
-    ``hmac.compare_digest`` על מחרוזות לא־ASCII זורק ``TypeError``,
-    לכן תמיד מקודדים. ערך מכותרת HTTP מגיע כ־latin-1 של הבייטים
-    המקוריים (כך http.server מפענח כותרות), וערך מ־query/טופס כבר
-    פוענח UTF-8 — משווים מול שני הקידודים.
+    ``hmac.compare_digest`` on non-ASCII strings raises a ``TypeError``,
+    so they are always encoded. The value from the HTTP header arrives as latin-1 of the
+    original bytes (how http.server decodes headers), and the value from the query/form is already
+    decoded as UTF-8 — we compare against both encodings.
     """
     expected_bytes = expected.encode("utf-8")
     if hmac.compare_digest(provided.encode("utf-8"), expected_bytes):
@@ -72,10 +72,10 @@ def _digest_eq(provided: str, expected: str) -> bool:
 def _normalize_allowed_hosts(
     allowed_hosts: Any,
 ) -> tuple[tuple[str, int | None], ...]:
-    """מנרמל רשימת hosts מותרים: ``host`` או ``host:port`` לכל רשומה.
+    """Normalizes a list of allowed hosts: ``host`` or ``host:port`` per entry.
 
-    מקבל מחרוזת מופרדת בפסיקים או iterable של מחרוזות. רשומה בלי
-    פורט מתאימה לכל פורט; עם פורט — רק לאותו פורט.
+    Accepts a comma-separated string or an iterable of strings. An entry without
+    a port matches any port; with a port — only that specific port.
     """
     if allowed_hosts is None:
         return ()
@@ -88,7 +88,7 @@ def _normalize_allowed_hosts(
         text = str(entry).strip().lower()
         if not text:
             continue
-        if text.startswith("[") and "]" in text:  # [::1] או [::1]:8000
+        if text.startswith("[") and "]" in text:  # [::1] or [::1]:8000
             end = text.find("]")
             hostname, rest = text[1:end], text[end + 1 :]
             port_text = rest[1:] if rest.startswith(":") else ""
@@ -98,7 +98,7 @@ def _normalize_allowed_hosts(
             hostname, port_text = text, ""
         port = int(port_text) if port_text.isdigit() else None
         if port_text and port is None:
-            continue  # רשומה פגומה — מתעלמים, לא מרחיבים הרשאה
+            continue  # Corrupted record — ignored, permission is not expanded
         normalized.append((hostname, port))
     return tuple(normalized)
 
@@ -136,7 +136,7 @@ def _is_loopback(host: str) -> bool:
 
 
 def _esc(value: Any) -> str:
-    """Escape ל־HTML לכל נתון משתמש, כולל בתוך attributes."""
+    """HTML escape for all user data, including inside attributes."""
     if value is None:
         return ""
     return html.escape(str(value), quote=True)
@@ -152,7 +152,7 @@ def _num(value: Any, default: int = 0) -> int:
 
 
 class _StockDeskServer(ThreadingHTTPServer):
-    """שרת עם מצב StockDesk: נתיב DB, token, CSRF token."""
+    """Server with StockDesk mode: DB path, token, CSRF token."""
 
     daemon_threads = True
     allow_reuse_address = True
@@ -172,8 +172,8 @@ class _StockDeskServer(ThreadingHTTPServer):
         self.csrf_token = secrets.token_urlsafe(32)
         self._shared_store: Any = None
         self._store_lock = threading.Lock()
-        # Store instance שהועבר ישירות, או ":memory:" — חייבים מופע משותף
-        # אחד, אחרת כל בקשה תראה DB ריק אחר.
+        # Store instance passed directly, or ":memory:" — must be a shared instance
+        # One, otherwise every request will see a different empty DB.
         if hasattr(store_path, "list_products") or store_path == ":memory:":
             self._shared_store = (
                 store_path if hasattr(store_path, "list_products") else Store(":memory:")
@@ -188,7 +188,7 @@ class _StockDeskServer(ThreadingHTTPServer):
             init()
 
     def open_store(self) -> tuple[Any, bool]:
-        """מחזיר (store, should_close). מופע משותף נסגר רק עם השרת."""
+        """Returns (store, should_close). A shared instance is closed only with the server."""
         if self._shared_store is not None:
             return self._shared_store, False
         store = Store(self.store_path)
@@ -216,16 +216,16 @@ def make_server(
     token: str | None = None,
     allowed_hosts: Any = None,
 ) -> ThreadingHTTPServer:
-    """יוצר שרת (עדיין לא מאזין בלולאה — קוראים ל־serve_forever).
+    """Creates a server (does not loop-listen yet — call ``serve_forever``).
 
-    ``store_path`` הוא נתיב קובץ SQLite (או ``":memory:"``, או מופע
-    Store; ``":memory:"`` עובד — מופע משותף אחד תחת נעילה).
-    host שאינו loopback בלי token → ``ValueError`` לפני כל bind.
-    ``allowed_hosts``: רשימת Host מותרים (מחרוזת מופרדת בפסיקים או
-    iterable; ``host`` או ``host:port``). כשלא צוין, נלקח ממשתנה
-    הסביבה ``STOCKDESK_ALLOWED_HOSTS``. כשהרשימה לא ריקה היא נאכפת
-    בכל bind; כשהיא ריקה וב־bind לכל הממשקים (``0.0.0.0``/``::``)
-    אין בדיקת Host — רק token ו־CSRF (ראו docs/SECURITY.md).
+    ``store_path`` is an SQLite file path (or ``":memory:"``, or a
+    Store instance; ``":memory:"`` works — a single shared instance under a lock).
+    A non-loopback host without a token raises ``ValueError`` before any bind.
+    ``allowed_hosts``: List of allowed Hosts (comma-separated string or
+    iterable; ``host`` or ``host:port``). When not specified, taken from the
+    ``STOCKDESK_ALLOWED_HOSTS`` environment variable. When the list is non-empty, it is enforced
+    on every bind; when empty and binding to all interfaces (``0.0.0.0``/``::``)
+    there is no Host check — only token and CSRF (see docs/SECURITY.md).
     """
     host = (host or "").strip()
     if not host:
@@ -247,7 +247,7 @@ def make_server(
         token,
         _normalize_allowed_hosts(allowed_hosts),
     )
-    # מוודאים שה־DB קיים ותקין כבר בעלייה, לא בבקשה הראשונה.
+    # Ensures the DB exists and is valid already upon startup, not on the first request.
     store, should_close = server.open_store()
     if should_close:
         close = getattr(store, "close", None)
@@ -263,7 +263,7 @@ def serve(
     token: str | None = None,
     allowed_hosts: Any = None,
 ) -> None:
-    """מריץ את השרת עד Ctrl+C."""
+    """Runs the server until Ctrl+C."""
     server = make_server(
         store_path, host=host, port=port, token=token,
         allowed_hosts=allowed_hosts,
@@ -282,9 +282,9 @@ class _Handler(BaseHTTPRequestHandler):
     server: _StockDeskServer  # type: ignore[assignment]
     protocol_version = "HTTP/1.1"
 
-    # --- תשתית ---------------------------------------------------------
+    # --- Infrastructure ---------------------------------------------------------
     def log_message(self, format: str, *args: Any) -> None:
-        # בלי לוגים: ה־URL עשוי להכיל token, ואין להדליף אותו ללוג.
+        # No logs: the URL might contain a token, and it must not be leaked to the log.
         return
 
     def _send(
@@ -305,9 +305,9 @@ class _Handler(BaseHTTPRequestHandler):
         for name, value in extra_headers or ():
             self.send_header(name, value)
         if getattr(self, "_set_auth_cookie", False) and self.server.token:
-            # אחרי אימות ראשון (query/header) הדפדפן ממשיך עם cookie,
-            # והטוקן לא צריך להופיע ב־URL-ים/טפסים. בלי Secure: זה
-            # http מקומי, ו־Secure היה מונע מהדפדפן לשלוח אותו בכלל.
+            # After initial authentication (query/header), the browser continues with a cookie,
+            # and the token does not need to appear in URLs/forms. Without Secure: this is
+            # Local http, and Secure would prevent the browser from sending it at all.
             self.send_header(
                 "Set-Cookie",
                 f"{_COOKIE_NAME}={quote(self.server.token, safe='')}"
@@ -318,7 +318,7 @@ class _Handler(BaseHTTPRequestHandler):
             self.wfile.write(payload)
 
     def _redirect_home(self) -> None:
-        """PRG: אחרי POST מוצלח מפנים ל־/ (בלי token ב־URL)."""
+        """PRG: After a successful POST, redirect to / (without token in URL)."""
         body = (
             '<!DOCTYPE html>\n<html lang="he" dir="rtl">\n<head>\n'
             '<meta charset="utf-8">\n<title>StockDesk Pro</title>\n'
@@ -328,7 +328,7 @@ class _Handler(BaseHTTPRequestHandler):
         self._send(303, body, extra_headers=[("Location", "/")])
 
     def send_error(self, code, message=None, explain=None) -> None:
-        """גם שגיאות פרוטוקול (שורת בקשה פגומה וכו') עם כותרות אבטחה."""
+        """Protocol errors too (malformed request line, etc.) with security headers."""
         try:
             self._send(
                 int(code),
@@ -365,9 +365,9 @@ class _Handler(BaseHTTPRequestHandler):
             status=status,
         )
 
-    # --- אבטחה ----------------------------------------------------------
+    # --- Security ----------------------------------------------------------
     def _host_allowed(self) -> bool:
-        """בדיקת Host נגד DNS rebinding (ראו make_server/SECURITY)."""
+        """Host check against DNS rebinding (see make_server/SECURITY)."""
         raw = (self.headers.get("Host") or "").strip().lower()
         if not raw:
             return False
@@ -382,7 +382,7 @@ class _Handler(BaseHTTPRequestHandler):
                 return False
         elif raw.count(":") == 1:
             hostname, port_text = raw.rsplit(":", 1)
-        elif ":" in raw:  # IPv6 בלי סוגריים ובלי פורט
+        elif ":" in raw:  # IPv6 without brackets and without port
             hostname, port_text = raw, ""
         else:
             hostname, port_text = raw, ""
@@ -392,7 +392,7 @@ class _Handler(BaseHTTPRequestHandler):
             return False
         host_port = int(port_text) if port_text else None
 
-        # רשימת hosts מפורשת נאכפת בכל bind, כולל 0.0.0.0/::.
+        # Explicit hosts list is enforced on every bind, including 0.0.0.0/::.
         if self.server.allowed_hosts:
             return any(
                 hostname == allowed_name
@@ -402,10 +402,10 @@ class _Handler(BaseHTTPRequestHandler):
 
         bind_host = self.server.bind_host.strip().lower()
         if bind_host in ("0.0.0.0", "::", "*"):
-            # Bind לכל הממשקים בלי allowed_hosts: שם ה־host החיצוני
-            # אינו ידוע מראש, ולכן אין כאן בדיקת Host אמיתית — ההגנה
-            # היא token חובה + CSRF. זה מתועד במדויק ב־SECURITY.md;
-            # להגנת DNS-rebinding מלאה מגדירים STOCKDESK_ALLOWED_HOSTS.
+            # Binding to all interfaces without allowed_hosts: The external host name
+            # is unknown in advance, so there is no real Host check here — the protection
+            # is a mandatory token + CSRF. This is thoroughly documented in SECURITY.md;
+            # for full DNS-rebinding protection, set STOCKDESK_ALLOWED_HOSTS.
             return True
         if host_port is not None and host_port != actual_port:
             return False
@@ -415,7 +415,7 @@ class _Handler(BaseHTTPRequestHandler):
         return hostname in allowed
 
     def _cookie_token(self) -> str:
-        """ערך cookie האימות מהכותרת, או "" — פענוח ידני סובלני."""
+        """Auth cookie value from header, or "" — tolerant manual decoding."""
         raw = self.headers.get("Cookie") or ""
         for part in raw.split(";"):
             name, sep, value = part.strip().partition("=")
@@ -427,7 +427,7 @@ class _Handler(BaseHTTPRequestHandler):
         token = self.server.token
         if not token:
             return True
-        # cookie תקין = הדפדפן כבר אומת; לא צריך לקבוע אותו מחדש.
+        # Valid cookie = browser is already authenticated; no need to set it again.
         if _digest_eq(self._cookie_token(), token):
             return True
         provided = self.headers.get("X-StockDesk-Token") or ""
@@ -435,14 +435,14 @@ class _Handler(BaseHTTPRequestHandler):
             values = query.get("token") or [""]
             provided = values[0]
         if _digest_eq(str(provided), token):
-            # אימות ראשון דרך query/header: קובעים cookie בתשובה,
-            # ומכאן הדפדפן לא צריך את הטוקן ב־URL.
+            # Initial authentication via query/header: setting a cookie in the response,
+            # and from here on the browser doesn't need the token in the URL.
             self._set_auth_cookie = True
             return True
         return False
 
     def _gate(self, query: dict[str, list[str]]) -> bool:
-        """Host ואז token. מחזיר True אם מותר להמשיך."""
+        """Host and then token. Returns True if processing may continue."""
         self._set_auth_cookie = False
         if not self._host_allowed():
             self._error_page(403, "כותרת Host אינה מורשית לשרת זה.")
@@ -452,7 +452,7 @@ class _Handler(BaseHTTPRequestHandler):
             return False
         return True
 
-    # --- ניתוב ----------------------------------------------------------
+    # --- Routing ----------------------------------------------------------
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         query = parse_qs(parsed.query)
@@ -480,7 +480,7 @@ class _Handler(BaseHTTPRequestHandler):
             return
         form = self._read_form()
         if form is None:
-            return  # שגיאה כבר נשלחה
+            return  # Error already sent
         csrf = form.get("csrf_token", [""])[0]
         if not _digest_eq(str(csrf), self.server.csrf_token):
             self._error_page(403, "טוקן CSRF חסר או שגוי. רעננו את הדף ונסו שוב.")
@@ -491,7 +491,7 @@ class _Handler(BaseHTTPRequestHandler):
             self._with_store(lambda store: self._do_adjust(store, form))
 
     def _method_not_allowed(self) -> None:
-        """כל שיטה שאינה GET/POST: קודם שער Host/token, ואז 405."""
+        """Any method other than GET/POST: first Host/token gate, then 405."""
         parsed = urlparse(self.path)
         if not self._gate(parse_qs(parsed.query)):
             return
@@ -503,8 +503,8 @@ class _Handler(BaseHTTPRequestHandler):
         )
         self._send(405, body, extra_headers=[("Allow", "GET, POST")])
 
-    # HEAD/OPTIONS וכל שיטה אחרת עוברות את השער ומקבלות 405 עם
-    # כותרות אבטחה, במקום 501 החשוף של BaseHTTPRequestHandler.
+    # HEAD/OPTIONS and any other method pass through the gate and get a 405 with
+    # security headers, instead of the exposed 501 of BaseHTTPRequestHandler.
     do_HEAD = _method_not_allowed
     do_OPTIONS = _method_not_allowed
     do_PUT = _method_not_allowed
@@ -514,8 +514,8 @@ class _Handler(BaseHTTPRequestHandler):
     do_CONNECT = _method_not_allowed
 
     def __getattr__(self, name: str) -> Any:
-        # BaseHTTPRequestHandler מחפש do_<METHOD> לכל שיטה שמגיעה;
-        # שיטה לא מוכרת (למשל PROPFIND) מקבלת אותו טיפול 405 מגודר.
+        # BaseHTTPRequestHandler looks for do_<METHOD> for every incoming method;
+        # unknown methods (e.g. PROPFIND) receive the same guarded 405 treatment.
         if name.startswith("do_"):
             return self._method_not_allowed
         raise AttributeError(name)
@@ -560,7 +560,7 @@ class _Handler(BaseHTTPRequestHandler):
                 if callable(close):
                     close()
 
-    # --- עזרי תצוגה ------------------------------------------------------
+    # --- View Helpers ------------------------------------------------------
     def _supplier_name(self, store: Any, supplier_id: Any, cache: dict) -> str:
         if supplier_id is None:
             return "ללא ספק"
@@ -634,7 +634,7 @@ class _Handler(BaseHTTPRequestHandler):
             f"<tbody>{''.join(rows)}</tbody></table>"
         )
 
-    # --- דפים ------------------------------------------------------------
+    # --- Pages ------------------------------------------------------------
     def _dashboard(self, store: Any) -> None:
         valuation = services.valuation(store)
         low = services.low_stock(store)
@@ -756,7 +756,7 @@ class _Handler(BaseHTTPRequestHandler):
         )
         self._page("הזמנות רכש", table)
 
-    # --- פעולות POST -------------------------------------------------------
+    # --- POST Actions -------------------------------------------------------
     @staticmethod
     def _form_int(form: dict[str, list[str]], *names: str) -> int:
         raw = ""
@@ -775,7 +775,7 @@ class _Handler(BaseHTTPRequestHandler):
         if qty <= 0:
             raise StockDeskError("כמות המכירה חייבת להיות חיובית.")
         services.record_sale(store, product_id, qty)
-        # PRG: redirect במקום דף הצלחה — רענון לא מוכר שוב.
+        # PRG: redirect instead of success page — a refresh won't resubmit.
         self._redirect_home()
 
     def _do_adjust(self, store: Any, form: dict[str, list[str]]) -> None:

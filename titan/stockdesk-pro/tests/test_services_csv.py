@@ -1,4 +1,4 @@
-"""בדיקות services ו־io_csv של StockDesk Pro (unittest, stdlib בלבד)."""
+"""StockDesk Pro services and io_csv tests (unittest, stdlib only)."""
 
 import csv
 import datetime
@@ -95,7 +95,7 @@ class ReceivePoTests(ServicesCsvTestCase):
         received = {i["product_id"]: i["qty_received"] for i in updated["items"]}
         self.assertEqual(received, {a["id"]: 6, b["id"]: 0})
 
-        # מפתחות מחרוזת (כמו JSON) מתקבלים גם כן.
+        # String keys (like JSON) are also accepted.
         updated = services.receive_po(
             self.store, po["id"], {str(a["id"]): 4, str(b["id"]): 4}
         )
@@ -126,7 +126,7 @@ class ReceivePoTests(ServicesCsvTestCase):
         po = self.make_sent_po(supplier, [(a, 5), (b, 5)])
         with self.assertRaises(ValidationError):
             services.receive_po(self.store, po["id"], {a["id"]: 5, b["id"]: 6})
-        # גם הפריט התקין לא נכתב.
+        # Even the valid item was not written.
         self.assertEqual(self.store.on_hand(a["id"]), 0)
         self.assertEqual(self.store.on_hand(b["id"]), 0)
         fresh = self.store.get_po(po["id"])
@@ -151,7 +151,7 @@ class ReceivePoTests(ServicesCsvTestCase):
                     services.receive_po(self.store, draft["id"], bad)
         self.assertEqual(self.store.on_hand(a["id"]), 0)
         services.receive_po(self.store, draft["id"])
-        with self.assertRaises(ConflictError):  # כבר התקבלה במלואה
+        with self.assertRaises(ConflictError):  # Already fully received
             services.receive_po(self.store, draft["id"])
 
     def test_mid_write_failure_rolls_back_everything(self):
@@ -159,7 +159,7 @@ class ReceivePoTests(ServicesCsvTestCase):
         a = self.add_product(sku="AAA-001", supplier_id=supplier["id"])
         b = self.add_product(sku="BBB-001", supplier_id=supplier["id"])
         po = self.make_sent_po(supplier, [(a, 5), (b, 5)])
-        # כשל אמיתי באמצע הכתיבה: trigger שמפיל את תנועת המוצר השני.
+        # Real failure mid-write: a trigger that crashes the second product movement.
         self.store.conn.execute(
             "CREATE TRIGGER fail_second_receive BEFORE INSERT ON stock_movements"
             f" WHEN NEW.product_id = {int(b['id'])}"
@@ -179,7 +179,7 @@ class ReceivePoTests(ServicesCsvTestCase):
         fresh = self.store.get_po(po["id"])
         self.assertEqual(fresh["status"], "sent")
         self.assertTrue(all(i["qty_received"] == 0 for i in fresh["items"]))
-        # ואחרי הסרת הכשל הקבלה עובדת כרגיל.
+        # And after removing the failure, receiving works normally.
         updated = services.receive_po(self.store, po["id"])
         self.assertEqual(updated["status"], "received")
 
@@ -248,12 +248,12 @@ class AnalysisTests(ServicesCsvTestCase):
         self.assertEqual(plan[0]["supplier_name"], "ספק א")
         self.assertEqual(plan[0]["lead_time_days"], 6)
         self.assertEqual(len(plan[0]["items"]), 2)
-        # GRP-001: max(10, 10-0+1)=11 יחידות; GRP-002: max(8, 5-5+1)=8
+        # GRP-001: max(10, 10-0+1)=11 units; GRP-002: max(8, 5-5+1)=8
         # 11*200 + 8*50
         self.assertEqual(plan[0]["est_total_agorot"], 2600)
-        self.assertIsNone(plan[1]["supplier_id"])  # ללא ספק תמיד אחרון
+        self.assertIsNone(plan[1]["supplier_id"])  # Undoubtedly always last
         self.assertEqual(plan[1]["supplier_name"], "ללא ספק")
-        # GRP-003: max(5, 5-0+1)=6 יחידות * 100
+        # GRP-003: max(5, 5-0+1)=6 units * 100
         self.assertEqual(plan[1]["est_total_agorot"], 600)
 
     def test_valuation(self):
@@ -262,7 +262,7 @@ class AnalysisTests(ServicesCsvTestCase):
         self.add_product(sku="VAL-002", category="משקאות", cost=200,
                          price=300, opening=5)
         self.add_product(sku="VAL-003", category="חטיפים", cost=50,
-                         price=90, opening=0)  # בלי מלאי — לא נספר
+                         price=90, opening=0)  # Out of stock — not counted
         inactive = self.add_product(sku="VAL-004", category="חטיפים",
                                     cost=999, price=999, opening=7)
         self.store.deactivate_product(inactive["id"])
@@ -286,7 +286,7 @@ class AnalysisTests(ServicesCsvTestCase):
         empty = self.add_product(sku="DED-004", opening=0)
         services.record_sale(self.store, boundary["id"], 1)
         services.record_sale(self.store, recent["id"], 1)
-        # 2026-01-01 הוא בדיוק 90 יום לפני 2026-04-01.
+        # 2026-01-01 is exactly 90 days before 2026-04-01.
         self.store.conn.execute(
             "UPDATE stock_movements SET created_at = '2026-01-01T10:00:00+00:00'"
             " WHERE product_id = ? AND kind = 'sale'", (boundary["id"],),
@@ -342,7 +342,7 @@ class SeedDemoTests(ServicesCsvTestCase):
         self.assertTrue(all(p["name"].startswith("דמו —") for p in products))
         po = self.store.get_po(result["po_id"])
         self.assertEqual(po["status"], "sent")
-        self.assertTrue(services.low_stock(self.store))  # יש מה להראות בדמו
+        self.assertTrue(services.low_stock(self.store))  # There is something to show in the demo
 
         again = services.seed_demo(self.store)
         self.assertFalse(again["seeded"])
@@ -395,11 +395,11 @@ class CsvTests(ServicesCsvTestCase):
         self.assertEqual(
             other.get_supplier(imported["supplier_id"])["name"], "ספק מקור"
         )
-        # on_hand מיוצא לקריאה בלבד — לא מיובא כמלאי.
+        # on_hand is exported as read-only — not imported as inventory.
         self.assertEqual(other.on_hand(imported["id"]), 0)
         self.assertFalse(other.get_product_by_sku("RT-002")["active"])
 
-        # ייבוא חוזר = עדכון, לא כפילות.
+        # Re-import = update, not duplication.
         self.assertEqual(
             io_csv.import_products_csv(other, products_csv),
             {"created": 0, "updated": 2, "errors": []},
@@ -419,7 +419,7 @@ class CsvTests(ServicesCsvTestCase):
             self.store.get_supplier(product["supplier_id"])["name"],
             "ספק שלא היה",
         )
-        self.assertEqual(self.store.on_hand(product["id"]), 0)  # 999 התעלם
+        self.assertEqual(self.store.on_hand(product["id"]), 0)  # 999 ignored
 
         updated_text = text.replace(",200,", ",260,")
         result = io_csv.import_products_csv(self.store, updated_text)
@@ -432,12 +432,12 @@ class CsvTests(ServicesCsvTestCase):
     def test_import_bad_rows_do_not_stop_import(self):
         text = (
             "sku,name,cost_agorot,price_agorot\n"
-            "GOOD-001,תקין,100,200\n"          # שורה 2
-            "x,מקט קצר,100,200\n"              # שורה 3 — sku לא תקין
-            "BAD-001,מחיר שבור,abc,200\n"      # שורה 4 — לא מספר
-            "BAD-002,,100,200\n"               # שורה 5 — שם ריק
-            "BAD-003,שלילי,-5,200\n"           # שורה 6 — אגורות שליליות
-            "GOOD-002,תקין שני,100,200\n"      # שורה 7
+            "GOOD-001,תקין,100,200\n"          # Row 2
+            "x,מקט קצר,100,200\n"              # Row 3 — invalid sku
+            "BAD-001,מחיר שבור,abc,200\n"      # Row 4 — not a number
+            "BAD-002,,100,200\n"               # Row 5 — empty name
+            "BAD-003,שלילי,-5,200\n"           # Row 6 — negative agorot
+            "GOOD-002,תקין שני,100,200\n"      # Line 7
         )
         result = io_csv.import_products_csv(self.store, text)
         self.assertEqual(result["created"], 2)
@@ -493,7 +493,7 @@ class CsvTests(ServicesCsvTestCase):
         self.assertIn("'-מוצר", products_csv)
         self.assertIn("'@קטגוריה", products_csv)
         self.assertIn("'@ספק מסוכן", products_csv)
-        # אף תא לא מתחיל בתו נוסחה חשוף.
+        # No cell starts with a bare formula character.
         for row in csv.reader(io.StringIO(products_csv)):
             for cell in row:
                 self.assertFalse(cell[:1] in ("=", "+", "@"), cell)
@@ -502,8 +502,8 @@ class CsvTests(ServicesCsvTestCase):
         self.assertIn("'=cmd|calc", movements_csv)
 
     def test_import_preserves_legit_values(self):
-        # ערך לגיטימי שמתחיל בתו נוסחה נשמר כמו שהוא בייבוא,
-        # וההגנה חלה עליו שוב בייצוא.
+        # A legitimate value starting with a formula character is kept as-is on import,
+        # and protection is applied to it again on export.
         text = "sku,name\nLEG-001,=שם מוזר אבל לגיטימי\n"
         result = io_csv.import_products_csv(self.store, text)
         self.assertEqual(result["created"], 1)
@@ -523,7 +523,7 @@ class CsvTests(ServicesCsvTestCase):
         self.assertEqual(rows[0]["kind"], "purchase")
         self.assertEqual(rows[0]["qty_delta"], "10")
         self.assertEqual(rows[1]["kind"], "sale")
-        self.assertEqual(rows[1]["qty_delta"], "-2")  # מספר, לא נוסחה
+        self.assertEqual(rows[1]["qty_delta"], "-2")  # Number, not a formula
         self.assertEqual(rows[1]["ref"], "מכירה 1")
 
 

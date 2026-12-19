@@ -1,17 +1,17 @@
-"""לוגיקה עסקית של StockDesk Pro מעל ``Store``.
+"""StockDesk Pro business logic on top of ``Store``.
 
-כל הפונקציות מקבלות ``store`` כפרמטר ראשון ועובדות מול הממשק שבמפרט
-(``docs/SPEC.md``). כסף תמיד מספר שלם באגורות, כמויות מספרים שלמים,
-הודעות שגיאה בעברית. אין כאן רשת, אין שליחת הודעות ואין פרטים אישיים —
-נתוני הדמו מסומנים "דמו —" בלבד.
+All functions accept ``store`` as the first parameter and work against the interface specified in the spec
+(``docs/SPEC.md``). Money is always an integer in agorot, quantities are integers,
+error messages are in Hebrew. There is no network here, no message sending, and no personal details —
+ demo data is marked with the Hebrew prefix meaning "Demo —" only.
 
-הערת מימוש על ``receive_po``/``adjust_stock``: כל הקריאה, הוולידציה
-והכתיבה רצות בתוך ``store.transaction()`` אחד מההתחלה
-(``BEGIN IMMEDIATE``), כך ששתי קבלות מקבילות של אותה הזמנה (גם
-מחיבורים/תהליכים שונים לאותו קובץ) מסתדרות בתור: השנייה רואה את
-היתרה המעודכנת ונדחית במקום להכפיל מלאי. אין בממשק ה־Store מתודה
-לעדכון ``qty_received``/``received_at``, ולכן הקבלה כותבת ישירות
-דרך ``store.conn`` בתוך אותה טרנזקציה נעולה.
+Implementation note on ``receive_po``/``adjust_stock``: all reading, validation,
+and writing run inside a single ``store.transaction()`` from the start
+(``BEGIN IMMEDIATE``), so that two concurrent receipts of the same order (even
+from different connections/processes to the same file) queue up: the second sees
+the updated balance and is rejected instead of duplicating inventory. The Store interface has no method
+for updating ``qty_received``/``received_at``, therefore the receipt writes directly
+via ``store.conn`` within that same locked transaction.
 """
 
 from __future__ import annotations
@@ -35,44 +35,44 @@ __all__ = [
 
 
 def _now_iso() -> str:
-    """חותמת זמן ISO UTC בשניות, כמו ``created_at`` במפרט ה־Store."""
+    """ISO UTC timestamp in seconds, like ``created_at`` in the Store spec."""
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
 
 def _coerce_id(value: object, field: str) -> int:
-    """מזהה: int ממש, או מחרוזת ספרות (מפתחות JSON מגיעים כמחרוזות)."""
+    """ID: actual int, or string of digits (JSON keys arrive as strings)."""
     if isinstance(value, str) and value.strip().isdigit():
         digits = value.strip().lstrip("0") or "0"
-        if len(digits) > 13:  # מעבר לגבול MAX_INT; גם מגן ממגבלת int()
+        if len(digits) > 13:  # Exceeds MAX_INT boundary; also protects against int() limit
             raise ValidationError(f"השדה '{field}' גדול מדי")
         value = int(digits)
     return require_int(value, field, min_value=1)
 
 
 # ---------------------------------------------------------------------------
-# קבלה, מכירה, ספירה
+# Receive, sale, count
 # ---------------------------------------------------------------------------
 
 def receive_po(store, po_id, receipts: dict | None = None) -> dict:
-    """מקבל סחורה להזמנת רכש במצב ``sent``/``partially_received``.
+    """Receives goods for a purchase order in ``sent``/``partially_received`` status.
 
-    ``receipts``: מיפוי ``product_id -> qty`` שהתקבל כעת (מפתחות
-    מחרוזת־ספרות מתקבלים, לנוחות JSON). ``None`` = כל היתרה שטרם
-    התקבלה. קבלה מעל היתרה, מוצר שאינו בהזמנה, כמות לא חיובית או
-    הזמנה במצב לא מתאים נדחים בלי שום כתיבה. יוצר תנועת ``purchase``
-    לכל פריט, מעדכן ``qty_received`` וסטטוס (``received`` אם הושלם,
-    אחרת ``partially_received``), וקובע ``received_at`` בסגירה.
-    הכל ב־transaction אחד; מחזיר את ההזמנה המעודכנת (כמו ``get_po``).
+    ``receipts``: mapping of ``product_id -> qty`` currently received (digit-string
+    keys are accepted for JSON convenience). ``None`` = all remaining unreceived balance.
+    Receipt exceeding the balance, a product not in the order, non-positive quantity, or
+    an order in an inappropriate status are rejected without any writes. Creates a ``purchase``
+    movement for each item, updates ``qty_received`` and status (``received`` if completed,
+    otherwise ``partially_received``), and sets ``received_at`` upon completion.
+    Everything in a single transaction; returns the updated order (like ``get_po``).
     """
     po_id = _coerce_id(po_id, "po_id")
-    # נעילה מההתחלה: קריאת היתרה והוולידציה חייבות להיות בתוך
-    # טרנזקציית הכתיבה, אחרת שתי קבלות מקבילות קוראות אותה יתרה.
+    # Locked from the start: reading the balance and validation must be inside
+    # the write transaction, otherwise two concurrent receipts read the same balance.
     with store.transaction():
         return _receive_po_locked(store, po_id, receipts)
 
 
 def _receive_po_locked(store, po_id: int, receipts: dict | None) -> dict:
-    """גוף ``receive_po`` — רץ רק בתוך טרנזקציית כתיבה נעולה."""
+    """``receive_po`` body — runs only inside a locked write transaction."""
     po = store.get_po(po_id)
     status = po.get("status")
     if status not in ("sent", "partially_received"):
@@ -109,7 +109,7 @@ def _receive_po_locked(store, po_id: int, receipts: dict | None) -> dict:
                 )
             plan[pid] = qty
 
-    # ולידציה הסתיימה; מכאן כתיבה אחת אטומית.
+    # Validation completed; from here on, a single atomic write.
     new_received = {
         pid: int(items[pid]["qty_received"]) + plan.get(pid, 0) for pid in items
     }
@@ -153,10 +153,10 @@ def _receive_po_locked(store, po_id: int, receipts: dict | None) -> dict:
 
 
 def record_sale(store, product_id, qty, ref: str = "") -> dict:
-    """רושם מכירה: תנועת ``sale`` שלילית בעלות המוצר הנוכחית.
+    """Records a sale: a negative ``sale`` movement at the current product cost.
 
-    כמות חייבת להיות מספר שלם חיובי. מלאי חסר נדחה ב־Store
-    (``InsufficientStockError``) בלי כתיבה. מחזיר את התנועה.
+    Quantity must be a positive integer. Insufficient stock is rejected by the Store
+    (``InsufficientStockError``) without writing. Returns the movement.
     """
     product_id = _coerce_id(product_id, "product_id")
     qty = require_int(qty, "qty", min_value=1)
@@ -174,7 +174,7 @@ def record_sale(store, product_id, qty, ref: str = "") -> dict:
 
 
 def _require_active(product: dict) -> None:
-    """מכירה/התאמה על מוצר לא־פעיל נדחות — המוצר יצא מהקטלוג."""
+    """Sale/adjustment on an inactive product are rejected — the product is discontinued from the catalog."""
     if not product.get("active", 1):
         raise ConflictError(
             f"מוצר '{product.get('sku')}' אינו פעיל — אי אפשר לרשום עליו מכירה או התאמת מלאי"
@@ -182,14 +182,14 @@ def _require_active(product: dict) -> None:
 
 
 def adjust_stock(store, product_id, new_on_hand, note: str = "") -> dict | None:
-    """מתאים מלאי לספירה בפועל: תנועת ``count`` על ההפרש בלבד.
+    """Adjusts inventory to actual count: a ``count`` movement for the difference only.
 
-    מחזיר את התנועה, או ``None`` אם המלאי כבר שווה ליעד (אין הפרש).
+    Returns the movement, or ``None`` if the inventory already equals the target (no difference).
     """
     product_id = _coerce_id(product_id, "product_id")
     new_on_hand = require_int(new_on_hand, "new_on_hand", min_value=0)
-    # קריאת היתרה וחישוב ההפרש בתוך טרנזקציית כתיבה נעולה, כדי
-    # ששתי התאמות מקבילות לא יחשבו הפרש מאותה יתרה ישנה.
+    # Reading the balance and calculating the difference inside a locked write transaction, so
+    # that two concurrent adjustments do not calculate the difference from the same old balance.
     with store.transaction():
         product = store.get_product(product_id)
         _require_active(product)
@@ -207,15 +207,15 @@ def adjust_stock(store, product_id, new_on_hand, note: str = "") -> dict | None:
 
 
 # ---------------------------------------------------------------------------
-# ניתוח מלאי
+# Inventory analysis
 # ---------------------------------------------------------------------------
 
 def low_stock(store) -> list[dict]:
-    """מוצרים פעילים עם ``on_hand <= reorder_point``, חמורים קודם.
+    """Active products with ``on_hand <= reorder_point``, most severe first.
 
-    כל שורה היא שורת המוצר בתוספת ``on_hand``, ``suggested_qty``
-    (לפי ``reorder_quantity``) ו־``deficit`` (``on_hand - reorder_point``,
-    שלילי ככל שחמור יותר). ממוין לפי חומרה ואז מק"ט.
+    Each row is the product row plus ``on_hand``, ``suggested_qty``
+    (based on ``reorder_quantity``) and ``deficit`` (``on_hand - reorder_point``,
+    more negative the more severe). Sorted by severity then SKU.
     """
     rows = []
     for product in store.list_products(active_only=True):
@@ -235,13 +235,13 @@ def low_stock(store) -> list[dict]:
 
 
 def reorder_plan(store) -> list[dict]:
-    """מקבץ ``low_stock`` לפי ספק, עם אומדן עלות באגורות.
+    """Groups ``low_stock`` by supplier, with cost estimate in agorot.
 
-    כל קבוצה: ``{supplier_id, supplier_name, lead_time_days, items,
-    est_total_agorot}`` כאשר האומדן הוא
-    ``suggested_qty * cost_agorot`` לכל פריט. מוצר בלי ספק מקובץ תחת
-    ``supplier_id=None``, שם "ללא ספק" ו־``lead_time_days=None``,
-    והקבוצה הזו תמיד אחרונה. שאר הקבוצות ממוינות לפי שם ספק.
+    Each group: ``{supplier_id, supplier_name, lead_time_days, items,
+    est_total_agorot}`` where the estimate is
+    ``suggested_qty * cost_agorot`` per item. A product without a supplier is grouped under
+    ``supplier_id=None``, name "No supplier" and ``lead_time_days=None``,
+    and this group is always last. The rest of the groups are sorted by supplier name.
     """
     suppliers = {int(s["id"]): s for s in store.list_suppliers()}
     groups: dict = {}
@@ -249,7 +249,7 @@ def reorder_plan(store) -> list[dict]:
         supplier_id = item.get("supplier_id")
         supplier_id = int(supplier_id) if supplier_id is not None else None
         if supplier_id is not None and supplier_id not in suppliers:
-            supplier_id = None  # ספק שנמחק/לא מוכר — לא ממציאים שם
+            supplier_id = None  # Deleted/unknown supplier — do not invent a name
         group = groups.get(supplier_id)
         if group is None:
             if supplier_id is None:
@@ -281,12 +281,12 @@ def reorder_plan(store) -> list[dict]:
 
 
 def valuation(store) -> dict:
-    """שווי מלאי של מוצרים פעילים עם מלאי חיובי, באגורות.
+    """Inventory value of active products with positive stock, in agorot.
 
     ``{total_cost_agorot, total_retail_agorot, product_count, units,
-    by_category}`` כאשר ``by_category`` ממפה קטגוריה (כפי שהיא, כולל
-    מחרוזת ריקה) ל־``{units, cost_agorot, retail_agorot}``.
-    ``product_count`` סופר רק מוצרים עם מלאי בפועל.
+    by_category}`` where ``by_category`` maps a category (as is, including
+    empty string) to ``{units, cost_agorot, retail_agorot}``.
+    ``product_count`` counts only products with actual stock.
     """
     total_cost = 0
     total_retail = 0
@@ -320,7 +320,7 @@ def valuation(store) -> dict:
 
 
 def _parse_day(value, field: str = "today") -> datetime.date:
-    """מקבל ``date``/``datetime``/מחרוזת YYYY-MM-DD ומחזיר ``date``."""
+    """Accepts a ``date``/``datetime``/YYYY-MM-DD string and returns a ``date``."""
     if value is None:
         return datetime.date.today()
     if isinstance(value, datetime.datetime):
@@ -331,19 +331,19 @@ def _parse_day(value, field: str = "today") -> datetime.date:
 
 
 def dead_stock(store, days: int = 90, today=None) -> list[dict]:
-    """מוצרים פעילים עם מלאי, בלי מכירה ב־``days`` הימים האחרונים.
+    """Active products with stock, with no sales in the last ``days`` days.
 
-    כולל מוצרים שמעולם לא נמכרו. מכירה בדיוק לפני ``days`` ימים
-    נחשבת עדיין בתוך החלון (לא מת). כל שורה היא שורת המוצר בתוספת
-    ``on_hand``, ``last_sale_at`` (חותמת התנועה האחרונה או ``None``)
-    ו־``days_since_sale`` (``None`` אם מעולם). ממוין: מעולם לא נמכרו
-    קודם, אחר כך המכירה הישנה ביותר, ואז מק"ט.
+    Includes products that were never sold. A sale exactly ``days`` days ago
+    is still considered within the window (not dead). Each row is the product row plus
+    ``on_hand``, ``last_sale_at`` (timestamp of the last movement or ``None``)
+    and ``days_since_sale`` (``None`` if never). Sorted: never sold
+    first, then the oldest sale, and then SKU.
     """
     days = require_int(days, "days", min_value=0)
     today_date = _parse_day(today)
     cutoff = today_date - datetime.timedelta(days=days)
 
-    # מכירה אחרונה לכל מוצר — שאילתה אחת במקום list_movements מוגבל.
+    # Last sale per product — a single query instead of a limited list_movements.
     last_sale: dict[int, str] = {}
     conn = getattr(store, "conn", None)
     if conn is not None:
@@ -352,7 +352,7 @@ def dead_stock(store, days: int = 90, today=None) -> list[dict]:
             " WHERE kind = 'sale' GROUP BY product_id"
         ):
             last_sale[int(row[0])] = row[1]
-    else:  # גיבוי לממשק בלי conn (לא צפוי לפי המפרט)
+    else:  # Interface backup without conn (unexpected according to specification)
         for movement in store.list_movements(limit=100000):
             if movement.get("kind") != "sale":
                 continue
@@ -393,11 +393,11 @@ def dead_stock(store, days: int = 90, today=None) -> list[dict]:
 
 
 def po_totals(store) -> dict:
-    """ספירה וסכום (אגורות) של הזמנות רכש לפי סטטוס.
+    """Count and sum (agorot) of purchase orders by status.
 
-    מחזיר מיפוי לכל סטטוס מהמפרט (גם אפסים):
-    ``{status: {"count": n, "total_agorot": sum}}``. הסכום הוא סך
-    ההזמנה (``qty_ordered * unit_cost_agorot``), לא רק מה שהתקבל.
+    Returns a mapping for each status from the spec (including zeros):
+    ``{status: {"count": n, "total_agorot": sum}}``. The sum is the total
+    order amount (``qty_ordered * unit_cost_agorot``), not just what was received.
     """
     totals = {
         status: {"count": 0, "total_agorot": 0} for status in PO_STATUSES
@@ -407,7 +407,7 @@ def po_totals(store) -> dict:
         if status not in totals:
             totals[status] = {"count": 0, "total_agorot": 0}
         total = po.get("total_agorot")
-        if total is None:  # list_pos לא חייב לכלול סכום; get_po כן
+        if total is None:  # list_pos does not have to include an amount; get_po does
             total = store.get_po(po["id"]).get("total_agorot", 0)
         totals[status]["count"] += 1
         totals[status]["total_agorot"] += int(total or 0)
@@ -415,25 +415,25 @@ def po_totals(store) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# נתוני דמו
+# Demo data
 # ---------------------------------------------------------------------------
 
 def seed_demo(store) -> dict:
-    """זורע נתוני דמו מסומנים "דמו —": 2 ספקים, 6 מוצרים, הזמנה אחת.
+    """Seeds demo data tagged with the Hebrew prefix meaning "Demo —": 2 suppliers, 6 products, 1 order.
 
-    אידמפוטנטי: אם כבר יש מוצרים (כלשהם) לא נוגע בכלום ומחזיר
-    ``{"seeded": False, ...}`` עם הספירות הקיימות. ספק דמו שכבר קיים
-    בשם זהה (למשל מריצה שנקטעה) ממוחזר במקום ליצור כפילות.
-    חלק מהמוצרים מתחת לנקודת ההזמנה בכוונה, כדי שמסכי המלאי הנמוך
-    ותוכנית ההזמנה יראו תוכן מיד. ההזמנה נוצרת ונשלחת (``sent``)
-    כדי שאפשר יהיה לתרגל קבלה; היא לא מתקבלת אוטומטית.
+    Idempotent: if there are already any products, it touches nothing and returns
+    ``{"seeded": False, ...}`` with existing counts. A demo supplier that already exists
+    with the same name (e.g., from an interrupted run) is recycled instead of duplicating.
+    Some products are intentionally below the reorder point so low-stock screens
+    and the ordering plan show content immediately. The order is created and sent (``sent``)
+    so receiving can be practiced; it is not received automatically.
     """
     with store.transaction():
         return _seed_demo_locked(store)
 
 
 def _seed_demo_locked(store) -> dict:
-    """גוף ``seed_demo`` — טרנזקציה אחת: כשל באמצע לא משאיר חצי דמו."""
+    """``seed_demo`` body — single transaction: failure halfway leaves no half-demo state."""
     existing_products = store.list_products()
     if existing_products:
         return {
@@ -479,15 +479,15 @@ def _seed_demo_locked(store) -> dict:
         ("DEMO-001", "דמו — בקבוק מים 500 מ\"ל", "דמו — משקאות", supplier_a,
          120, 350, 24, 48, 60, 12),
         ("DEMO-002", "דמו — פחית קולה 330 מ\"ל", "דמו — משקאות", supplier_a,
-         180, 500, 24, 48, 20, 8),   # מתחת לנקודת ההזמנה
+         180, 500, 24, 48, 20, 8),   # Below reorder point
         ("DEMO-003", "דמו — מיץ תפוזים ליטר", "דמו — משקאות", supplier_a,
          450, 990, 12, 24, 30, 0),
         ("DEMO-004", "דמו — חטיף בוטנים 100 גרם", "דמו — חטיפים", supplier_b,
-         250, 690, 20, 40, 15, 5),   # מתחת לנקודת ההזמנה
+         250, 690, 20, 40, 15, 5),   # Below reorder point
         ("DEMO-005", "דמו — שוקולד מריר 100 גרם", "דמו — חטיפים", supplier_b,
          380, 890, 10, 20, 40, 0),
         ("DEMO-006", "דמו — מסטיק מנטה", "דמו — חטיפים", supplier_b,
-         90, 290, 30, 60, 25, 0),    # מתחת לנקודת ההזמנה
+         90, 290, 30, 60, 25, 0),    # Below reorder point
     ]
     product_ids: list[int] = []
     created_by_sku: dict[str, dict] = {}

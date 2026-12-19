@@ -1,26 +1,26 @@
-"""שגיאות StockDesk Pro — היררכיית חריגים אחת, הודעות בעברית.
+"""StockDesk Pro errors — a single exception hierarchy, messages in Hebrew.
 
-כל שגיאה צפויה במערכת (ולידציה, רשומה חסרה, קונפליקט, מלאי חסר)
-יורשת מ־``StockDeskError`` כדי שה־CLI והווב יוכלו לתפוס אותה במקום
-אחד ולהציג הודעה ידידותית בלי traceback.
+Every expected error in the system (validation, missing record, conflict, insufficient stock)
+inherits from ``StockDeskError`` so that the CLI and web can catch it in one
+place and display a friendly message without a traceback.
 """
 
 
 class StockDeskError(Exception):
-    """שגיאת בסיס לכל שגיאות StockDesk Pro הצפויות."""
+    """Base error for all expected StockDesk Pro errors."""
 
 
 class ValidationError(StockDeskError):
-    """קלט לא תקין: שדה חסר, טיפוס שגוי, ערך מחוץ לטווח וכדומה."""
+    """Invalid input: missing field, wrong type, out-of-range value, and the like."""
 
 
 class NotFoundError(StockDeskError):
-    """הרשומה המבוקשת (מוצר, ספק, הזמנת רכש) לא קיימת."""
+    """The requested record (product, supplier, purchase order) does not exist."""
 
 
 class ConflictError(StockDeskError):
-    """קונפליקט עם מצב קיים: כפילות ייחודית או מעבר סטטוס אסור."""
+    """Conflict with existing state: unique constraint violation or disallowed status transition."""
 
 
 class InsufficientStockError(StockDeskError):
-    """הפעולה הייתה מורידה את המלאי מתחת לאפס ולכן נדחתה בלי כתיבה."""
+    """The operation would have dropped stock below zero and was therefore rejected without writing."""

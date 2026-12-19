@@ -1,8 +1,8 @@
-"""לוגיקת דומיין טהורה של StockDesk Pro — בלי I/O, בלי מסד נתונים.
+"""Pure domain logic of StockDesk Pro — no I/O, no database.
 
-כללי יסוד מהמפרט: כסף תמיד מספר שלם באגורות, כמויות מספרים שלמים,
-הודעות שגיאה בעברית. ``bool`` אינו מספר תקין כאן (בפייתון הוא תת־מחלקה
-של ``int``, ולכן נבדק במפורש לפני כל בדיקת ``int``).
+Basic rules from the spec: money is always an integer in agorot, quantities are integers,
+error messages in Hebrew. ``bool`` is not a valid number here (in Python it is a subclass
+of ``int``, and is therefore checked explicitly before any ``int`` check).
 """
 
 from __future__ import annotations
@@ -15,9 +15,9 @@ from .errors import ValidationError
 PO_STATUSES = ("draft", "sent", "partially_received", "received", "cancelled")
 MOVEMENT_KINDS = ("purchase", "sale", "adjustment", "return", "damage", "count")
 
-#: גבול עליון מוחלט לכל מספר שלם שנכנס מהמשתמש (אגורות, כמויות, מזהים).
-#: בלי גבול, ערך מעל int64 של SQLite מפיל את הכתיבה ב־``OverflowError``
-#: לא מטופל; 10**12 אגורות = עשרה מיליארד ₪ — הרבה מעבר לעסק קטן.
+# : Absolute upper bound for any integer entered by the user (agorot, quantities, IDs).
+# : Unbounded, a value exceeding SQLite's int64 triggers a write failure with ``OverflowError``
+# : Unhandled; 10**12 agorot = 10 billion NIS — well beyond a small business.
 MAX_INT = 10**12
 
 _SKU_RE = re.compile(r"^[A-Z0-9][A-Z0-9_-]*$")
@@ -33,10 +33,10 @@ _PO_TRANSITIONS: dict[str, frozenset[str]] = {
 
 
 def validate_sku(s: object) -> str:
-    """מאמת מק\"ט ומחזיר אותו באותיות גדולות.
+    """Validates SKU and returns it uppercase.
 
-    3–32 תווים מהקבוצה ``A-Z0-9-_`` (אותיות קטנות מומרות לגדולות),
-    חייב להתחיל באות או ספרה. אחרת ``ValidationError``.
+    3–32 characters from the set ``A-Z0-9-_`` (lowercase letters are converted to uppercase),
+    must start with a letter or digit. Otherwise ``ValidationError``.
     """
     if not isinstance(s, str):
         raise ValidationError("מק\"ט חייב להיות טקסט")
@@ -52,7 +52,7 @@ def validate_sku(s: object) -> str:
 
 
 def require_text(value: object, field: str, max_len: int = 200) -> str:
-    """מחזיר טקסט נקי מרווחים בקצוות; ריק/לא־טקסט/ארוך מדי נדחה."""
+    """Returns text trimmed of edge whitespace; empty/non-text/too-long is rejected."""
     if not isinstance(value, str):
         raise ValidationError(f"השדה '{field}' חייב להיות טקסט")
     text = value.strip()
@@ -69,12 +69,12 @@ def require_int(
     min_value: int | None = None,
     max_value: int | None = None,
 ) -> int:
-    """מחזיר ``int`` ממש בלבד.
+    """Returns strictly an ``int`` instance only.
 
-    ``bool``, ``float`` (גם שלם כמו 3.0) ומחרוזת מספרית נדחים —
-    כמויות וכסף לא עוברים המרה שקטה. בנוסף נאכף גבול מוחלט
-    ``±MAX_INT`` גם כשלא צוין גבול מפורש, כדי שערך ענק יידחה
-    ב־``ValidationError`` ולא יפיל את SQLite ב־``OverflowError``.
+    ``bool``, ``float`` (even whole numbers like 3.0), and numeric strings are rejected —
+    quantities and money do not undergo silent coercion. In addition, an absolute limit
+    of ``±MAX_INT`` is enforced even when no explicit limit is specified, so that huge values are rejected
+    with a ``ValidationError`` rather than crashing SQLite with an ``OverflowError``.
     """
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValidationError(f"השדה '{field}' חייב להיות מספר שלם")
@@ -88,10 +88,10 @@ def require_int(
 
 
 def _as_int(value: object, field: str) -> int:
-    """בדיקת טיפוס בלבד, בלי גבול — לערכים נגזרים (סכומים, שווי מלאי).
+    """Type check only, no bounds — for derived values (sums, inventory value).
 
-    סכום נגזר יכול לעבור את ``MAX_INT`` כשהוא תוצאת חישוב לגיטימית
-    (כמות × עלות); הוא לא נכתב ל־SQLite כערך בודד ולכן לא מסכן
+    A derived sum can exceed ``MAX_INT`` when it is a legitimate calculation result
+    (quantity × cost); it is not written to SQLite as a single value and thus does not risk an
     ``OverflowError``.
     """
     if isinstance(value, bool) or not isinstance(value, int):
@@ -102,7 +102,7 @@ def _as_int(value: object, field: str) -> int:
 def validate_agorot(
     value: object, field: str = "amount_agorot", allow_zero: bool = True
 ) -> int:
-    """מאמת סכום באגורות: שלם, לא שלילי; אפס רק אם ``allow_zero``."""
+    """Validates an amount in agorot: integer, non-negative; zero only if ``allow_zero``."""
     amount = require_int(value, field)
     if amount < 0:
         raise ValidationError(f"השדה '{field}' לא יכול להיות שלילי (אגורות)")
@@ -112,15 +112,15 @@ def validate_agorot(
 
 
 def format_ils(agorot: int) -> str:
-    """מפרמט אגורות לשקלים: ``123456 -> "1,234.56 ₪"``, שלילי עם מינוס."""
-    amount = _as_int(agorot, "agorot")  # סכום נגזר — בלי גבול MAX_INT
+    """Formats agorot into shekels: ``123456 -> "1,234.56 ₪"``, negative prefixed with a minus."""
+    amount = _as_int(agorot, "agorot")  # Derived sum — no MAX_INT limit
     sign = "-" if amount < 0 else ""
     shekels, rest = divmod(abs(amount), 100)
     return f"{sign}{shekels:,}.{rest:02d} ₪"
 
 
 def validate_date(s: object, field: str = "date") -> str:
-    """מאמת תאריך בפורמט ``YYYY-MM-DD`` שהוא גם תאריך אמיתי בלוח."""
+    """Validates a date in the ``YYYY-MM-DD`` format that is also a real calendar date."""
     if not isinstance(s, str):
         raise ValidationError(f"השדה '{field}' חייב להיות תאריך בפורמט YYYY-MM-DD")
     text = s.strip()
@@ -130,13 +130,13 @@ def validate_date(s: object, field: str = "date") -> str:
         parsed = datetime.date.fromisoformat(text)
     except ValueError:
         raise ValidationError(f"השדה '{field}' אינו תאריך תקף: {text}") from None
-    if parsed.isoformat() != text:  # הגנה נוספת מפני פורמטים חלופיים
+    if parsed.isoformat() != text:  # Additional protection against alternative formats
         raise ValidationError(f"השדה '{field}' חייב להיות תאריך בפורמט YYYY-MM-DD")
     return text
 
 
 def validate_email(s: object) -> str:
-    """דוא\"ל ריק מותר ומוחזר ``""``; אחרת חייב ``@`` ונקודה אחריו, בלי רווחים."""
+    """Empty email is allowed and returns ``""``; otherwise requires an ``@`` and a dot after it, with no spaces."""
     if s is None:
         return ""
     if not isinstance(s, str):
@@ -156,17 +156,17 @@ def validate_email(s: object) -> str:
 
 
 def po_transition_allowed(old: str, new: str) -> bool:
-    """האם מעבר סטטוס הזמנת רכש מותר לפי המפרט.
+    """Whether a purchase order status transition is allowed according to the specification.
 
     draft->sent/cancelled; sent->partially_received/received/cancelled;
-    partially_received->received/cancelled; received/cancelled סופיים.
-    סטטוס לא מוכר או מעבר לאותו סטטוס מחזירים ``False``.
+    partially_received->received/cancelled; received/cancelled are terminal.
+    Unknown status or transitioning to the same status returns ``False``.
     """
     return new in _PO_TRANSITIONS.get(old, frozenset())
 
 
 def reorder_quantity(on_hand: int, reorder_point: int, reorder_qty: int) -> int:
-    """כמות הזמנה מומלצת: 0 מעל נקודת ההזמנה, אחרת לפחות עד מעליה."""
+    """Recommended order quantity: 0 above the reorder point, otherwise at least enough to bring it above it."""
     on_hand = _as_int(on_hand, "on_hand")
     reorder_point = _as_int(reorder_point, "reorder_point")
     reorder_qty = _as_int(reorder_qty, "reorder_qty")
@@ -178,7 +178,7 @@ def reorder_quantity(on_hand: int, reorder_point: int, reorder_qty: int) -> int:
 
 
 def margin_pct(cost_agorot: int, price_agorot: int) -> float | None:
-    """אחוז רווח על העלות; ``None`` כשאין עלות חיובית לחלק בה."""
+    """Markup percentage over cost; ``None`` when there is no positive cost to divide by."""
     cost = _as_int(cost_agorot, "cost_agorot")
     price = _as_int(price_agorot, "price_agorot")
     if cost <= 0:

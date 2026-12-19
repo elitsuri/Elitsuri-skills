@@ -1,11 +1,11 @@
-"""דוחות Markdown בעברית (RTL) ל־StockDesk Pro.
+"""Hebrew (RTL) Markdown reports for StockDesk Pro.
 
-כל הדוחות נבנים מנתוני ה־Store וה־services בלבד, בלי I/O נוסף.
-נתוני משתמש (שמות מוצרים/ספקים/קטגוריות/הערות) תמיד עוברים escape:
-``|`` הופך ל־``\\|`` כדי לא לשבור טבלאות Markdown, ו־``<``/``>``/``&``
-הופכים לישויות HTML כדי שלא ייווצר HTML גולמי, ו־``[ ] ( ) !``
-וקו נטוי אחורי עוברים escape כדי ששם מוצר לא יהפוך לקישור/תמונה
-(``[טקסט](כתובת)`` / ``![alt](כתובת)``) בדוח.
+All reports are built from Store and services data only, without additional I/O.
+User data (product/supplier/category names/notes) is always escaped:
+``|`` becomes ``\\|`` so as not to break Markdown tables, and ``<``/``>``/``&``
+become HTML entities so raw HTML is not generated, and ``[ ] ( ) !``
+and backslash are escaped so a product name does not become a link/image
+(``[text](address)`` / ``![alt](address)``) in the report.
 """
 
 from __future__ import annotations
@@ -29,26 +29,26 @@ _OPEN_STATUSES = ("draft", "sent", "partially_received")
 
 
 def _esc(value: Any) -> str:
-    """Escape לנתון משתמש בתוך Markdown: בלי HTML גולמי, בלי שבירת טבלה."""
+    """Escape for user data inside Markdown: no raw HTML, no table breakage."""
     if value is None:
         return ""
     text = str(value)
-    # סדר חשוב: קודם & כדי לא להכפיל ישויות שנוצרות מההחלפות הבאות,
-    # ואז < > לישויות, ולבסוף | וקו נטוי אחורי לטבלאות Markdown.
+    # Order is important: & first to avoid duplicating entities created by subsequent replacements,
+    # then < > for entities, and finally | and backslash for Markdown tables.
     text = text.replace("&", "&amp;")
     text = text.replace("<", "&lt;").replace(">", "&gt;")
     text = text.replace("\\", "\\\\").replace("|", "\\|")
-    # קישורים/תמונות ב־Markdown: [טקסט](כתובת) ו־![alt](כתובת).
-    # הקו האחורי כבר הוכפל למעלה, לכן ה־escape כאן לא יוכפל שוב.
+    # Markdown links/images: [text](address) and ![alt](address).
+    # The backslash was already doubled above, so the escape here will not be doubled again.
     for ch in "[]()!":
         text = text.replace(ch, "\\" + ch)
-    # שורה חדשה בתוך תא/שורה שוברת את מבנה הדוח — הופכת לרווח.
+    # A newline inside a cell/line breaks the report structure — converted to a space.
     text = text.replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
     return text.strip()
 
 
 def _num(value: Any, default: int = 0) -> int:
-    """מחזיר int בטוח מערך שעשוי להיות חסר/None."""
+    """Returns a safe int from a value that might be missing/None."""
     if isinstance(value, bool) or value is None:
         return default
     try:
@@ -81,7 +81,7 @@ def _supplier_name(store: Any, supplier_id: Any, cache: dict[Any, str]) -> str:
 
 
 def _product_label(store: Any, item: dict, cache: dict[Any, dict]) -> tuple[str, str]:
-    """(sku, name) לפריט הזמנה — מהפריט עצמו או מהמוצר ב־Store."""
+    """(sku, name) for an order item — from the item itself or from the product in the Store."""
     sku = str(item.get("sku") or "")
     name = str(item.get("name") or item.get("product_name") or "")
     product_id = item.get("product_id")
@@ -183,7 +183,7 @@ def _valuation_lines(valuation: dict) -> list[str]:
 
 
 def _po_totals_map(store: Any) -> dict[str, dict[str, int]]:
-    """מנרמל את po_totals לצורה {status: {count, total_agorot}}."""
+    """Normalizes po_totals to the format {status: {count, total_agorot}}."""
     try:
         raw = services.po_totals(store)
     except Exception:
@@ -255,7 +255,7 @@ def _wrap(title: str, body_lines: list[str]) -> str:
 
 
 def dashboard_md(store: Any) -> str:
-    """לוח בקרה מלא: מדדים, מלאי נמוך, תוכנית הזמנה, שווי מלאי, הזמנות פתוחות."""
+    """Full dashboard: metrics, low stock, order plan, inventory value, open orders."""
     valuation = services.valuation(store)
     low = services.low_stock(store)
     plan = services.reorder_plan(store)
@@ -309,7 +309,7 @@ def dashboard_md(store: Any) -> str:
 
 
 def low_stock_md(store: Any) -> str:
-    """דוח מלאי נמוך בלבד, כולל כמות מוצעת להזמנה לכל פריט."""
+    """Low stock report only, including suggested order quantity for each item."""
     low = services.low_stock(store)
     body = ["## פריטים שדורשים הזמנה", ""]
     body.extend(_low_stock_table(store, low))
@@ -317,7 +317,7 @@ def low_stock_md(store: Any) -> str:
 
 
 def valuation_md(store: Any) -> str:
-    """דוח שווי מלאי: סכומים כוללים ופירוט לפי קטגוריה."""
+    """Inventory value report: total amounts and breakdown by category."""
     valuation = services.valuation(store)
     body = ["## שווי מלאי", ""]
     body.extend(_valuation_lines(valuation))
@@ -325,7 +325,7 @@ def valuation_md(store: Any) -> str:
 
 
 def purchase_order_md(store: Any, po_id: int) -> str:
-    """מסמך הזמנת רכש מוכן להדפסה או לשליחה ידנית לספק."""
+    """Purchase order document ready for printing or manual sending to the supplier."""
     po = store.get_po(po_id)
     cache: dict[Any, str] = {}
     supplier_name = po.get("supplier_name") or _supplier_name(
@@ -337,7 +337,7 @@ def purchase_order_md(store: Any, po_id: int) -> str:
         f"- ספק: {_esc(supplier_name)}",
         f"- סטטוס: {_status_he(po.get('status'))}",
     ]
-    # פרטי קשר של הספק, אם קיימים — גם הם נתוני משתמש ולכן ב־escape.
+    # Supplier contact details, if present — also user data and therefore escaped.
     try:
         supplier = store.get_supplier(po.get("supplier_id"))
     except Exception:

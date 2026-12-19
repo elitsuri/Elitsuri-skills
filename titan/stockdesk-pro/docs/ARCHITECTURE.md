@@ -1,43 +1,39 @@
-# StockDesk Pro — ארכיטקטורה
+# StockDesk Pro — Architecture
 
-<div dir="rtl">
+## Principles
+- **Local first:** a single SQLite file, no external server, no dependencies (stdlib only).
+- **Inventory = the sum of movements:** there is no `on_hand` field that can be overwritten; every change is
+  a movement with a kind, quantity, unit cost, reference, and note. A full audit for free.
+- **Money in agorot (int):** no float in money, no rounding errors.
+- **Transactions:** purchase order receipt (movements + item updates + status) is
+  a single unit — a failure in the middle rolls everything back.
 
-## עקרונות
-- **מקומי תחילה:** קובץ SQLite אחד, בלי שרת חיצוני, בלי תלויות (stdlib בלבד).
-- **מלאי = סכום תנועות:** אין שדה `on_hand` שניתן לדרוס; כל שינוי הוא
-  תנועה עם סוג, כמות, עלות יחידה, אסמכתא והערה. ביקורת מלאה בחינם.
-- **כסף באגורות (int):** אין float בכסף, אין שגיאות עיגול.
-- **טרנזקציות:** קליטת הזמנת רכש (תנועות + עדכון פריטים + סטטוס) היא
-  יחידה אחת — כשל באמצע מחזיר הכול אחורה.
-
-## שכבות
-| מודול | תפקיד |
+## Layers
+| Module | Role |
 |---|---|
-| `errors` | חריגות תחום: Validation / NotFound / Conflict / InsufficientStock |
-| `domain` | ולידציה טהורה, מעברי סטטוס PO, חישובי הזמנה מחדש ומרווח |
-| `store` | SQLite: סכמה, CRUD, תנועות עם אכיפת מלאי לא-שלילי |
-| `services` | לוגיקה עסקית: קליטת PO, מכירה, ספירה, מלאי נמוך, תוכנית הזמנה, שווי, מלאי מת, דמו |
-| `io_csv` | ייבוא/ייצוא CSV עם הגנת formula injection |
-| `reports` | דוחות Markdown בעברית (עם escape מנתוני משתמש) |
-| `cli` | ממשק שורת פקודה, פלט JSON, קודי יציאה ברורים |
-| `web` | ממשק ווב מקומי RTL (http.server), CSRF + token + Host check |
+| `errors` | Domain exceptions: Validation / NotFound / Conflict / InsufficientStock |
+| `domain` | Pure validation, PO status transitions, reorder and margin calculations |
+| `store` | SQLite: schema, CRUD, movements with non-negative inventory enforcement |
+| `services` | Business logic: PO receipt, sale, count, low stock, reorder plan, valuation, dead stock, demo |
+| `io_csv` | CSV import/export with formula injection protection |
+| `reports` | Markdown reports in Hebrew (with escaping of user data) |
+| `cli` | Command-line interface, JSON output, clear exit codes |
+| `web` | Local RTL web interface (http.server), CSRF + token + Host check |
 
-## מודל נתונים
-`suppliers` ← `products` (supplier_id אופציונלי) ← `stock_movements`;
+## Data Model
+`suppliers` ← `products` (optional supplier_id) ← `stock_movements`;
 `purchase_orders` (supplier_id) ← `purchase_order_items` (product_id,
-qty_ordered, qty_received, unit_cost_agorot). מפתחות זרים מופעלים
-(`PRAGMA foreign_keys=ON`), UNIQUE על `products.sku` ו-`suppliers.name`.
+qty_ordered, qty_received, unit_cost_agorot). Foreign keys are enabled
+(`PRAGMA foreign_keys=ON`), UNIQUE on `products.sku` and `suppliers.name`.
 
-## זרימות מרכזיות
-1. **הזמנה:** `create-po` (draft) → `send-po` → `receive-po` (חלקי/מלא)
-   → תנועות purchase + סטטוס מתעדכן אוטומטית.
-2. **מכירה:** `sale` → תנועת sale שלילית; אם אין מספיק מלאי — נדחה בלי כתיבה.
-3. **ספירת מלאי:** `adjust --to N` → תנועת count על ההפרש בלבד.
-4. **תכנון:** `low-stock` / `reorder-plan` מקבץ לפי ספק עם אומדן עלות.
+## Main Flows
+1. **Order:** `create-po` (draft) → `send-po` → `receive-po` (partial/full)
+   → purchase movements + status updated automatically.
+2. **Sale:** `sale` → a negative sale movement; if there is not enough stock — rejected without writing.
+3. **Stock count:** `adjust --to N` → a count movement for the difference only.
+4. **Planning:** `low-stock` / `reorder-plan` groups by supplier with a cost estimate.
 
-## החלטות
-- בלי ORM ובלי framework: פחות משטח תקיפה, התקנה = Python בלבד.
-- הווב הוא שכבת תצוגה דקה מעל אותם services כמו ה-CLI — אין לוגיקה כפולה.
-- סטטוסי PO סופיים (received/cancelled) לא נפתחים מחדש; תיקון = PO חדשה.
-
-</div>
+## Decisions
+- No ORM and no framework: a smaller attack surface, installation = Python only.
+- The web is a thin presentation layer over the same services as the CLI — no duplicate logic.
+- Final PO statuses (received/cancelled) are not reopened; a correction = a new PO.

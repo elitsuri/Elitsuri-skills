@@ -1,4 +1,4 @@
-"""נקודת כניסה ל־``python -m stockdesk``."""
+"""Entry point for ``python -m stockdesk``."""
 
 from .cli import main
 

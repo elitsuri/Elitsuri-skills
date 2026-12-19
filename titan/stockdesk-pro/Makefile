@@ -4,10 +4,10 @@ export PYTHONPATH := src
 .PHONY: help test demo serve install clean
 
 help:
-	@echo "make test    — הרצת כל הבדיקות"
-	@echo "make demo    — יצירת מסד דמו והדפסת דשבורד"
-	@echo "make serve   — שרת מקומי על http://127.0.0.1:8000"
-	@echo "make install — התקנת החבילה (פקודת stockdesk)"
+	@echo "make test    — run all tests"
+	@echo "make demo    — create a demo database and print the dashboard"
+	@echo "make serve   — local server at http://127.0.0.1:8000"
+	@echo "make install — install the package (stockdesk command)"
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v

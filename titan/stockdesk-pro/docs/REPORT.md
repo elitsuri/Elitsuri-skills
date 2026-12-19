@@ -1,49 +1,45 @@
-# StockDesk Pro — דוח שחרור (2026-12-19)
+# StockDesk Pro — Release Report (2026-12-19)
 
-<div dir="rtl">
+## What was built
+A local system with a Hebrew RTL interface for managing inventory, suppliers, and purchase orders for a small business:
+a product catalog (SKU, cost/price in agorot, reorder point), inventory derived
+from movements only (purchase/sale/adjustment/return/damage/count, never dropping below
+zero), purchase orders with a lifecycle and partial/full receiving in a single transaction,
+low-stock alerts and a reorder plan grouped by supplier, inventory valuation, dead stock,
+CSV import/export, Markdown reports, a printable order document, a full CLI, and a local
+web interface. Python stdlib only, SQLite, no external network and no sending of
+messages. Demo data is marked only with the Hebrew prefix meaning "Demo —".
 
-## מה נבנה
-מערכת מקומית בעברית RTL לניהול מלאי, ספקים והזמנות רכש לעסק קטן:
-קטלוג מוצרים (SKU, עלות/מחיר באגורות, נקודת הזמנה מחדש), מלאי נגזר
-מתנועות בלבד (קנייה/מכירה/התאמה/החזרה/נזק/ספירה, בלי ירידה מתחת
-לאפס), הזמנות רכש עם מחזור חיים וקליטה חלקית/מלאה בטרנזקציה אחת,
-התראות מלאי נמוך ותוכנית הזמנה מקובצת לפי ספק, שווי מלאי, מלאי מת,
-ייבוא/ייצוא CSV, דוחות Markdown, מסמך הזמנה להדפסה, CLI מלא וממשק
-ווב מקומי. Python stdlib בלבד, SQLite, בלי רשת חיצונית ובלי שליחת
-הודעות. נתוני דמו מסומנים "דמו —" בלבד.
+## Team (real)
+Product manager + 4 builders in parallel (domain/store, services/CSV,
+reports/web, CLI/packaging) + QA + an independent reviewer + a fix agent.
+Transcript of the decisions: `docs/MEETING.md`.
 
-## צוות (אמיתי)
-מנהל מוצר + 4 בונים במקביל (domain/store, services/CSV,
-reports/web, CLI/אריזה) + QA + סוקר עצמאי + סוכן תיקונים.
-תמלול ההחלטות: `docs/MEETING.md`.
+## Numbers
+- 28 files; about 5,800 lines of code+tests (src+tests), of which 5 are test files.
+- **135/135 tests passed** (102 from the build + 33 security regressions), verified
+  in an independent run after the fixes.
+- E2E via CLI and web was checked by QA (including partial/full PO, overselling
+  rejected in Hebrew with no traceback, export/import into a new database).
 
-## מספרים
-- 28 קבצים; כ-5,800 שורות קוד+בדיקות (src+tests), מתוכן 5 קבצי בדיקה.
-- **135/135 בדיקות עברו** (102 בנייה + 33 רגרסיית אבטחה), אומת
-  בהרצה עצמאית אחרי התיקונים.
-- E2E דרך CLI וווב נבדק על ידי QA (כולל PO חלקי/מלא, מכירת-יתר
-  נדחית בעברית בלי traceback, export/import למסד חדש).
+## Review and fixes
+The independent reviewer first gave a **NO-GO**: concurrent double receiving doubles inventory,
+a Hebrew token crashes the server, the Host check is disabled in Docker mode, token in links
+and in argv, Markdown injection, and more. All 17 findings that were passed on were fixed with
+regression tests (locked transaction, token on bytes + HttpOnly cookie,
+allowed_hosts, full escaping, numeric bound, PRG). Remaining limitations are documented
+in `docs/SECURITY.md`.
 
-## סקירה ותיקונים
-הסוקר העצמאי נתן **NO-GO** ראשון: קבלה כפולה מקבילה מכפילה מלאי,
-טוקן עברי מפיל שרת, Host check מבוטל במצב Docker, טוקן בקישורים
-וב-argv, Markdown injection, ועוד. כל 17 הממצאים שהועברו תוקנו עם
-בדיקות רגרסיה (טרנזקציה נעולה, טוקן על bytes + cookie HttpOnly,
-allowed_hosts, escape מלא, גבול מספרי, PRG). מגבלות שנשארו מתועדות
-ב-`docs/SECURITY.md`.
-
-## איך מריצים
+## How to run
 ```bash
 python3 -m pip install -e .
 stockdesk init && stockdesk seed-demo
 stockdesk low-stock
 stockdesk serve            # http://127.0.0.1:8000
 ```
-בלי התקנה: `PYTHONPATH=src python3 -m stockdesk --db stockdesk.db low-stock`
+Without installation: `PYTHONPATH=src python3 -m stockdesk --db stockdesk.db low-stock`
 
-## לא נבדק / מגבלות
-- Docker image לא נבנה בפועל בסביבת הבנייה (Dockerfile נבדק בקריאה).
-- משתמש יחיד, בלי הצפנת DB במנוחה, בלי חשבוניות/מע"מ.
-- גיבוי = העתקת קובץ ה-DB כשהשרת כבוי, באחריות המשתמש.
-
-</div>
+## Not tested / limitations
+- The Docker image was not actually built in the build environment (the Dockerfile was checked by reading it).
+- Single user, no encryption of the DB at rest, no invoices/VAT.
+- Backup = copying the DB file while the server is off, the user's responsibility.

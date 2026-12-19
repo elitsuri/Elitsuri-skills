@@ -1,6 +1,6 @@
-"""StockDesk Pro — ניהול מלאי, ספקים והזמנות רכש לעסק קטן.
+"""StockDesk Pro — Inventory, supplier, and purchase order management for small business.
 
-חבילה מקומית בלבד, Python stdlib בלבד, SQLite. כסף תמיד באגורות (int).
+Local-only package, Python stdlib only, SQLite. Money is always in agorot (int).
 """
 
 __version__ = "1.0.0"

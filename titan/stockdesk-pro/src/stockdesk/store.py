@@ -1,15 +1,15 @@
-"""שכבת אחסון SQLite של StockDesk Pro.
+"""StockDesk Pro SQLite storage layer.
 
-``Store`` עוטף חיבור ``sqlite3`` אחד: סכמה אידמפוטנטית, מפתחות זרים
-פעילים, ולידציה דרך ``domain`` לפני כל כתיבה, ושגיאות עברית מטיפוסי
-``errors``. כסף באגורות (``int``), כמויות שלמות, ``created_at`` הוא
-ISO UTC בשניות שנוצר בקוד.
+``Store`` wraps a single ``sqlite3`` connection: idempotent schema, active
+foreign keys, validation via ``domain`` before any write, and Hebrew errors from
+``errors`` types. Money in agorot (``int``), integer quantities, ``created_at`` is
+ISO UTC in seconds generated in code.
 
-טרנזקציות: החיבור במצב autocommit (``isolation_level=None``) וכל פעולה
-מורכבת רצה בתוך ``transaction()`` — ``BEGIN IMMEDIATE`` כשאין טרנזקציה
-פתוחה, או ``SAVEPOINT`` כשכבר יש אחת. כך שכבת ה־services יכולה לעטוף
-כמה קריאות Store בטרנזקציה אחת (למשל קבלת הזמנת רכש) ולקבל rollback
-מלא בכשל, בלי שהמתודות כאן יתנגשו בטרנזקציה החיצונית.
+Transactions: the connection is in autocommit mode (``isolation_level=None``) and each complex
+operation runs inside ``transaction()`` — ``BEGIN IMMEDIATE`` when there is no open
+transaction, or ``SAVEPOINT`` when one already exists. This allows the services layer to wrap
+multiple Store calls in a single transaction (e.g., receiving a purchase order) and get a full
+rollback on failure, without methods here conflicting with the outer transaction.
 """
 
 from __future__ import annotations
@@ -97,12 +97,12 @@ _PO_ITEM_FIELDS = {"product_id", "qty_ordered", "unit_cost_agorot"}
 
 
 def _now_iso() -> str:
-    """חותמת זמן ISO UTC בשניות, למשל ``2026-12-19T06:00:00+00:00``."""
+    """ISO UTC timestamp in seconds, e.g. ``2026-12-19T06:00:00+00:00``."""
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
 
 def _optional_text(value: object, field: str, max_len: int = 500) -> str:
-    """טקסט אופציונלי: ``None``/ריק -> ``""``, אחרת strip עם מגבלת אורך."""
+    """Optional text: ``None``/empty -> ``""``, otherwise strip with length limit."""
     if value is None:
         return ""
     if not isinstance(value, str):
@@ -122,7 +122,7 @@ def _check_unknown(data: dict, allowed: set[str], what: str) -> None:
 
 
 def _validate_active(value: object) -> int:
-    """``active`` מקבל True/False או 0/1 ומוחזר כ־0/1 לאחסון."""
+    """``active`` accepts True/False or 0/1 and is returned as 0/1 for storage."""
     if isinstance(value, bool):
         return 1 if value else 0
     if isinstance(value, int) and value in (0, 1):
@@ -131,12 +131,12 @@ def _validate_active(value: object) -> int:
 
 
 class Store:
-    """מאגר StockDesk Pro מעל קובץ SQLite (או ``:memory:`` לבדיקות)."""
+    """StockDesk Pro repository over a SQLite file (or ``:memory:`` for testing)."""
 
     def __init__(self, path: str | Path = "stockdesk.db") -> None:
         self.path = str(path)
-        # check_same_thread=False + נעילת טרנזקציות: שרת הווב משתף
-        # מופע אחד (במיוחד ":memory:") בין threads של בקשות.
+        # check_same_thread=False + transaction locking: the web server shares
+        # a single instance (especially ":memory:") across request threads.
         self.conn = sqlite3.connect(
             self.path, isolation_level=None, check_same_thread=False
         )
@@ -148,7 +148,7 @@ class Store:
         self._savepoint_seq = 0
         self.init_schema()
 
-    # -- תשתית ---------------------------------------------------------
+    # -- Infrastructure ---------------------------------------------------------
 
     def __enter__(self) -> "Store":
         return self
@@ -157,7 +157,7 @@ class Store:
         self.close()
 
     def close(self) -> None:
-        """סוגר את החיבור; קריאות חוזרות בטוחות."""
+        """Closes the connection; repeated calls are safe."""
         if not self._closed:
             self._closed = True
             self.conn.close()
@@ -167,15 +167,15 @@ class Store:
             raise StockDeskError("המאגר סגור")
 
     def init_schema(self) -> None:
-        """יוצר טבלאות אם חסרות; בטוח לקרוא שוב ושוב."""
+        """Creates tables if missing; safe to call repeatedly."""
         self._ensure_open()
         self.conn.executescript(_SCHEMA)
 
     @contextlib.contextmanager
     def transaction(self) -> Iterator[None]:
-        """טרנזקציה אחת: BEGIN IMMEDIATE, או SAVEPOINT בתוך טרנזקציה קיימת.
+        """Single transaction: BEGIN IMMEDIATE, or SAVEPOINT within an existing transaction.
 
-        בכשל נעשה rollback (מלא, או עד ה־savepoint) והחריג מתגלגל הלאה.
+        On failure, a rollback is performed (full, or up to the savepoint) and the exception is propagated.
         """
         self._ensure_open()
         with self._lock:
@@ -211,10 +211,10 @@ class Store:
     def _fetchall(self, sql: str, params: tuple = ()) -> list[dict]:
         return [dict(row) for row in self.conn.execute(sql, params).fetchall()]
 
-    # -- ספקים ----------------------------------------------------------
+    # -- Suppliers ----------------------------------------------------------
 
     def add_supplier(self, data: dict) -> dict:
-        """מוסיף ספק מאומת; שם כפול -> ``ConflictError``."""
+        """Adds a validated supplier; duplicate name -> ``ConflictError``."""
         self._ensure_open()
         if not isinstance(data, dict):
             raise ValidationError("נתוני ספק חייבים להיות מילון")
@@ -251,10 +251,10 @@ class Store:
         self._ensure_open()
         return self._fetchall("SELECT * FROM suppliers ORDER BY id")
 
-    # -- מוצרים ---------------------------------------------------------
+    # -- Products ---------------------------------------------------------
 
     def _validate_product_values(self, data: dict, partial: bool) -> dict:
-        """מאמת שדות מוצר; ב־partial רק שדות שנשלחו נבדקים ומוחזרים."""
+        """Validates product fields; in partial mode, only submitted fields are checked and returned."""
         values: dict = {}
 
         def present(field: str) -> bool:
@@ -272,7 +272,7 @@ class Store:
                 supplier_id = domain.require_int(
                     supplier_id, "supplier_id", min_value=1
                 )
-                self.get_supplier(supplier_id)  # NotFoundError אם אין ספק כזה
+                self.get_supplier(supplier_id)  # NotFoundError if no such supplier exists
             values["supplier_id"] = supplier_id
         if present("cost_agorot"):
             values["cost_agorot"] = domain.validate_agorot(
@@ -295,7 +295,7 @@ class Store:
         return values
 
     def add_product(self, data: dict) -> dict:
-        """מוסיף מוצר מאומת; מק\"ט כפול -> ``ConflictError``."""
+        """Adds a validated product; duplicate SKU -> ``ConflictError``."""
         self._ensure_open()
         if not isinstance(data, dict):
             raise ValidationError("נתוני מוצר חייבים להיות מילון")
@@ -336,7 +336,7 @@ class Store:
         return self._fetchall(sql + " ORDER BY id")
 
     def update_product(self, product_id: int, data: dict) -> dict:
-        """מעדכן רק שדות מותרים; מילון ריק מחזיר את המוצר כמו שהוא."""
+        """Updates only allowed fields; an empty dictionary returns the product as-is."""
         self._ensure_open()
         product = self.get_product(product_id)
         if not isinstance(data, dict):
@@ -358,17 +358,17 @@ class Store:
         return self.get_product(product["id"])
 
     def deactivate_product(self, product_id: int) -> dict:
-        """מסמן מוצר כלא־פעיל (לא מוחק היסטוריית תנועות)."""
+        """Marks a product as inactive (does not delete movement history)."""
         product = self.get_product(product_id)
         self.conn.execute(
             "UPDATE products SET active=0 WHERE id=?", (product["id"],)
         )
         return self.get_product(product["id"])
 
-    # -- מלאי ותנועות ----------------------------------------------------
+    # -- Inventory and Movements ----------------------------------------------------
 
     def on_hand(self, product_id: int) -> int:
-        """יתרת מלאי = סכום כל ``qty_delta``; 0 כשאין תנועות."""
+        """Stock balance = sum of all ``qty_delta``; 0 when there are no movements."""
         self._ensure_open()
         product = self.get_product(product_id)
         row = self.conn.execute(
@@ -381,7 +381,7 @@ class Store:
     def list_movements(
         self, product_id: int | None = None, limit: int = 100
     ) -> list[dict]:
-        """תנועות מהחדשה לישנה, עם מגבלת כמות."""
+        """Movements from newest to oldest, with a quantity limit."""
         self._ensure_open()
         limit = domain.require_int(limit, "limit", min_value=1, max_value=10000)
         if product_id is None:
@@ -405,12 +405,12 @@ class Store:
         ref: str = "",
         note: str = "",
     ) -> dict:
-        """רושם תנועת מלאי בטרנזקציה.
+        """Records a stock movement in a transaction.
 
-        הסימן נאכף לפי הסוג: ``purchase``/``return`` חיובי,
-        ``sale``/``damage`` שלילי, ``adjustment``/``count`` כל סימן.
-        אם היתרה אחרי התנועה שלילית — ``InsufficientStockError``
-        ולא נכתב כלום.
+        The sign is enforced by type: ``purchase``/``return`` positive,
+        ``sale``/``damage`` negative, ``adjustment``/``count`` any sign.
+        If the balance after the movement is negative — ``InsufficientStockError``
+        and nothing is written.
         """
         self._ensure_open()
         if kind not in domain.MOVEMENT_KINDS:
@@ -421,8 +421,8 @@ class Store:
         qty_delta = domain.require_int(qty_delta, "qty_delta")
         if qty_delta == 0:
             raise ValidationError("השדה 'qty_delta' לא יכול להיות אפס")
-        # סימן לפי סוג: רכישה/החזרה מוסיפות, מכירה/נזק מורידות,
-        # adjustment/count הם תיקון/ספירה ולכן כל סימן.
+        # Sign according to type: purchase/return add, sale/damage subtract,
+        # adjustment/count are corrections/counts and thus carry any sign.
         if kind in ("purchase", "return") and qty_delta < 0:
             raise ValidationError(
                 f"תנועת '{kind}' חייבת להיות חיובית (התקבל {qty_delta})"
@@ -458,7 +458,7 @@ class Store:
         assert row is not None
         return row
 
-    # -- הזמנות רכש ------------------------------------------------------
+    # -- Purchase Orders ------------------------------------------------------
 
     def create_po(
         self,
@@ -467,10 +467,10 @@ class Store:
         expected_date: str | None = None,
         note: str = "",
     ) -> dict:
-        """יוצר הזמנת רכש במצב draft עם פריטים, בטרנזקציה אחת.
+        """Creates a purchase order in draft status with items, in a single transaction.
 
-        כל פריט: ``product_id``, ``qty_ordered`` (>0) ו־``unit_cost_agorot``
-        (אם חסר — עלות המוצר הנוכחית). לפחות פריט אחד, בלי כפילות מוצר.
+        Each item: ``product_id``, ``qty_ordered`` (>0), and ``unit_cost_agorot``
+        (if missing — current product cost). At least one item, no duplicate products.
         """
         self._ensure_open()
         supplier = self.get_supplier(supplier_id)
@@ -517,7 +517,7 @@ class Store:
         return self.get_po(po_id)
 
     def get_po(self, po_id: int) -> dict:
-        """הזמנת רכש עם ``items`` ו־``total_agorot`` (סכום מוזמן)."""
+        """Purchase order with ``items`` and ``total_agorot`` (ordered sum)."""
         self._ensure_open()
         pid = domain.require_int(po_id, "po_id", min_value=1)
         po = self._fetchone("SELECT * FROM purchase_orders WHERE id=?", (pid,))
@@ -534,7 +534,7 @@ class Store:
         return po
 
     def list_pos(self, status: str | None = None) -> list[dict]:
-        """כל הזמנות הרכש (עם פריטים וסכום), אופציונלית לפי סטטוס."""
+        """All purchase orders (with items and sum), optionally by status."""
         self._ensure_open()
         if status is None:
             rows = self._fetchall("SELECT id FROM purchase_orders ORDER BY id")
@@ -548,10 +548,10 @@ class Store:
         return [self.get_po(row["id"]) for row in rows]
 
     def set_po_status(self, po_id: int, status: str) -> dict:
-        """מעביר סטטוס לפי ``po_transition_allowed``; אסור -> ConflictError.
+        """Transitions status according to ``po_transition_allowed``; not allowed -> ConflictError.
 
-        מעבר ל־``received`` נדחה (``ConflictError``) אם לא כל הפריטים
-        התקבלו במלואם — סגירה נעשית רק דרך ``services.receive_po``.
+        Transition to ``received`` is rejected (``ConflictError``) if not all items
+        were received in full — closing is done only via ``services.receive_po``.
         """
         self._ensure_open()
         if status not in domain.PO_STATUSES:
@@ -566,8 +566,8 @@ class Store:
                 item["qty_received"] < item["qty_ordered"]
                 for item in po["items"]
             ):
-                # סגירה כ"התקבלה" רק כשהסחורה באמת התקבלה במלואה
-                # דרך receive_po — לא בהחלפת סטטוס ידנית.
+                # Close as "received" only when goods are actually fully received
+                # via receive_po — not by manual status switching.
                 raise ConflictError(
                     "אי אפשר לסמן הזמנה כהתקבלה לפני שכל הפריטים "
                     "התקבלו במלואם (קבלת סחורה דרך receive_po)"

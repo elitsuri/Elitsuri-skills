@@ -1,4 +1,4 @@
-"""בדיקות reports + web: דוחות עברית עם escape, ושרת ווב מאובטח מקומי."""
+"""reports + web tests: Hebrew reports with escaping, and secure local web server."""
 
 import http.client
 import re
@@ -17,7 +17,7 @@ EVIL_CATEGORY = "דמו — <b>קטג</b>|x"
 
 
 def seed(store: Store) -> dict:
-    """נתוני דמו בלבד, כולל תווים מסוכנים לבדיקת escape."""
+    """Demo data only, including dangerous characters for escape testing."""
     store.init_schema()
     supplier = store.add_supplier(
         {
@@ -84,12 +84,12 @@ class ReportsTest(unittest.TestCase):
                         "שווי מלאי", "הזמנות רכש פתוחות"):
             self.assertIn(heading, md)
         self.assertIn('dir="rtl"', md)
-        # escape של HTML ושל | מנתוני משתמש
+        # HTML and | escaping of user data
         self.assertIn("&lt;script&gt;", md)
         self.assertNotIn("<script>", md)
         self.assertNotIn("</script>", md)
         self.assertIn("\\|מוצר", md)
-        self.assertIn("&lt;b&gt;", md)  # שם הספק/קטגוריה
+        self.assertIn("&lt;b&gt;", md)  # Vendor/category name
         self.assertIn("DEMO-001", md)
         self.assertIn("₪", md)
 
@@ -105,7 +105,7 @@ class ReportsTest(unittest.TestCase):
     def test_valuation_md_totals_and_category_escape(self) -> None:
         md = reports.valuation_md(self.store)
         self.assertIn("שווי מלאי", md)
-        # עלות: 2*12345 + 20*500 = 34690 אגורות; מכירה: 2*19900 + 20*900 = 57800
+        # Cost: 2*12345 + 20*500 = 34690 agorot; Sale: 2*19900 + 20*900 = 57800
         self.assertIn("346.90 ₪", md)
         self.assertIn("578.00 ₪", md)
         self.assertIn("&lt;b&gt;קטג&lt;/b&gt;\\|x", md)
@@ -116,12 +116,12 @@ class ReportsTest(unittest.TestCase):
         self.assertIn("הזמנת רכש", md)
         self.assertIn("נשלחה", md)
         self.assertIn("2026-12-25", md)
-        # סה"כ: 10 * 12345 = 123450 אגורות
+        # Total: 10 * 12345 = 123450 agorot
         self.assertIn("1,234.50 ₪", md)
         self.assertIn("&lt;script&gt;", md)
         self.assertNotIn("<script>", md)
         self.assertIn("\\|", md)
-        self.assertIn("&lt;u&gt;", md)  # הערת ההזמנה
+        self.assertIn("&lt;u&gt;", md)  # Order note
         self.assertNotIn("<u>", md)
 
     def test_empty_store_reports_do_not_crash(self) -> None:
@@ -213,7 +213,7 @@ class WebTest(unittest.TestCase):
         )
         self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
         self.assertNotIn("<script", body.lower())
-        # נתון משתמש מסוכן מופיע רק ב־escape
+        # Dangerous user data appears escaped only
         self.assertIn("&lt;script&gt;", body)
         self.assertNotIn("<script>alert", body)
 
@@ -261,7 +261,7 @@ class WebTest(unittest.TestCase):
             "/sale",
             {"product_id": product_id, "qty": 2, "csrf_token": csrf},
         )
-        # PRG (ממצא סוקר): POST מוצלח = redirect 303 ל־/, רענון לא מוכר שוב.
+        # PRG (reviewer finding): Successful POST = 303 redirect to /, refreshing does not resubmit.
         self.assertEqual(status, 303)
         self.assertEqual(headers.get("Location"), "/")
         self.assertEqual(self.on_hand(product_id), before - 2)
@@ -273,7 +273,7 @@ class WebTest(unittest.TestCase):
             "/adjust",
             {"product_id": product_id, "to": 7, "csrf_token": csrf},
         )
-        # PRG (ממצא סוקר): POST מוצלח = redirect 303 ל־/.
+        # PRG (reviewer finding): Successful POST = 303 redirect to /.
         self.assertEqual(status, 303)
         self.assertEqual(headers.get("Location"), "/")
         self.assertEqual(self.on_hand(product_id), 7)
@@ -318,7 +318,7 @@ class WebTest(unittest.TestCase):
                 port=port,
             )
             self.assertEqual(status, 200)
-            # גם POST בלי token נדחה לפני CSRF
+            # POST without a token is also rejected before CSRF
             status, _, _ = self.post_form(
                 "/sale",
                 {"product_id": self.data["plenty"]["id"], "qty": 1},

@@ -1,6 +1,6 @@
-"""בדיקות רגרסיה לממצאי הסוקר העצמאי (NO-GO -> תיקונים 1–17).
+"""Regression tests for independent reviewer findings (NO-GO -> fixes 1–17).
 
-כל מחלקה ממופה למספרי הממצאים בדוח הסוקר. נתוני דמו בלבד.
+Each class is mapped to finding numbers in the reviewer report. Demo data only.
 """
 
 import contextlib
@@ -45,7 +45,7 @@ def make_sent_po(store, qty=10, sku="DEMO-001"):
 
 
 class ConcurrentReceiveAdjustTest(unittest.TestCase):
-    """ממצא 1: קבלה/התאמה מקבילות לא מכפילות מלאי."""
+    """Finding 1: Concurrent receiving/matching does not duplicate inventory."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -66,7 +66,7 @@ class ConcurrentReceiveAdjustTest(unittest.TestCase):
             try:
                 barrier.wait(timeout=10)
                 results.append(services.receive_po(store, self.po["id"]))
-            except Exception as exc:  # noqa: BLE001 - נאסף לבדיקה
+            except Exception as exc:  # noqa: BLE001 - caught for testing
                 errors.append(exc)
             finally:
                 store.close()
@@ -128,7 +128,7 @@ class ConcurrentReceiveAdjustTest(unittest.TestCase):
 
 
 class WebHarness(unittest.TestCase):
-    """שרת אמיתי על פורט פנוי + בקשות http.client."""
+    """Real server on a free port + http.client requests."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -189,7 +189,7 @@ class WebHarness(unittest.TestCase):
 
 
 class WebTokenCookieTest(WebHarness):
-    """ממצאים 2, 4, 12: טוקן עברי, cookie, בלי טוקן בדפים, PRG."""
+    """Findings 2, 4, 12: Hebrew token, cookie, no token in pages, PRG."""
 
     TOKEN = "טוקן-סודי-123"
 
@@ -203,12 +203,12 @@ class WebTokenCookieTest(WebHarness):
         self.assertIn("HttpOnly", cookie)
         self.assertIn("SameSite=Strict", cookie)
         self.assertIn("Path=/", cookie)
-        self.assertNotIn("Secure", cookie)  # http מקומי — מתועד
-        # הטוקן לא מופיע בקישורים/טפסים בדף.
+        self.assertNotIn("Secure", cookie)  # Local HTTP — documented
+        # The token does not appear in page links/forms.
         self.assertNotIn(self.TOKEN, body)
         self.assertNotIn("?token=", body)
         self.assertIn('action="/sale"', body)
-        # בקשה הבאה רק עם cookie עובדת.
+        # Next request works only with the cookie.
         pair = cookie.split(";")[0]
         status, _, body = self.request(
             port, "GET", "/products", headers={"Cookie": pair})
@@ -217,13 +217,13 @@ class WebTokenCookieTest(WebHarness):
 
     def test_hebrew_token_header_and_non_ascii_attacker(self):
         port = self.start(token=self.TOKEN)
-        # כותרת על החוט היא בייטי UTF-8; http.server מפענח latin-1.
+        # The header on the wire is UTF-8 bytes; http.server decodes as latin-1.
         wire = self.TOKEN.encode("utf-8").decode("latin-1")
         status, headers, _ = self.request(
             port, "GET", "/", headers={"X-StockDesk-Token": wire})
         self.assertEqual(status, 200)
         self.assertIn("stockdesk_token=", headers.get("Set-Cookie", ""))
-        # טוקן שגוי לא־ASCII: 401 נקי, החיבור לא נופל.
+        # Invalid non-ASCII token: clean 401, the connection does not drop.
         bad = urllib.parse.quote("טוקן-אחר-לגמרי")
         status, _, _ = self.request(port, "GET", f"/?token={bad}")
         self.assertEqual(status, 401)
@@ -262,7 +262,7 @@ class WebTokenCookieTest(WebHarness):
         self.assertEqual(status, 303)
         self.assertEqual(headers.get("Location"), "/")
         self.assertEqual(self.on_hand(), 17)
-        # "רענון" = GET / שוב; המלאי לא משתנה.
+        # "Refresh" = GET / again; inventory does not change.
         status, _, _ = self.request(
             port, "GET", "/", headers={"Cookie": pair})
         self.assertEqual(status, 200)
@@ -282,7 +282,7 @@ class WebTokenCookieTest(WebHarness):
 
 
 class WebAllowedHostsTest(WebHarness):
-    """ממצא 3: Host check גם ב־0.0.0.0 כשיש allowed_hosts."""
+    """Finding 3: Host check even on 0.0.0.0 when allowed_hosts is present."""
 
     def test_allowed_hosts_enforced_on_wildcard_bind(self):
         port = self.start(host="0.0.0.0", token="s3cret",
@@ -306,8 +306,8 @@ class WebAllowedHostsTest(WebHarness):
         self.assertEqual(status, 200)
 
     def test_wildcard_without_allowed_hosts_still_requires_token(self):
-        # מתועד ב־SECURITY: בלי allowed_hosts אין בדיקת Host ב־0.0.0.0,
-        # אבל token עדיין חובה.
+        # Documented in SECURITY: without allowed_hosts there is no Host check on 0.0.0.0,
+        # but token is still mandatory.
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("STOCKDESK_ALLOWED_HOSTS", None)
             port = self.start(host="0.0.0.0", token="s3cret")
@@ -320,7 +320,7 @@ class WebAllowedHostsTest(WebHarness):
 
 
 class WebMethodsAndMemoryTest(WebHarness):
-    """ממצאים 10, 11: :memory: עובד; שיטות לא נתמכות מגודרות."""
+    """Findings 10, 11: :memory: works; unsupported methods are gated."""
 
     def test_memory_store_path_works(self):
         port = self.start(store_path=":memory:")
@@ -368,7 +368,7 @@ class WebMethodsAndMemoryTest(WebHarness):
 
 
 class ReportsEscapeTest(unittest.TestCase):
-    """ממצא 5: שם מוצר לא הופך לקישור/תמונה ב־Markdown."""
+    """Finding 5: Product name does not convert to a link/image in Markdown."""
 
     def test_link_and_image_syntax_escaped(self):
         store = Store(":memory:")
@@ -391,7 +391,7 @@ class ReportsEscapeTest(unittest.TestCase):
 
 
 class NumericBoundsTest(unittest.TestCase):
-    """ממצא 6: גבול עליון למספרים; שגיאות נקיות ב־CSV וב־CLI."""
+    """Finding 6: Upper bound for numbers; clean errors in CSV and CLI."""
 
     def test_domain_cap(self):
         self.assertEqual(domain.require_int(10**12, "qty"), 10**12)
@@ -465,7 +465,7 @@ class NumericBoundsTest(unittest.TestCase):
 
 
 class CsvImportFixesTest(unittest.TestCase):
-    """ממצאים 7, 13, 14."""
+    """Findings 7, 13, 14."""
 
     def setUp(self):
         self.store = Store(":memory:")
@@ -538,7 +538,7 @@ class CsvImportFixesTest(unittest.TestCase):
 
 
 class MovementAndPoGateTest(unittest.TestCase):
-    """ממצאים 8, 9."""
+    """Findings 8, 9."""
 
     def setUp(self):
         self.store = Store(":memory:")
@@ -584,7 +584,7 @@ class MovementAndPoGateTest(unittest.TestCase):
 
 
 class CliOutAndSeedAndIndexTest(unittest.TestCase):
-    """ממצאים 15, 16, 17."""
+    """Findings 15, 16, 17."""
 
     def run_cli(self, argv):
         out, err = io.StringIO(), io.StringIO()
@@ -615,8 +615,8 @@ class CliOutAndSeedAndIndexTest(unittest.TestCase):
                 "CREATE TRIGGER fail_seed BEFORE INSERT ON products"
                 " WHEN NEW.sku = 'DEMO-003'"
                 " BEGIN SELECT RAISE(ABORT, 'boom'); END")
-            # ה־trigger מפיל INSERT; add_product ממיר IntegrityError
-            # ל־ConflictError — העיקר: שום דבר לא נשאר מהזריעה.
+            # The trigger drops INSERT; add_product converts IntegrityError
+            # to ConflictError — bottom line: nothing remains from the seeding.
             with self.assertRaises((sqlite3.Error, ConflictError)):
                 services.seed_demo(store)
             self.assertEqual(store.list_products(), [])

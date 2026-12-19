@@ -1,73 +1,69 @@
-# StockDesk Pro — אבטחה ופרטיות
+# StockDesk Pro — Security and Privacy
 
-<div dir="rtl">
+## Threat model
+A single computer of a small business. The risks: exposing the dashboard to the local network/internet,
+CSRF from a malicious site in the browser, DNS rebinding, formula injection in CSV files
+opened in Excel, and HTML/Markdown injection via product/supplier names.
 
-## מודל איום
-מחשב יחיד של עסק קטן. הסיכונים: חשיפת דשבורד לרשת המקומית/אינטרנט,
-CSRF מאתר זדוני בדפדפן, DNS rebinding, formula injection בקבצי CSV
-שנפתחים באקסל, והזרקת HTML/Markdown דרך שמות מוצרים/ספקים.
+## Controls
+- **Local web only by default:** bind to 127.0.0.1. A non-loopback bind
+  without a token is rejected (`ValueError`) — it cannot be exposed by mistake.
+- **Token:** when set, it is required on every request, otherwise 401. First entry with
+  `?token=` or an `X-StockDesk-Token` header; after the first authentication a
+  `stockdesk_token` cookie is set (`HttpOnly; SameSite=Strict; Path=/`)
+  and the browser continues with it — the token does not appear in links/forms on pages.
+  No `Secure` on purpose: this is local http, and `Secure` would prevent the browser
+  from sending the cookie at all; therefore do not expose it to the internet without external TLS.
+  Comparisons are on UTF-8-encoded bytes with `hmac.compare_digest` (a Hebrew
+  token is valid; non-ASCII input gets a clean 401/403). In Docker and the CLI
+  the token comes from `STOCKDESK_TOKEN` in the environment and is read by the CLI itself —
+  it is not passed in argv (where it would be visible in `ps`).
+- **Host check (DNS rebinding):** when binding to loopback or a specific
+  address, the Host header must match the bind address, otherwise 403.
+  When binding to all interfaces (`0.0.0.0`/`::`) the external host name is not known
+  in advance: if an allowed-hosts list is set (the `allowed_hosts` parameter,
+  the `--allowed-hosts` flag, or `STOCKDESK_ALLOWED_HOSTS`, comma-separated,
+  `host` or `host:port`) it is enforced in full (403 for others).
+  **If no list is set for such a bind, there is no Host check** — the protection is
+  a mandatory token + CSRF only, and there is no full DNS-rebinding protection here.
+  For exposure to a local network it is always recommended to set `STOCKDESK_ALLOWED_HOSTS`.
+- **CSRF + PRG:** every POST must carry a session token embedded in the forms;
+  missing/wrong → 403. A successful POST returns a 303 redirect to `/` with no token
+  in the URL, so refreshing the page does not repeat the sale/adjustment.
+- **Headers:** CSP `default-src 'none'; style-src 'unsafe-inline'`,
+  `X-Content-Type-Options: nosniff` on every response — including unsupported
+  methods (HEAD/OPTIONS/others → 405 after the Host/token gate) and protocol
+  errors. There is no JavaScript at all.
+- **Escaping:** all user data is HTML-escaped on the web; in Markdown reports,
+  `|<>` are escaped as well as `[ ] ( ) !` and the backslash, so a product name
+  does not become a link/image in the report.
+- **CSV formula injection:** a cell starting with `= + - @` or tab/CR gets a
+  `'` prefix on export, so Excel will not run it as a formula. On import the prefix
+  is removed only in the exact export pattern (`'` followed by `= + - @`), so a value
+  such as `+972...` returns in a roundtrip as it was.
+- **Validation:** SKU/email/date/amounts are checked in the domain; bool is rejected as a number;
+  every user-supplied integer has an absolute bound of 10^12 (agorot/quantities), so
+  a huge value is rejected with a clean error and does not crash SQLite; SQL is parameterized only.
+  An `--out` pointing at the DB file itself is rejected, so as not to overwrite the database.
+- **Inventory integrity:** purchase-order receiving and stock adjustment run in a locked
+  write transaction (`BEGIN IMMEDIATE`) from the first read — two concurrent
+  receipts of the same order do not double inventory; the second sees an updated
+  balance and is rejected. Movement sign is enforced by kind (purchase/return positive,
+  sale/damage negative), sale/adjustment on an inactive product are rejected, and marking an
+  order as "received" without an actual full receipt is rejected. A movement that drops below
+  zero is rejected in the transaction, with no partial write.
 
-## בקרות
-- **ווב מקומי בלבד כברירת מחדל:** bind ל-127.0.0.1. Bind לא-loopback
-  בלי token נדחה (`ValueError`) — אי אפשר לחשוף בטעות.
-- **Token:** כשמוגדר, נדרש בכל בקשה, אחרת 401. כניסה ראשונה עם
-  `?token=` או כותרת `X-StockDesk-Token`; אחרי אימות ראשון נקבע
-  cookie `stockdesk_token` (`HttpOnly; SameSite=Strict; Path=/`)
-  והדפדפן ממשיך איתו — הטוקן לא מופיע בקישורים/טפסים בדפים.
-  בלי `Secure` בכוונה: זה http מקומי, ו-`Secure` היה מונע מהדפדפן
-  לשלוח את ה-cookie בכלל; לכן לא לחשוף לאינטרנט בלי TLS חיצוני.
-  השוואות על bytes מקודדים UTF-8 ב-`hmac.compare_digest` (טוקן
-  עברי תקין; קלט לא-ASCII מקבל 401/403 נקי). ב-Docker וב-CLI
-  הטוקן מגיע מ-`STOCKDESK_TOKEN` בסביבה ונקרא על ידי ה-CLI עצמו —
-  לא מועבר ב-argv (שם הוא נראה ב-`ps`).
-- **Host check (DNS rebinding):** ב-bind ל-loopback או לכתובת
-  ספציפית, כותרת Host חייבת להתאים לכתובת ה-bind, אחרת 403.
-  ב-bind לכל הממשקים (`0.0.0.0`/`::`) שם ה-host החיצוני אינו ידוע
-  מראש: אם הוגדרה רשימת hosts מותרים (פרמטר `allowed_hosts`,
-  דגל `--allowed-hosts` או `STOCKDESK_ALLOWED_HOSTS`, מופרד
-  בפסיקים, `host` או `host:port`) היא נאכפת במלואה (403 לאחרים).
-  **אם לא הוגדרה רשימה ב-bind כזה, אין בדיקת Host** — ההגנה היא
-  token חובה + CSRF בלבד, ואין כאן הגנת DNS-rebinding מלאה.
-  לחשיפה לרשת מקומית מומלץ תמיד להגדיר `STOCKDESK_ALLOWED_HOSTS`.
-- **CSRF + PRG:** כל POST חייב טוקן session שמוטמע בטפסים;
-  בלי/שגוי → 403. POST מוצלח מחזיר redirect 303 ל-`/` בלי טוקן
-  ב-URL, כך שרענון דף לא חוזר על המכירה/ההתאמה.
-- **כותרות:** CSP `default-src 'none'; style-src 'unsafe-inline'`,
-  `X-Content-Type-Options: nosniff` בכל תשובה — כולל שיטות לא
-  נתמכות (HEAD/OPTIONS/אחרות → 405 אחרי שער Host/token) ושגיאות
-  פרוטוקול. אין JavaScript בכלל.
-- **Escape:** כל נתון משתמש עובר HTML-escape בווב; בדוחות Markdown
-  escape של `|<>` וגם של `[ ] ( ) !` וקו נטוי אחורי, כך ששם מוצר
-  לא הופך לקישור/תמונה בדוח.
-- **CSV formula injection:** תא שמתחיל ב-`= + - @` או tab/CR מקבל
-  קידומת `'` בייצוא, כך שאקסל לא יריץ אותו כנוסחה. בייבוא הקידומת
-  מוסרת רק בתבנית הייצוא המדויקת (`'` ואחריו `= + - @`), כך שערך
-  כמו `+972...` חוזר ב-roundtrip כמו שהיה.
-- **ולידציה:** SKU/מייל/תאריך/סכומים נבדקים ב-domain; bool נדחה כמספר;
-  לכל מספר שלם מהמשתמש גבול מוחלט של 10^12 (אגורות/כמויות), כך
-  שערך ענק נדחה בשגיאה נקייה ולא מפיל את SQLite; SQL פרמטרי בלבד.
-  `--out` שמצביע על קובץ ה-DB עצמו נדחה, כדי לא לדרוס את המסד.
-- **שלמות מלאי:** קבלת הזמנת רכש והתאמת מלאי רצות בטרנזקציית
-  כתיבה נעולה (`BEGIN IMMEDIATE`) מהקריאה הראשונה — שתי קבלות
-  מקבילות של אותה הזמנה לא מכפילות מלאי, השנייה רואה יתרה
-  מעודכנת ונדחית. סימן תנועה נאכף לפי סוג (רכישה/החזרה חיובי,
-  מכירה/נזק שלילי), מכירה/התאמה על מוצר לא-פעיל נדחות, וסימון
-  הזמנה כ"התקבלה" בלי קבלה מלאה בפועל נדחה. תנועה שמורידה מתחת
-  לאפס נדחית בטרנזקציה, בלי כתיבה חלקית.
+## Privacy
+- No telemetry, no outbound connections, no accounts. The data is in a single SQLite
+  file under the business owner's control — backup = copying the file.
+- Demo data is marked with the Hebrew prefix meaning "Demo —" and is not details of a real person.
+- The product does not send messages to suppliers; the order document is intended for manual sending.
 
-## פרטיות
-- אין טלמטריה, אין חיבורים יוצאים, אין חשבונות. הנתונים בקובץ SQLite
-  אחד שבשליטת בעל העסק — גיבוי = העתקת הקובץ.
-- נתוני הדמו מסומנים "דמו —" ואינם פרטים של אדם אמיתי.
-- המוצר לא שולח הודעות לספקים; מסמך ההזמנה מיועד לשליחה ידנית.
-
-## מגבלות ידועות
-- אין הצפנה של קובץ ה-DB במנוחה — להגן על המחשב/הדיסק עצמו.
-- משתמש יחיד: מי שיש לו גישה לקובץ או לטוקן הוא מנהל מלא.
-  ה-cookie מכיל את הטוקן עצמו (HttpOnly + SameSite=Strict);
-  מי שגונב אותו מהדפדפן שווה ערך למי שיודע את הטוקן.
-- ב-bind ל-`0.0.0.0`/`::` בלי `STOCKDESK_ALLOWED_HOSTS` אין בדיקת
-  Host (ראו למעלה) — token ו-CSRF הם ההגנה היחידה שם.
-- גיבוי ושחזור הם באחריות המשתמש (העתקת קובץ ה-DB כשהשרת כבוי).
-
-</div>
+## Known limitations
+- No encryption of the DB file at rest — protect the computer/disk itself.
+- Single user: whoever has access to the file or the token is a full administrator.
+  The cookie contains the token itself (HttpOnly + SameSite=Strict);
+  whoever steals it from the browser is equivalent to whoever knows the token.
+- On a bind to `0.0.0.0`/`::` without `STOCKDESK_ALLOWED_HOSTS` there is no Host
+  check (see above) — token and CSRF are the only protection there.
+- Backup and restore are the user's responsibility (copying the DB file while the server is off).

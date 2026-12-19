@@ -1,59 +1,55 @@
-# StockDesk Pro — תמלול ישיבת צוות TITAN (2026-12-19)
+# StockDesk Pro — TITAN Team Meeting Transcript (2026-12-19)
 
-<div dir="rtl">
+A real team: a product manager (the spec writer), 4 build agents in parallel, a QA agent,
+an independent reviewer, and a fix agent. Each reported in writing; below are the decisions and disagreements
+as they were actually reported, with no additions.
 
-צוות אמיתי: מנהל מוצר (כותב המפרט), 4 סוכני בנייה במקביל, סוכן QA,
-סוקר עצמאי, סוכן תיקונים. כל אחד דיווח בכתב; להלן ההחלטות והמחלוקות
-כפי שדווחו בפועל, בלי תוספות.
+## Opening — Product Manager
+- A new product, not a duplication: inventory/supplier/purchase order management for a small business.
+- One binding spec (`SPEC.md`) before code; each builder receives separate modules
+  so they do not overwrite each other. Hebrew RTL, stdlib only, SQLite, agorot as int.
+- Inventory derived from movements only; no sending messages to suppliers; no personal details.
 
-## פתיחה — מנהל המוצר
-- מוצר חדש, לא שיכפול: ניהול מלאי/ספקים/הזמנות רכש לעסק קטן.
-- מפרט מחייב אחד (`SPEC.md`) לפני קוד; כל בונה מקבל מודולים נפרדים
-  כדי שלא ידרסו זה את זה. עברית RTL, stdlib בלבד, SQLite, אגורות int.
-- מלאי נגזר מתנועות בלבד; אין שליחת הודעות לספקים; אין פרטים אישיים.
-
-## דיווחי הבונים
-- **בונה domain/store (38 בדיקות):** הוסיף `Store.transaction()`
-  ציבורי כדי שקליטת PO תוכל להיות טרנזקציה אחת; שדות לא מוכרים
-  נדחים; SKU חייב להתחיל באות/ספרה.
-- **בונה services/CSV (23 בדיקות):** `receive_po` כותב SQL ישיר בתוך
-  SAVEPOINT כי ל-Store אין מתודת עדכון qty_received; ייבוא ספק לא
-  מוכר יוצר ספק (roundtrip); הגנת נוסחאות בייצוא בלבד.
-- **בונה reports/web (15 בדיקות):** escape מלא; CSRF אחד לשרת;
-  טוקן נשמר בקישורים כדי שניווט לא יישבר; לוגים מושתקים כדי שטוקן
-  לא ידלוף. *(הסוקר חלק על שמירת הטוקן בקישורים — ראו למטה.)*
-- **בונה CLI/אריזה (26 בדיקות):** `serve --token` עם fallback ל-env;
-  כל דוגמאות ה-README הורצו מקצה לקצה; Dockerfile לא נבנה בפועל.
+## Builders' Reports
+- **domain/store builder (38 tests):** added a public `Store.transaction()`
+  so that PO receipt can be a single transaction; unknown
+  fields are rejected; an SKU must start with a letter/digit.
+- **services/CSV builder (23 tests):** `receive_po` writes direct SQL inside
+  a SAVEPOINT because Store has no method for updating qty_received; importing an unknown
+  supplier creates a supplier (roundtrip); formula protection in export only.
+- **reports/web builder (15 tests):** full escaping; one CSRF per server;
+  the token is kept in links so navigation does not break; logs are silenced so the token
+  does not leak. *(The reviewer disagreed about keeping the token in links — see below.)*
+- **CLI/packaging builder (26 tests):** `serve --token` with a fallback to env;
+  all the README examples were run end to end; the Dockerfile was not actually built.
 
 ## QA
-102/102 בדיקות, E2E מלא דרך CLI (דמו, מלאי נמוך, PO חלקי/מלא,
-מכירה, ספירה, דשבורד, export/import), ווב 200 RTL, פרטיות נקייה.
-הערה יחידה: חסרים MEETING.md ו-REPORT.md (נכתבו בסוף).
+102/102 tests, a full E2E through the CLI (demo, low stock, partial/full PO,
+sale, count, dashboard, export/import), web 200 RTL, privacy clean.
+A single note: MEETING.md and REPORT.md were missing (written at the end).
 
-## סוקר עצמאי — NO-GO
-"יש ממצא חמור אחד ששובר את הבטחת הליבה": שתי קבלות PO מקבילות
-מכפילות מלאי (אומת: הזמנה 10 → מלאי 20). בנוסף: טוקן עברי מפיל
-כל בקשה (`compare_digest` על str), בדיקת Host מבוטלת בדיוק במצב
-Docker, טוקן מוטמע בכל קישור וב-argv, Markdown injection בדוחות,
-מספרים בלי גבול מפילים ייבוא ו-CLI עם traceback, ועוד 16 ממצאים.
-תנאי מינימום ל-GO פורטו בכתב.
+## Independent Reviewer — NO-GO
+"There is one severe finding that breaks the core promise": two parallel PO receipts
+double the inventory (verified: an order of 10 → inventory of 20). In addition: a Hebrew token crashes
+every request (`compare_digest` on str), the Host check is disabled exactly in
+Docker mode, the token is embedded in every link and in argv, Markdown injection in reports,
+unbounded numbers crash import and the CLI with a traceback, and 16 more findings.
+The minimum conditions for GO were detailed in writing.
 
-## סוכן תיקונים
-תיקן את כל 17 הממצאים שהועברו אליו + 33 בדיקות רגרסיה: טרנזקציית
-BEGIN IMMEDIATE מהקריאה הראשונה, השוואת טוקן על bytes, cookie
-HttpOnly במקום טוקן בקישורים, allowed_hosts ל-Host check, escape
-ל-`[]()!`, גבול מספרי 10^12, PRG (303) אחרי POST, סימני תנועה
-נאכפים, סגירת PO בלי קבלה נדחית, ועוד.
-חריגה שדווחה ביושר: בדיקה קיימת שסגרה PO בלי קבלה עודכנה מינימלית,
-כי אי אפשר לקיים אותה ואת התיקון יחד.
+## Fix Agent
+Fixed all 17 findings passed to it + 33 regression tests: a
+BEGIN IMMEDIATE transaction from the first read, token comparison on bytes, an
+HttpOnly cookie instead of a token in links, allowed_hosts for the Host check, escaping
+for `[]()!`, a numeric bound of 10^12, PRG (303) after POST, movement signs
+enforced, closing a PO without receipt rejected, and more.
+An honestly reported exception: an existing test that closed a PO without receipt was updated minimally,
+because it and the fix cannot both be satisfied.
 
-## החלטות סופיות
-- GO אחרי תיקונים: 135/135 בדיקות (102 + 33 רגרסיה), אומת שוב
-  עצמאית על ידי מנהל המוצר לפני דחיפה.
-- מגבלות מתועדות, לא מוסתרות: cookie מכיל את הטוקן (HttpOnly +
-  SameSite=Strict, בלי Secure כי http מקומי); בלי allowed_hosts
-  ב-bind לכל הממשקים אין בדיקת Host — רק token+CSRF.
-- לא נבנה Docker image בפועל בסביבה זו; ה-Dockerfile נכתב ונבדק
-  בקריאה בלבד.
-
-</div>
+## Final Decisions
+- GO after fixes: 135/135 tests (102 + 33 regression), independently re-verified
+  by the product manager before pushing.
+- Documented limitations, not hidden: the cookie contains the token (HttpOnly +
+  SameSite=Strict, without Secure because it is local http); without allowed_hosts
+  when binding to all interfaces there is no Host check — only token+CSRF.
+- No Docker image was actually built in this environment; the Dockerfile was written and checked
+  by reading only.

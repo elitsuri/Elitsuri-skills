@@ -1,4 +1,4 @@
-"""בדיקות domain + store של StockDesk Pro (unittest, נתוני דמו בלבד)."""
+"""StockDesk Pro domain + store tests (unittest, demo data only)."""
 
 import unittest
 
@@ -231,7 +231,7 @@ class TestProducts(StoreTestCase):
         self.assertEqual(updated["price_agorot"], 2000)
         self.assertEqual(updated["name"], "דמו — שם חדש")
         self.assertEqual(updated["cost_agorot"], 1000)
-        # מילון ריק = ללא שינוי
+        # Empty dictionary = no change
         self.assertEqual(self.store.update_product(product["id"], {}), updated)
         with self.assertRaises(ValidationError):
             self.store.update_product(product["id"], {"id": 5})
@@ -356,7 +356,7 @@ class TestPurchaseOrders(StoreTestCase):
             (self.supplier["id"], [{"product_id": self.p1["id"],
                                     "qty_ordered": 1,
                                     "unit_cost_agorot": -1}]),
-            # כפילות מוצר באותה הזמנה
+            # Product duplication in the same order
             (self.supplier["id"], [
                 {"product_id": self.p1["id"], "qty_ordered": 1},
                 {"product_id": self.p1["id"], "qty_ordered": 2},
@@ -381,8 +381,8 @@ class TestPurchaseOrders(StoreTestCase):
         po = self.store.set_po_status(po["id"], "sent")
         self.assertEqual(po["status"], "sent")
         po = self.store.set_po_status(po["id"], "partially_received")
-        # ממצא סוקר: סגירה ל־received בלי קבלה מלאה בפועל נדחית;
-        # הסגירה נעשית רק דרך services.receive_po (נבדק שם).
+        # Auditor finding: closing to received without actual full receipt is rejected;
+        # Closure is done only via services.receive_po (tested there).
         with self.assertRaises(ConflictError):
             self.store.set_po_status(po["id"], "received")
         self.store.conn.execute(
@@ -418,7 +418,7 @@ class TestStoreInfrastructure(StoreTestCase):
     def test_context_manager_and_close_idempotent(self):
         with Store(":memory:") as store:
             store.add_supplier({"name": "דמו — ספק"})
-        store.close()  # סגירה כפולה בטוחה
+        store.close()  # Safe double closure
         with self.assertRaises(StockDeskError):
             store.list_suppliers()
 

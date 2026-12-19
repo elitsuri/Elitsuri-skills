@@ -7,7 +7,7 @@ dist/
 .venv/
 venv/
 
-# StockDesk data (מקומי בלבד — לא נכנס לגיט)
+# StockDesk data (local only — never committed)
 *.db
 *.db-journal
 *.db-wal
@@ -16,12 +16,12 @@ stockdesk.db
 demo.db
 data/
 
-# פלטים מקומיים
+# Local outputs
 dashboard.md
 *.csv
 !examples/*.csv
 
-# עורכים / מערכת הפעלה
+# Editors / OS
 .idea/
 .vscode/
 .DS_Store

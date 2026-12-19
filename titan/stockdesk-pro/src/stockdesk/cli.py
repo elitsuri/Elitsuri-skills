@@ -1,12 +1,12 @@
-"""ממשק שורת פקודה (CLI) של StockDesk Pro.
+"""StockDesk Pro Command Line Interface (CLI).
 
-עקרונות:
-- דגל גלובלי ``--db PATH`` לפני הפקודה (מתקבל גם אחריה, לנוחות).
-- פקודות נתונים מדפיסות JSON (``ensure_ascii=False``) ל־stdout.
-- שגיאת תחום (``StockDeskError``) -> הודעה בעברית ל־stderr וקוד יציאה 1.
-- JSON לא תקף / מבנה JSON שגוי -> קוד יציאה 2.
-- לעולם לא מדפיסים traceback למשתמש.
-- כסף תמיד באגורות (int); כמויות מספרים שלמים.
+Principles:
+- Global flag ``--db PATH`` before the command (also accepted after it, for convenience).
+- Data commands print JSON (``ensure_ascii=False``) to stdout.
+- Domain error (``StockDeskError``) -> Hebrew message to stderr and exit code 1.
+- Invalid JSON / malformed JSON structure -> exit code 2.
+- Never print a traceback to the user.
+- Money is always in agorot (int); quantities are integers.
 """
 
 from __future__ import annotations
@@ -27,11 +27,11 @@ DEFAULT_DB = "stockdesk.db"
 
 
 class _BadJson(Exception):
-    """JSON לא תקף או מבנה לא צפוי — קוד יציאה 2."""
+    """Invalid JSON or unexpected structure — exit code 2."""
 
 
 # --------------------------------------------------------------------------
-# עזרים
+# Helpers
 # --------------------------------------------------------------------------
 
 def _print_json(data: Any) -> None:
@@ -42,7 +42,7 @@ def _parse_json(text: str, what: str = "JSON") -> Any:
     try:
         return json.loads(text)
     except (ValueError, TypeError) as exc:
-        # כולל JSONDecodeError וגם מגבלת ההמרה של מספרים ענקיים.
+        # Includes JSONDecodeError as well as the huge number conversion limit.
         raise _BadJson(f"{what} לא תקף: {exc}") from exc
 
 
@@ -54,7 +54,7 @@ def _parse_json_object(text: str, what: str = "JSON") -> dict:
 
 
 def _open_store(db_path: str):
-    """פותח Store, יוצר תיקיית אב אם צריך, ומוודא סכמה (אידמפוטנטי)."""
+    """Opens Store, creates parent directory if needed, and ensures schema (idempotent)."""
     from .store import Store
 
     if db_path != ":memory:":
@@ -72,7 +72,7 @@ def _open_store(db_path: str):
 
 
 def _extract_db(argv: list[str]) -> tuple[str, list[str]]:
-    """מחלץ ``--db PATH`` / ``--db=PATH`` מכל מקום בשורת הפקודה."""
+    """Extracts ``--db PATH`` / ``--db=PATH`` from anywhere in the command line."""
     db = os.environ.get("STOCKDESK_DB") or DEFAULT_DB
     rest: list[str] = []
     i = 0
@@ -95,10 +95,10 @@ def _extract_db(argv: list[str]) -> tuple[str, list[str]]:
 
 
 def _write_out(text: str, out: str | None, db: str | None = None) -> int:
-    """כותב טקסט לקובץ (עם סיכום JSON) או ל־stdout.
+    """Writes text to a file (with a JSON summary) or to stdout.
 
-    ``--out`` שמצביע על קובץ ה־DB עצמו נדחה — אחרת דוח/ייצוא היה
-    דורס את מסד הנתונים.
+    ``--out`` pointing to the DB file itself is rejected — otherwise a report/export
+    would overwrite the database.
     """
     if out:
         path = Path(out).expanduser()
@@ -137,7 +137,7 @@ def _with_on_hand(store: Any, product: dict) -> dict:
 
 
 def _print_rows(rows: list[dict], title: str) -> None:
-    """פלט אנושי קצר בעברית כשלא ביקשו --json."""
+    """Short human-readable output in Hebrew when --json was not requested."""
     print(title)
     if not rows:
         print("  (אין רשומות)")
@@ -148,7 +148,7 @@ def _print_rows(rows: list[dict], title: str) -> None:
 
 
 # --------------------------------------------------------------------------
-# בניית ה־parser
+# Building the parser
 # --------------------------------------------------------------------------
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -258,7 +258,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 # --------------------------------------------------------------------------
-# ביצוע פקודות
+# Executing commands
 # --------------------------------------------------------------------------
 
 def _run_serve(db: str, args: argparse.Namespace) -> int:
@@ -274,7 +274,7 @@ def _run_serve(db: str, args: argparse.Namespace) -> int:
         raise ValueError(
             "סירוב לחשוף את StockDesk Pro לרשת: host שאינו loopback "
             "מחייב טוקן (--token או STOCKDESK_TOKEN).")
-    # ודא שהמסד קיים לפני עליית השרת.
+    # Ensure the database exists before the server starts.
     store = _open_store(db)
     store.close()
 
@@ -292,7 +292,7 @@ def _run_serve(db: str, args: argparse.Namespace) -> int:
     print(f"StockDesk Pro פועל על http://{args.host}:{args.port} (Ctrl+C לעצירה)",
           file=sys.stderr)
     result = serve(db, **kwargs)
-    # אם serve החזיר שרת במקום לחסום — מריצים אותו כאן.
+    # If serve returned a server instead of blocking — run it here.
     serve_forever = getattr(result, "serve_forever", None)
     if callable(serve_forever):
         try:
@@ -464,7 +464,7 @@ def _dispatch(db: str, args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """נקודת הכניסה של ה־CLI. מחזיר קוד יציאה (0 הצלחה, 1 שגיאת תחום, 2 קלט לא תקף)."""
+    """CLI entry point. Returns exit code (0 success, 1 domain error, 2 invalid input)."""
     raw = list(sys.argv[1:] if argv is None else argv)
     try:
         db, rest = _extract_db(raw)
@@ -473,7 +473,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     parser = _build_parser()
-    args = parser.parse_args(rest)  # שגיאות argparse -> קוד 2, --help -> 0
+    args = parser.parse_args(rest)  # argparse errors -> exit code 2, --help -> 0
     if not args.command:
         parser.print_help(sys.stderr)
         return 2
@@ -487,7 +487,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"שגיאה: {exc}", file=sys.stderr)
         return 1
     except sqlite3.Error as exc:
-        # למשל --db שמצביע על תיקייה או קובץ פגום/נעול.
+        # For example, --db pointing to a directory or a corrupted/locked file.
         print(f"שגיאה: בעיה במסד הנתונים '{db}': {exc}", file=sys.stderr)
         return 1
     except OverflowError as exc:
@@ -497,7 +497,7 @@ def main(argv: list[str] | None = None) -> int:
         print("שגיאה: הקובץ אינו טקסט UTF-8 תקין.", file=sys.stderr)
         return 1
     except ValueError as exc:
-        # למשל: שרת על host שאינו loopback בלי טוקן.
+        # For example: server on a non-loopback host without a token.
         print(f"שגיאה: {exc}", file=sys.stderr)
         return 1
     except OSError as exc:

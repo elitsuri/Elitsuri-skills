@@ -1,18 +1,16 @@
-<div dir="rtl">
+# StockDesk Pro — Inventory, Supplier, and Purchase Order Management
 
-# StockDesk Pro — ניהול מלאי, ספקים והזמנות רכש
+A TITAN product for a small/retail business: product and supplier management, stock movements, purchase orders
+and goods receipt, low-stock alerts and a reorder plan, inventory valuation, dead stock, CSV import/export,
+a Markdown dashboard, and a local web server — everything in Hebrew RTL.
 
-מוצר TITAN לעסק קטן/קמעונאי: ניהול מוצרים וספקים, תנועות מלאי, הזמנות רכש
-וקבלת סחורה, התראות מלאי נמוך ותוכנית הזמנה, שווי מלאי, מלאי מת, ייבוא/ייצוא
-CSV, דשבורד Markdown ושרת אינטרנט מקומי — הכול בעברית RTL.
+- **Local only:** Python 3.11+ using only the stdlib, SQLite. No external network,
+  no message sending, no dependencies to install.
+- **Money is always in agorot** as an integer (`cost_agorot`, `price_agorot`): for example
+  `500` = 5.00 ₪. Quantities are integers.
+- **Demo data is marked with the Hebrew prefix meaning "Demo —"** and is not real data.
 
-- **מקומי בלבד:** Python 3.11+ בספריית stdlib בלבד, SQLite. אין רשת חיצונית,
-  אין שליחת הודעות, אין תלויות להתקין.
-- **כסף תמיד באגורות** כמספר שלם (`cost_agorot`, `price_agorot`): למשל
-  `500` = ‏5.00 ₪. כמויות הן מספרים שלמים.
-- **נתוני דמו מסומנים "דמו —"** ואינם נתונים אמיתיים.
-
-## התקנה והרצה מהירה
+## Installation and Quick Start
 
 ```bash
 cd stockdesk-pro
@@ -26,27 +24,27 @@ python3 -m stockdesk --db stockdesk.db valuation
 python3 -m stockdesk --db stockdesk.db dashboard
 ```
 
-אפשר גם להתקין כפקודה (`pip install .`) ואז להשתמש ב־`stockdesk` במקום
-`python3 -m stockdesk`. הדגל הגלובלי `--db PATH` בא לפני הפקודה; בלי `--db`
-נוצר `stockdesk.db` בתיקייה הנוכחית (או לפי משתנה הסביבה `STOCKDESK_DB`).
+You can also install it as a command (`pip install .`) and then use `stockdesk` instead of
+`python3 -m stockdesk`. The global `--db PATH` flag comes before the command; without `--db`,
+`stockdesk.db` is created in the current directory (or according to the `STOCKDESK_DB` environment variable).
 
-## דוגמה מלאה שעובדת (מסד חדש)
+## A Complete Working Example (New Database)
 
 ```bash
 export PYTHONPATH=src
 DB="python3 -m stockdesk --db shop.db"
 
 $DB init
-$DB add-supplier --json '{"name":"ספק לדוגמה","lead_time_days":3}'
-$DB add-product --json '{"sku":"PEN-01","name":"עט כחול","category":"כלי כתיבה","supplier_id":1,"cost_agorot":120,"price_agorot":290,"reorder_point":50,"reorder_qty":200}'
+$DB add-supplier --json '{"name":"Example Supplier","lead_time_days":3}'
+$DB add-product --json '{"sku":"PEN-01","name":"Blue Pen","category":"Writing Tools","supplier_id":1,"cost_agorot":120,"price_agorot":290,"reorder_point":50,"reorder_qty":200}'
 
-# מלאי פתיחה, מכירה והתאמת ספירה
+# Opening stock, a sale, and a count adjustment
 $DB move --product 1 --kind purchase --qty 120 --unit-cost-agorot 120
 $DB sale --product 1 --qty 5
-$DB adjust --product 1 --to 110 --note "ספירת מדף"
+$DB adjust --product 1 --to 110 --note "Shelf count"
 $DB show product 1
 
-# הזמנת רכש: יצירה -> שליחה -> קבלה חלקית -> קבלה מלאה
+# Purchase order: creation -> sending -> partial receipt -> full receipt
 $DB create-po --json '{"supplier_id":1,"items":[{"product_id":1,"qty_ordered":200,"unit_cost_agorot":120}],"expected_date":"2026-12-31"}'
 $DB send-po 1
 $DB receive-po 1 --json '{"1": 80}'
@@ -54,7 +52,7 @@ $DB receive-po 1
 $DB show po 1
 $DB po-doc 1 --out po-1.md
 
-# דוחות
+# Reports
 $DB low-stock
 $DB reorder-plan
 $DB valuation
@@ -62,7 +60,7 @@ $DB dead-stock --days 90
 $DB dashboard --out dashboard.md
 ```
 
-## ייבוא וייצוא CSV
+## CSV Import and Export
 
 ```bash
 $DB export products --out products.csv
@@ -72,86 +70,84 @@ $DB import suppliers suppliers.csv
 $DB import products products.csv
 ```
 
-הייבוא הוא upsert (מוצרים לפי `sku`, ספקים לפי `name`); שורה שגויה מדווחת
-ב־`errors` ולא מפילה את שאר הייבוא. כותרות הקבצים באנגלית, למשל:
+Import is an upsert (products by `sku`, suppliers by `name`); an erroneous row is reported
+in `errors` and does not crash the rest of the import. The file headers are in English, for example:
 `sku,name,category,supplier_name,cost_agorot,price_agorot,reorder_point,reorder_qty,active,on_hand`
-(העמודה `on_hand` לייצוא בלבד ומתעלמים ממנה בייבוא).
+(the `on_hand` column is for export only and is ignored on import).
 
-## שרת אינטרנט מקומי
+## Local Web Server
 
 ```bash
 $DB serve --host 127.0.0.1 --port 8000
-# פתחו בדפדפן: http://127.0.0.1:8000
+# Open in the browser: http://127.0.0.1:8000
 ```
 
-ברירת המחדל היא האזנה ל־`127.0.0.1` בלבד. חשיפה לרשת (`--host 0.0.0.0`)
-מחייבת טוקן, אחרת השרת מסרב לעלות:
+The default is to listen on `127.0.0.1` only. Exposing it to the network (`--host 0.0.0.0`)
+requires a token; otherwise, the server refuses to start:
 
 ```bash
-STOCKDESK_TOKEN='טוקן-חזק-משלכם' STOCKDESK_ALLOWED_HOSTS='<כתובת-או-שם-המחשב>' \
+STOCKDESK_TOKEN='your-strong-token' STOCKDESK_ALLOWED_HOSTS='<computer-address-or-name>' \
   $DB serve --host 0.0.0.0 --port 8000
-# כניסה ראשונה: http://<כתובת>:8000/?token=<הטוקן>
+# First entry: http://<address>:8000/?token=<the-token>
 ```
 
-אחרי הכניסה הראשונה הדפדפן מקבל cookie (`HttpOnly; SameSite=Strict`)
-וממשיך איתו — הטוקן לא מופיע בקישורים ובטפסים. הטוקן נקרא ממשתנה
-הסביבה `STOCKDESK_TOKEN` (לא מועבר ב־argv). ב־bind לרשת מומלץ להגדיר
-גם `STOCKDESK_ALLOWED_HOSTS` (או `--allowed-hosts`) להגנת DNS
-rebinding; בלעדיו, ב־`0.0.0.0` אין בדיקת Host ורק הטוקן וה־CSRF
-מגנים (פירוט ב־`docs/SECURITY.md`).
+After the first entry, the browser receives a cookie (`HttpOnly; SameSite=Strict`)
+and continues with it — the token does not appear in links or forms. The token is read from the
+`STOCKDESK_TOKEN` environment variable (not passed in argv). When binding to the network, it is also recommended to set
+`STOCKDESK_ALLOWED_HOSTS` (or `--allowed-hosts`) for DNS
+rebinding protection; without it, on `0.0.0.0` there is no Host check, and only the token and CSRF
+protect it (details in `docs/SECURITY.md`).
 
 ## Docker
 
 ```bash
 docker build -t stockdesk-pro .
 docker run --rm -p 8000:8000 \
-  -e STOCKDESK_TOKEN='טוקן-חזק-משלכם' \
+  -e STOCKDESK_TOKEN='your-strong-token' \
   -v stockdesk-data:/data \
   stockdesk-pro
 ```
 
-הקונטיינר רץ כמשתמש לא־root, הנתונים נשמרים ב־`/data`, והטוקן מגיע ממשתנה
-סביבה בלבד — בלי `STOCKDESK_TOKEN` השרת לא עולה על `0.0.0.0`.
+The container runs as a non-root user, the data is stored in `/data`, and the token comes from an environment
+variable only — without `STOCKDESK_TOKEN`, the server does not start on `0.0.0.0`.
 
-## פקודות CLI
+## CLI Commands
 
-| פקודה | תיאור |
+| Command | Description |
 |---|---|
-| `init` | יצירת מסד וסכמה (אידמפוטנטי) |
-| `seed-demo` | נתוני "דמו —" (אידמפוטנטי) |
-| `add-supplier --json '{...}'` | הוספת ספק |
-| `add-product --json '{...}'` | הוספת מוצר (מחירים באגורות) |
-| `list suppliers\|products\|pos\|movements [--json]` | רשימות |
-| `show product\|po ID` | הצגת רשומה (כולל `on_hand` / פריטי הזמנה וסך) |
-| `move --product ID --kind K --qty N` | תנועת מלאי (סימן לפי סוג: purchase/return חיובי, sale/damage שלילי) |
-| `sale --product ID --qty N` | רישום מכירה |
-| `adjust --product ID --to N` | התאמה לכמות בספירה |
-| `create-po --json '{...}'` | הזמנת רכש בטיוטה |
-| `send-po ID` / `cancel-po ID` | שליחה / ביטול הזמנה |
-| `receive-po ID [--json '{"<product_id>":qty}']` | קבלת סחורה (בלי JSON = כל היתרה) |
-| `low-stock` / `reorder-plan` / `valuation` / `dead-stock [--days N]` | דוחות JSON |
-| `dashboard [--out FILE]` / `po-doc ID [--out FILE]` | מסמכי Markdown בעברית |
-| `export products\|suppliers\|movements [--out FILE]` | ייצוא CSV |
-| `import products\|suppliers FILE` | ייבוא CSV (upsert) |
-| `serve [--host 127.0.0.1] [--port 8000] [--allowed-hosts a,b]` | שרת מקומי (טוקן מ־`STOCKDESK_TOKEN`) |
+| `init` | Create the database and schema (idempotent) |
+| `seed-demo` | Demo data, Hebrew-marked (idempotent) |
+| `add-supplier --json '{...}'` | Add a supplier |
+| `add-product --json '{...}'` | Add a product (prices in agorot) |
+| `list suppliers\|products\|pos\|movements [--json]` | Lists |
+| `show product\|po ID` | Show a record (including `on_hand` / order items and total) |
+| `move --product ID --kind K --qty N` | Stock movement (sign by kind: purchase/return positive, sale/damage negative) |
+| `sale --product ID --qty N` | Record a sale |
+| `adjust --product ID --to N` | Adjust to the counted quantity |
+| `create-po --json '{...}'` | Draft purchase order |
+| `send-po ID` / `cancel-po ID` | Send / cancel an order |
+| `receive-po ID [--json '{"<product_id>":qty}']` | Receive goods (without JSON = the entire remainder) |
+| `low-stock` / `reorder-plan` / `valuation` / `dead-stock [--days N]` | JSON reports |
+| `dashboard [--out FILE]` / `po-doc ID [--out FILE]` | Markdown documents in Hebrew |
+| `export products\|suppliers\|movements [--out FILE]` | CSV export |
+| `import products\|suppliers FILE` | CSV import (upsert) |
+| `serve [--host 127.0.0.1] [--port 8000] [--allowed-hosts a,b]` | Local server (token from `STOCKDESK_TOKEN`) |
 
-פקודות נתונים מדפיסות JSON. שגיאת תחום (למשל מלאי לא מספיק) מודפסת בעברית
-ל־stderr עם קוד יציאה `1`; JSON לא תקף — קוד יציאה `2`. בלי traceback.
+Data commands print JSON. A domain error (for example, insufficient stock) is printed in Hebrew
+to stderr with exit code `1`; invalid JSON — exit code `2`. No traceback.
 
-## בדיקות ומבנה
+## Tests and Structure
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
-# או: make test
+# Or: make test
 ```
 
 ```
 src/stockdesk/   errors · domain · store (SQLite) · services · io_csv · reports · cli · web
-tests/           בדיקות unittest
+tests/           unittest tests
 docs/            PRD · ARCHITECTURE · SECURITY · USER_GUIDE · MEETING · REPORT · SPEC
-examples/        demo-data.json (דמו —)
+examples/        demo-data.json (demo data)
 ```
 
-דוגמת נתונים: [`examples/demo-data.json`](examples/demo-data.json).
-
-</div>
+Example data: [`examples/demo-data.json`](examples/demo-data.json).
