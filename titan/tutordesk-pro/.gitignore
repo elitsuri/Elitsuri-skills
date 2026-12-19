@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# TutorDesk data — never commit real center data, exports or backups
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+export.json
+dashboard.md
+parent-report.md
+finance.md
+backups/
+
+# Tooling / OS
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,146 @@
+{
+  "students": [
+    {
+      "contact": "demo@example.invalid",
+      "guardian_name": "דמו — הורה א",
+      "id": 1,
+      "level": "כיתה י",
+      "name": "דמו — תלמידה א",
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "status": "active",
+      "subject": "מתמטיקה"
+    },
+    {
+      "contact": "demo@example.invalid",
+      "guardian_name": "דמו — הורה ב",
+      "id": 2,
+      "level": "כיתה ח",
+      "name": "דמו — תלמיד ב",
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "status": "active",
+      "subject": "אנגלית"
+    }
+  ],
+  "tutors": [
+    {
+      "contact": "demo@example.invalid",
+      "hourly_rate_agorot": 18000,
+      "id": 1,
+      "name": "דמו — מורה א",
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "status": "active",
+      "subjects": "מתמטיקה, פיזיקה"
+    },
+    {
+      "contact": "demo@example.invalid",
+      "hourly_rate_agorot": 16000,
+      "id": 2,
+      "name": "דמו — מורה ב",
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "status": "active",
+      "subjects": "אנגלית"
+    }
+  ],
+  "packages": [
+    {
+      "id": 1,
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "price_agorot": 65000,
+      "status": "active",
+      "student_id": 1,
+      "title": "דמו — חבילת 4 שיעורי מתמטיקה",
+      "total_sessions": 4,
+      "used_sessions": 1,
+      "valid_from": "2026-12-19",
+      "valid_until": "2027-02-19"
+    },
+    {
+      "id": 2,
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "price_agorot": 120000,
+      "status": "active",
+      "student_id": 2,
+      "title": "דמו — חבילת 8 שיעורי אנגלית",
+      "total_sessions": 8,
+      "used_sessions": 0,
+      "valid_from": "2026-12-19",
+      "valid_until": "2027-03-19"
+    }
+  ],
+  "lessons": [
+    {
+      "duration_minutes": 60,
+      "homework": "דמו — תרגול 3–7",
+      "id": 1,
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "package_id": 1,
+      "starts_at": "2026-12-20T16:00:00Z",
+      "status": "completed",
+      "student_id": 1,
+      "subject": "מתמטיקה",
+      "topic": "דמו — משוואות ריבועיות",
+      "tutor_id": 1
+    },
+    {
+      "duration_minutes": 60,
+      "homework": null,
+      "id": 2,
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "package_id": 1,
+      "starts_at": "2026-12-27T16:00:00Z",
+      "status": "scheduled",
+      "student_id": 1,
+      "subject": "מתמטיקה",
+      "topic": "דמו — פונקציות",
+      "tutor_id": 1
+    },
+    {
+      "duration_minutes": 45,
+      "homework": null,
+      "id": 3,
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "package_id": 2,
+      "starts_at": "2026-12-28T17:00:00Z",
+      "status": "scheduled",
+      "student_id": 2,
+      "subject": "אנגלית",
+      "topic": "דמו — הבנת הנקרא",
+      "tutor_id": 2
+    }
+  ],
+  "payments": [
+    {
+      "amount_agorot": 65000,
+      "due_date": "2026-12-25",
+      "id": 1,
+      "method": null,
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "package_id": 1,
+      "paid_at": null,
+      "status": "pending",
+      "student_id": 1
+    },
+    {
+      "amount_agorot": 120000,
+      "due_date": "2026-12-25",
+      "id": 2,
+      "method": null,
+      "notes": "דמו — נתון לדוגמה בלבד",
+      "package_id": 2,
+      "paid_at": null,
+      "status": "pending",
+      "student_id": 2
+    }
+  ],
+  "progress_notes": [
+    {
+      "created_for": "2026-12-20",
+      "id": 1,
+      "lesson_id": 1,
+      "note": "דמו — התקדמות לדוגמה בלבד",
+      "score": 80,
+      "skill": "אלגברה",
+      "student_id": 1
+    }
+  ]
+}
