@@ -1,0 +1,5 @@
+name: inventory-reorder-stockout-guard
+title: Inventory Reorder & Stockout Guard
+description: Stop stockouts and dead stock before they cost sales — compute reorder points and order-up-to levels from demand and lead-time variability at a chosen service level, project stockout dates including dated inbound deliveries, forecast FEFO expiry waste, flag expired, dead and excess stock, and build a budget-allocated purchase plan ordered by stockout urgency. Offline, read-only, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true

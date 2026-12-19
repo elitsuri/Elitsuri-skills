@@ -1,0 +1,35 @@
+{
+  "policy": {
+    "service_level_percent": 95,
+    "review_period_days": 7,
+    "max_cover_days": 90,
+    "expiry_waste_warn_percent": 10,
+    "expiry_waste_break_percent": 25,
+    "dead_stock_days": 180,
+    "min_demand_history_days": 14,
+    "budget_cents_by_currency": {"USD": 500000}
+  },
+  "items": [
+    {
+      "sku": "REPLACE-ME",
+      "name": "Product name",
+      "supplier": "Supplier name",
+      "owner": "person-accountable-for-reordering",
+      "currency": "USD",
+      "unit_cost_cents": 1000,
+      "on_hand": 100,
+      "reserved": 0,
+      "daily_demand_mean": 5,
+      "daily_demand_stddev": 1.5,
+      "demand_history_days": 60,
+      "lead_time_days": 7,
+      "lead_time_stddev_days": 2,
+      "pack_size": 10,
+      "min_order_qty": 50,
+      "criticality": "normal",
+      "last_sale_date": "2026-12-19",
+      "incoming": [{"qty": 50, "eta_date": "2026-12-28"}],
+      "lots": [{"lot_id": "LOT-1", "qty": 100, "expiry_date": "2027-06-30"}]
+    }
+  ]
+}
