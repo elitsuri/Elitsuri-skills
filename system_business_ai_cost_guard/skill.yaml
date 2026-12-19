@@ -1,0 +1,5 @@
+name: system_business_ai_cost_guard
+title: System Business AI Cost Guard
+description: Guard AI/API spend per client project — ILS budget ledger, burn-rate forecast, margin floor and a hard spend gate before paid generation or automation runs; no credentials in the ledger, no spend past the stop without explicit approval.
+category: "Work and knowledge"
+include_in_prompt: true

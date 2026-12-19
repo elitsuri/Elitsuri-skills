@@ -47,3 +47,11 @@ own README, protocol docs, templates, scripts and tests.
   call between a lead reply and a quote: scored pre-call brief, 40%-talk
   Hebrew script, objection bank, honest qualification with a polite-no
   path, and a post-call review with a dated next step.
+- `system_business_referral_partner_engine` — grow through trusted
+  referral partners instead of ads or spam: partners scored on
+  audience fit and trust, intros contacted only with consent and a
+  disclosed commission, commission paid only on collected money
+  after the refund window, honest small-sample monthly review.
+- `system_business_ai_cost_guard` — AI/API spend guardrail per project:
+  ILS budget ledger, burn-rate forecast, margin floor and a hard spend
+  gate before paid generation or automation runs.
