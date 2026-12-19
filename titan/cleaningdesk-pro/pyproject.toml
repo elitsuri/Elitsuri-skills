@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cleaningdesk-pro"
+version = "1.0.0"
+description = "Local-first management software for small cleaning-services companies"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+dependencies = []
+
+[project.scripts]
+cleaningdesk = "cleaningdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
