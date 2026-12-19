@@ -1,0 +1,33 @@
+# Copy into .github/workflows/ and adjust paths.
+name: feature-flag-guard
+on:
+  pull_request:
+    paths: ["flags/inventory.json"]
+  schedule:
+    - cron: "0 8 * * 1"  # weekly: expiry is a calendar problem, not a PR problem
+jobs:
+  flag-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gate the flag inventory
+        # Exit codes: 0 PASS, 2 PASS_WITH_WARNINGS (accepted), 3 FAIL,
+        # 1 gate error. A bare `check` would fail the step on warnings,
+        # so capture the code and accept 0/2 explicitly.
+        # Strict mode once the backlog is clean: add --fail-on-warning,
+        # which turns warnings into exit 3.
+        run: |
+          set +e
+          python3 scripts/feature_flag_guard.py check flags/inventory.json
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ] || [ "$code" -eq 2 ]; then
+            echo "flag gate: pass (exit $code)"
+          else
+            echo "flag gate: FAIL (exit $code)"
+            python3 scripts/feature_flag_guard.py plan flags/inventory.json || true
+            exit 1
+          fi

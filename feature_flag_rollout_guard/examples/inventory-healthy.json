@@ -1,0 +1,120 @@
+{
+  "flags": [
+    {
+      "created_on": "2026-11-20",
+      "criticality": "critical",
+      "default_value": false,
+      "dependencies": [],
+      "description": "New checkout flow behind gradual rollout",
+      "environment": "prod",
+      "evaluations_30d": 184203,
+      "expires_on": "2027-01-20",
+      "id": "checkout_v2",
+      "kill_switch_id": "checkout_kill",
+      "last_evaluated_on": "2026-12-19",
+      "owner": "checkout-team",
+      "previous_rollout_percent": 10,
+      "rollback_minutes": 5,
+      "rollout_percent": 25,
+      "status": "active",
+      "target_segments": [
+        "beta-users"
+      ],
+      "test_coverage": true,
+      "type": "release"
+    },
+    {
+      "created_on": "2026-11-20",
+      "criticality": "critical",
+      "default_value": false,
+      "description": "Emergency stop for checkout_v2",
+      "environment": "prod",
+      "evaluations_30d": 184203,
+      "id": "checkout_kill",
+      "last_evaluated_on": "2026-12-19",
+      "last_tested_on": "2026-12-01",
+      "next_review_on": "2027-05-20",
+      "owner": "checkout-team",
+      "rollback_minutes": 2,
+      "rollout_percent": 0,
+      "status": "active",
+      "test_coverage": true,
+      "type": "kill_switch"
+    },
+    {
+      "created_on": "2026-12-01",
+      "criticality": "medium",
+      "default_value": false,
+      "description": "Pricing page variant B vs control",
+      "environment": "prod",
+      "evaluations_30d": 52110,
+      "exclusive_group": "pricing-experiments",
+      "expires_on": "2027-01-15",
+      "id": "pricing_experiment_b",
+      "last_evaluated_on": "2026-12-19",
+      "owner": "growth-team",
+      "previous_rollout_percent": 50,
+      "rollback_minutes": 10,
+      "rollout_percent": 50,
+      "status": "active",
+      "target_segments": [
+        "new-users"
+      ],
+      "test_coverage": true,
+      "type": "experiment"
+    },
+    {
+      "created_on": "2026-10-01",
+      "criticality": "high",
+      "default_value": false,
+      "description": "Bulk export permission for admin segment",
+      "environment": "prod",
+      "evaluations_30d": 940,
+      "id": "admin_export_permission",
+      "last_evaluated_on": "2026-12-18",
+      "next_review_on": "2027-03-01",
+      "owner": "platform-team",
+      "rollback_minutes": 5,
+      "rollout_percent": 10,
+      "status": "active",
+      "target_segments": [
+        "admins"
+      ],
+      "test_coverage": true,
+      "type": "permission",
+      "kill_switch_id": "platform_kill"
+    },
+    {
+      "id": "platform_kill",
+      "type": "kill_switch",
+      "environment": "prod",
+      "status": "active",
+      "owner": "platform-team",
+      "created_on": "2026-10-01",
+      "next_review_on": "2027-04-01",
+      "default_value": false,
+      "rollout_percent": 0,
+      "last_evaluated_on": "2026-12-18",
+      "evaluations_30d": 940,
+      "criticality": "high",
+      "rollback_minutes": 2,
+      "test_coverage": true,
+      "last_tested_on": "2026-11-15",
+      "description": "Emergency stop for platform permission flags"
+    },
+    {
+      "created_on": "2026-06-01",
+      "criticality": "low",
+      "default_value": false,
+      "description": "Removed legacy banner",
+      "environment": "prod",
+      "expires_on": "2026-09-01",
+      "id": "legacy_banner",
+      "owner": "growth-team",
+      "rollout_percent": 0,
+      "status": "retired",
+      "test_coverage": true,
+      "type": "release"
+    }
+  ]
+}

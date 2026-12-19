@@ -1,0 +1,49 @@
+{
+  "flags": [
+    {
+      "created_on": "2026-12-01",
+      "criticality": "high",
+      "default_value": false,
+      "dependencies": [],
+      "description": "What this flag guards, in one line an on-call can use",
+      "environment": "prod",
+      "evaluations_30d": 10000,
+      "expires_on": "2027-02-01",
+      "id": "example_release_flag",
+      "kill_switch_id": "example_kill_switch",
+      "last_evaluated_on": "2026-12-19",
+      "owner": "owning-team",
+      "previous_rollout_percent": 0,
+      "rollback_minutes": 5,
+      "rollout_percent": 10,
+      "status": "active",
+      "target_segments": [
+        "beta-users"
+      ],
+      "test_coverage": true,
+      "type": "release"
+    },
+    {
+      "created_on": "2026-12-01",
+      "criticality": "high",
+      "default_value": false,
+      "description": "Emergency stop for example_release_flag",
+      "environment": "prod",
+      "id": "example_kill_switch",
+      "last_tested_on": "2026-12-10",
+      "next_review_on": "2027-06-01",
+      "owner": "owning-team",
+      "rollback_minutes": 2,
+      "rollout_percent": 0,
+      "status": "active",
+      "test_coverage": true,
+      "type": "kill_switch"
+    }
+  ],
+  "policy": {
+    "max_rollout_jump_percent": 25,
+    "require_kill_switch_for_critical": true,
+    "require_owner": true,
+    "warn_expiry_days": 14
+  }
+}

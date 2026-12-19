@@ -1,0 +1,5 @@
+name: feature-flag-rollout-guard
+title: Feature Flag Rollout Guard
+description: Stop stale, ownerless, and dangerous feature flags from causing production incidents — gate a flag inventory on expiry and per-type age budgets, 100%-rollout cleanup, rollout jumps, missing or untested kill switches, fail-open permission defaults, fallback exposure, stale evaluations, dependency cycles and retired dependencies, exclusive-group segment conflicts, rollback time, and test coverage, with a cleanup plan ordered by severity and deadline. Offline, read-only, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true

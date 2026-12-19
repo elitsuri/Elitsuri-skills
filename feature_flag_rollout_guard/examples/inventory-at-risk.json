@@ -1,0 +1,98 @@
+{
+  "flags": [
+    {
+      "created_on": "2026-03-01",
+      "criticality": "critical",
+      "default_value": true,
+      "environment": "prod",
+      "evaluations_30d": 0,
+      "expires_on": "2026-06-01",
+      "id": "old_search_ranking",
+      "last_evaluated_on": "2026-08-01",
+      "owner": null,
+      "previous_rollout_percent": 20,
+      "rollback_minutes": 45,
+      "rollout_percent": 100,
+      "status": "active",
+      "test_coverage": false,
+      "type": "release",
+      "full_rollout_since": "2026-04-01"
+    },
+    {
+      "created_on": "2026-09-01",
+      "criticality": "high",
+      "default_value": true,
+      "description": "Support impersonation permission",
+      "environment": "prod",
+      "evaluations_30d": 120,
+      "id": "admin_impersonation",
+      "last_evaluated_on": "2026-12-19",
+      "next_review_on": "2026-12-01",
+      "owner": "support-team",
+      "rollback_minutes": 5,
+      "rollout_percent": 5,
+      "status": "active",
+      "target_segments": [
+        "support"
+      ],
+      "test_coverage": true,
+      "type": "permission"
+    },
+    {
+      "created_on": "2026-01-15",
+      "criticality": "critical",
+      "default_value": false,
+      "description": "Emergency stop for payments",
+      "environment": "prod",
+      "id": "payments_kill",
+      "next_review_on": "2027-01-15",
+      "owner": "payments-team",
+      "rollback_minutes": 2,
+      "rollout_percent": 0,
+      "status": "active",
+      "test_coverage": true,
+      "type": "kill_switch"
+    },
+    {
+      "created_on": "2026-12-01",
+      "criticality": "medium",
+      "default_value": false,
+      "description": "Pricing variant A",
+      "environment": "prod",
+      "evaluations_30d": 8000,
+      "exclusive_group": "pricing-experiments",
+      "expires_on": "2027-01-10",
+      "id": "pricing_test_a",
+      "last_evaluated_on": "2026-12-19",
+      "owner": "growth-team",
+      "rollout_percent": 30,
+      "status": "active",
+      "target_segments": [
+        "new-users"
+      ],
+      "test_coverage": true,
+      "type": "experiment"
+    },
+    {
+      "created_on": "2026-12-05",
+      "criticality": "medium",
+      "default_value": false,
+      "description": "Pricing variant B overlapping A on new-users",
+      "environment": "prod",
+      "evaluations_30d": 7500,
+      "exclusive_group": "pricing-experiments",
+      "expires_on": "2027-01-12",
+      "id": "pricing_test_b",
+      "last_evaluated_on": "2026-12-19",
+      "owner": "growth-team",
+      "rollout_percent": 30,
+      "status": "active",
+      "target_segments": [
+        "new-users",
+        "returning-users"
+      ],
+      "test_coverage": true,
+      "type": "experiment"
+    }
+  ]
+}
