@@ -1,0 +1,458 @@
+{
+  "_comment": "FICTIONAL DEMO DATA ONLY. Every person, rate, and figure in this file is invented for demonstration and testing. It mirrors the shape of the built-in `shiftdesk seed-demo` dataset (services.seed_demo): 8 demo employees with weekly availability and 6 shift templates. It is documentation/example material, not an import format; use `shiftdesk seed-demo` to load demo data, or CSV import for real rosters.",
+  "conventions": {
+    "dates": "ISO YYYY-MM-DD",
+    "money": "integer cents (hourly_rate_cents)",
+    "times": "minutes since midnight in start_min/end_min; HH:MM shown for readability",
+    "weekday": "Monday=0 .. Sunday=6"
+  },
+  "employees": [
+    {
+      "availability": [
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 0
+        },
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 1
+        },
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 2
+        },
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 3
+        },
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 4
+        }
+      ],
+      "hourly_rate_cents": 4200,
+      "max_weekly_minutes": 2400,
+      "name": "Demo Maya Levi",
+      "role": "cashier",
+      "skills": [
+        "pos",
+        "returns"
+      ]
+    },
+    {
+      "availability": [
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 0
+        },
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 1
+        },
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 2
+        },
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 3
+        },
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 4
+        },
+        {
+          "end": "17:00",
+          "end_min": 1020,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 5
+        }
+      ],
+      "hourly_rate_cents": 4000,
+      "max_weekly_minutes": 2400,
+      "name": "Demo Noam Cohen",
+      "role": "cashier",
+      "skills": [
+        "pos"
+      ]
+    },
+    {
+      "availability": [
+        {
+          "end": "21:00",
+          "end_min": 1260,
+          "start": "12:00",
+          "start_min": 720,
+          "weekday": 1
+        },
+        {
+          "end": "21:00",
+          "end_min": 1260,
+          "start": "12:00",
+          "start_min": 720,
+          "weekday": 3
+        },
+        {
+          "end": "21:00",
+          "end_min": 1260,
+          "start": "12:00",
+          "start_min": 720,
+          "weekday": 5
+        },
+        {
+          "end": "21:00",
+          "end_min": 1260,
+          "start": "12:00",
+          "start_min": 720,
+          "weekday": 6
+        }
+      ],
+      "hourly_rate_cents": 4300,
+      "max_weekly_minutes": 1800,
+      "name": "Demo Yael Bar",
+      "role": "cashier",
+      "skills": [
+        "pos",
+        "returns"
+      ]
+    },
+    {
+      "availability": [
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 0
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 1
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 2
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 3
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 4
+        }
+      ],
+      "hourly_rate_cents": 5500,
+      "max_weekly_minutes": 2400,
+      "name": "Demo Omar Haddad",
+      "role": "cook",
+      "skills": [
+        "grill",
+        "prep"
+      ]
+    },
+    {
+      "availability": [
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 0
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 2
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 4
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 5
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "09:00",
+          "start_min": 540,
+          "weekday": 6
+        }
+      ],
+      "hourly_rate_cents": 5000,
+      "max_weekly_minutes": 2400,
+      "name": "Demo Lior Shani",
+      "role": "cook",
+      "skills": [
+        "prep"
+      ]
+    },
+    {
+      "availability": [
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 0
+        },
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 1
+        },
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 2
+        },
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 3
+        },
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 4
+        }
+      ],
+      "hourly_rate_cents": 4800,
+      "max_weekly_minutes": 2400,
+      "name": "Demo Sara Klein",
+      "role": "driver",
+      "skills": [
+        "license-b",
+        "city"
+      ]
+    },
+    {
+      "availability": [
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 1
+        },
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 2
+        },
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 3
+        },
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 4
+        },
+        {
+          "end": "16:00",
+          "end_min": 960,
+          "start": "07:00",
+          "start_min": 420,
+          "weekday": 5
+        }
+      ],
+      "hourly_rate_cents": 4600,
+      "max_weekly_minutes": 2400,
+      "name": "Demo Adam Peretz",
+      "role": "driver",
+      "skills": [
+        "license-b"
+      ]
+    },
+    {
+      "availability": [
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 0
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 1
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 2
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 3
+        },
+        {
+          "end": "18:00",
+          "end_min": 1080,
+          "start": "08:00",
+          "start_min": 480,
+          "weekday": 4
+        }
+      ],
+      "hourly_rate_cents": 8000,
+      "max_weekly_minutes": 2400,
+      "name": "Demo Rina Azulay",
+      "role": "manager",
+      "skills": [
+        "pos",
+        "grill",
+        "license-b"
+      ]
+    }
+  ],
+  "seed_behavior": {
+    "command": "shiftdesk --db demo.db seed-demo",
+    "creates": "the 8 employees and 6 templates above, two weeks of generated shifts starting next Monday, auto-assignments, one pending open swap request, and one pending fictional time-off request",
+    "idempotent": "if any employees already exist, seeding creates nothing and reports seeded=false"
+  },
+  "shift_templates": [
+    {
+      "end": "13:00",
+      "end_min": 780,
+      "headcount": 2,
+      "name": "Morning register",
+      "required_skill": "pos",
+      "role": "cashier",
+      "start": "09:00",
+      "start_min": 540,
+      "weekday": 0
+    },
+    {
+      "end": "13:00",
+      "end_min": 780,
+      "headcount": 2,
+      "name": "Midweek register",
+      "required_skill": "pos",
+      "role": "cashier",
+      "start": "09:00",
+      "start_min": 540,
+      "weekday": 2
+    },
+    {
+      "end": "17:00",
+      "end_min": 1020,
+      "headcount": 1,
+      "name": "Weekend register",
+      "required_skill": "pos",
+      "role": "cashier",
+      "start": "13:00",
+      "start_min": 780,
+      "weekday": 5
+    },
+    {
+      "end": "15:00",
+      "end_min": 900,
+      "headcount": 2,
+      "name": "Lunch kitchen",
+      "required_skill": "prep",
+      "role": "cook",
+      "start": "10:00",
+      "start_min": 600,
+      "weekday": 1
+    },
+    {
+      "end": "15:00",
+      "end_min": 900,
+      "headcount": 1,
+      "name": "Friday kitchen",
+      "required_skill": "grill",
+      "role": "cook",
+      "start": "10:00",
+      "start_min": 600,
+      "weekday": 4
+    },
+    {
+      "end": "12:00",
+      "end_min": 720,
+      "headcount": 1,
+      "name": "Morning deliveries",
+      "required_skill": "license-b",
+      "role": "driver",
+      "start": "08:00",
+      "start_min": 480,
+      "weekday": 3
+    }
+  ]
+}

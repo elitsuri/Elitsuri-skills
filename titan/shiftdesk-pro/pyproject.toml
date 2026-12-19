@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shiftdesk-pro"
+version = "1.0.0"
+description = "ShiftDesk Pro: workforce shift scheduling for small businesses (Python standard library only, SQLite)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["scheduling", "shifts", "workforce", "sqlite", "cli"]
+dependencies = []
+
+[project.scripts]
+shiftdesk = "shiftdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
