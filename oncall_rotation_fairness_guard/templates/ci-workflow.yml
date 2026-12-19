@@ -1,0 +1,25 @@
+name: oncall-roster-guard
+on:
+  pull_request:
+    paths: ["roster.json", ".github/workflows/oncall-roster-guard.yml"]
+  schedule:
+    - cron: "0 7 * * 1"  # weekly re-audit: staleness and horizon drift
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Warnings pass by design. To also block policy weakening, add a step:
+      #   python3 scripts/oncall_guard.py check roster.json --json | grep -q policy-weakened && exit 1 || true
+      # Vendor scripts/oncall_guard.py from this skill into your repo,
+      # or install the skill and point at its scripts/ directory.
+      - name: Audit roster (FAIL blocks the merge; warnings do not)
+        run: |
+          code=0
+          python3 scripts/oncall_guard.py check roster.json || code=$?
+          if [ "$code" = "3" ] || [ "$code" = "1" ]; then exit 1; fi
+      - name: Show roster fingerprint for review
+        run: python3 scripts/oncall_guard.py fingerprint roster.json

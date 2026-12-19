@@ -1,0 +1,799 @@
+{
+  "schema_version": 1,
+  "service": {
+    "id": "payments-api",
+    "tier": "critical"
+  },
+  "generated_at": "2026-01-05T07:00:00Z",
+  "as_of": "2026-01-06T08:00:00Z",
+  "window_start": "2026-01-05T08:00:00Z",
+  "window_end": "2026-01-26T08:00:00Z",
+  "members": [
+    {
+      "id": "eng-1",
+      "skills": [
+        {
+          "name": "payments",
+          "expires_on": "2027-01-01"
+        }
+      ],
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "eng-2",
+      "skills": [
+        {
+          "name": "payments",
+          "expires_on": "2027-01-01"
+        }
+      ],
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "eng-3",
+      "skills": [
+        {
+          "name": "payments",
+          "expires_on": "2027-01-01"
+        }
+      ],
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "eng-4",
+      "skills": [
+        {
+          "name": "payments",
+          "expires_on": "2027-01-01"
+        }
+      ],
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "eng-5",
+      "skills": [
+        {
+          "name": "payments",
+          "expires_on": "2027-01-01"
+        }
+      ],
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "eng-6",
+      "skills": [
+        {
+          "name": "payments",
+          "expires_on": "2027-01-01"
+        }
+      ],
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "eng-7",
+      "skills": [
+        {
+          "name": "payments",
+          "expires_on": "2027-01-01"
+        }
+      ],
+      "timezone": "Europe/London"
+    }
+  ],
+  "shifts": [
+    {
+      "id": "s00p",
+      "member_id": "eng-1",
+      "role": "primary",
+      "start": "2026-01-05T08:00:00Z",
+      "end": "2026-01-05T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s00s",
+      "member_id": "eng-4",
+      "role": "secondary",
+      "start": "2026-01-05T08:00:00Z",
+      "end": "2026-01-05T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s01p",
+      "member_id": "eng-2",
+      "role": "primary",
+      "start": "2026-01-05T20:00:00Z",
+      "end": "2026-01-06T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s01s",
+      "member_id": "eng-5",
+      "role": "secondary",
+      "start": "2026-01-05T20:00:00Z",
+      "end": "2026-01-06T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s02p",
+      "member_id": "eng-3",
+      "role": "primary",
+      "start": "2026-01-06T08:00:00Z",
+      "end": "2026-01-06T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s02s",
+      "member_id": "eng-6",
+      "role": "secondary",
+      "start": "2026-01-06T08:00:00Z",
+      "end": "2026-01-06T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s03p",
+      "member_id": "eng-4",
+      "role": "primary",
+      "start": "2026-01-06T20:00:00Z",
+      "end": "2026-01-07T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s03s",
+      "member_id": "eng-7",
+      "role": "secondary",
+      "start": "2026-01-06T20:00:00Z",
+      "end": "2026-01-07T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s04p",
+      "member_id": "eng-5",
+      "role": "primary",
+      "start": "2026-01-07T08:00:00Z",
+      "end": "2026-01-07T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s04s",
+      "member_id": "eng-1",
+      "role": "secondary",
+      "start": "2026-01-07T08:00:00Z",
+      "end": "2026-01-07T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s05p",
+      "member_id": "eng-6",
+      "role": "primary",
+      "start": "2026-01-07T20:00:00Z",
+      "end": "2026-01-08T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s05s",
+      "member_id": "eng-2",
+      "role": "secondary",
+      "start": "2026-01-07T20:00:00Z",
+      "end": "2026-01-08T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s06p",
+      "member_id": "eng-7",
+      "role": "primary",
+      "start": "2026-01-08T08:00:00Z",
+      "end": "2026-01-08T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s06s",
+      "member_id": "eng-3",
+      "role": "secondary",
+      "start": "2026-01-08T08:00:00Z",
+      "end": "2026-01-08T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s07p",
+      "member_id": "eng-1",
+      "role": "primary",
+      "start": "2026-01-08T20:00:00Z",
+      "end": "2026-01-09T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s07s",
+      "member_id": "eng-4",
+      "role": "secondary",
+      "start": "2026-01-08T20:00:00Z",
+      "end": "2026-01-09T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s08p",
+      "member_id": "eng-2",
+      "role": "primary",
+      "start": "2026-01-09T08:00:00Z",
+      "end": "2026-01-09T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s08s",
+      "member_id": "eng-5",
+      "role": "secondary",
+      "start": "2026-01-09T08:00:00Z",
+      "end": "2026-01-09T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s09p",
+      "member_id": "eng-3",
+      "role": "primary",
+      "start": "2026-01-09T20:00:00Z",
+      "end": "2026-01-10T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s09s",
+      "member_id": "eng-6",
+      "role": "secondary",
+      "start": "2026-01-09T20:00:00Z",
+      "end": "2026-01-10T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s10p",
+      "member_id": "eng-4",
+      "role": "primary",
+      "start": "2026-01-10T08:00:00Z",
+      "end": "2026-01-10T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s10s",
+      "member_id": "eng-7",
+      "role": "secondary",
+      "start": "2026-01-10T08:00:00Z",
+      "end": "2026-01-10T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s11p",
+      "member_id": "eng-5",
+      "role": "primary",
+      "start": "2026-01-10T20:00:00Z",
+      "end": "2026-01-11T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s11s",
+      "member_id": "eng-1",
+      "role": "secondary",
+      "start": "2026-01-10T20:00:00Z",
+      "end": "2026-01-11T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s12p",
+      "member_id": "eng-6",
+      "role": "primary",
+      "start": "2026-01-11T08:00:00Z",
+      "end": "2026-01-11T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s12s",
+      "member_id": "eng-2",
+      "role": "secondary",
+      "start": "2026-01-11T08:00:00Z",
+      "end": "2026-01-11T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s13p",
+      "member_id": "eng-7",
+      "role": "primary",
+      "start": "2026-01-11T20:00:00Z",
+      "end": "2026-01-12T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s13s",
+      "member_id": "eng-3",
+      "role": "secondary",
+      "start": "2026-01-11T20:00:00Z",
+      "end": "2026-01-12T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s14p",
+      "member_id": "eng-1",
+      "role": "primary",
+      "start": "2026-01-12T08:00:00Z",
+      "end": "2026-01-12T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s14s",
+      "member_id": "eng-4",
+      "role": "secondary",
+      "start": "2026-01-12T08:00:00Z",
+      "end": "2026-01-12T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s15p",
+      "member_id": "eng-2",
+      "role": "primary",
+      "start": "2026-01-12T20:00:00Z",
+      "end": "2026-01-13T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s15s",
+      "member_id": "eng-5",
+      "role": "secondary",
+      "start": "2026-01-12T20:00:00Z",
+      "end": "2026-01-13T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s16p",
+      "member_id": "eng-3",
+      "role": "primary",
+      "start": "2026-01-13T08:00:00Z",
+      "end": "2026-01-13T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s16s",
+      "member_id": "eng-6",
+      "role": "secondary",
+      "start": "2026-01-13T08:00:00Z",
+      "end": "2026-01-13T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s17p",
+      "member_id": "eng-4",
+      "role": "primary",
+      "start": "2026-01-13T20:00:00Z",
+      "end": "2026-01-14T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s17s",
+      "member_id": "eng-7",
+      "role": "secondary",
+      "start": "2026-01-13T20:00:00Z",
+      "end": "2026-01-14T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s18p",
+      "member_id": "eng-5",
+      "role": "primary",
+      "start": "2026-01-14T08:00:00Z",
+      "end": "2026-01-14T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s18s",
+      "member_id": "eng-1",
+      "role": "secondary",
+      "start": "2026-01-14T08:00:00Z",
+      "end": "2026-01-14T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s19p",
+      "member_id": "eng-6",
+      "role": "primary",
+      "start": "2026-01-14T20:00:00Z",
+      "end": "2026-01-15T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s19s",
+      "member_id": "eng-2",
+      "role": "secondary",
+      "start": "2026-01-14T20:00:00Z",
+      "end": "2026-01-15T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s20p",
+      "member_id": "eng-7",
+      "role": "primary",
+      "start": "2026-01-15T08:00:00Z",
+      "end": "2026-01-15T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s20s",
+      "member_id": "eng-3",
+      "role": "secondary",
+      "start": "2026-01-15T08:00:00Z",
+      "end": "2026-01-15T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s21p",
+      "member_id": "eng-1",
+      "role": "primary",
+      "start": "2026-01-15T20:00:00Z",
+      "end": "2026-01-16T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s21s",
+      "member_id": "eng-4",
+      "role": "secondary",
+      "start": "2026-01-15T20:00:00Z",
+      "end": "2026-01-16T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s22p",
+      "member_id": "eng-2",
+      "role": "primary",
+      "start": "2026-01-16T08:00:00Z",
+      "end": "2026-01-16T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s22s",
+      "member_id": "eng-5",
+      "role": "secondary",
+      "start": "2026-01-16T08:00:00Z",
+      "end": "2026-01-16T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s23p",
+      "member_id": "eng-3",
+      "role": "primary",
+      "start": "2026-01-16T20:00:00Z",
+      "end": "2026-01-17T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s23s",
+      "member_id": "eng-6",
+      "role": "secondary",
+      "start": "2026-01-16T20:00:00Z",
+      "end": "2026-01-17T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s24p",
+      "member_id": "eng-4",
+      "role": "primary",
+      "start": "2026-01-17T08:00:00Z",
+      "end": "2026-01-17T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s24s",
+      "member_id": "eng-7",
+      "role": "secondary",
+      "start": "2026-01-17T08:00:00Z",
+      "end": "2026-01-17T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s25p",
+      "member_id": "eng-5",
+      "role": "primary",
+      "start": "2026-01-17T20:00:00Z",
+      "end": "2026-01-18T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s25s",
+      "member_id": "eng-1",
+      "role": "secondary",
+      "start": "2026-01-17T20:00:00Z",
+      "end": "2026-01-18T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s26p",
+      "member_id": "eng-6",
+      "role": "primary",
+      "start": "2026-01-18T08:00:00Z",
+      "end": "2026-01-18T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s26s",
+      "member_id": "eng-2",
+      "role": "secondary",
+      "start": "2026-01-18T08:00:00Z",
+      "end": "2026-01-18T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s27p",
+      "member_id": "eng-7",
+      "role": "primary",
+      "start": "2026-01-18T20:00:00Z",
+      "end": "2026-01-19T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s27s",
+      "member_id": "eng-3",
+      "role": "secondary",
+      "start": "2026-01-18T20:00:00Z",
+      "end": "2026-01-19T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s28p",
+      "member_id": "eng-1",
+      "role": "primary",
+      "start": "2026-01-19T08:00:00Z",
+      "end": "2026-01-19T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s28s",
+      "member_id": "eng-4",
+      "role": "secondary",
+      "start": "2026-01-19T08:00:00Z",
+      "end": "2026-01-19T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s29p",
+      "member_id": "eng-2",
+      "role": "primary",
+      "start": "2026-01-19T20:00:00Z",
+      "end": "2026-01-20T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s29s",
+      "member_id": "eng-5",
+      "role": "secondary",
+      "start": "2026-01-19T20:00:00Z",
+      "end": "2026-01-20T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s30p",
+      "member_id": "eng-3",
+      "role": "primary",
+      "start": "2026-01-20T08:00:00Z",
+      "end": "2026-01-20T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s30s",
+      "member_id": "eng-6",
+      "role": "secondary",
+      "start": "2026-01-20T08:00:00Z",
+      "end": "2026-01-20T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s31p",
+      "member_id": "eng-4",
+      "role": "primary",
+      "start": "2026-01-20T20:00:00Z",
+      "end": "2026-01-21T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s31s",
+      "member_id": "eng-7",
+      "role": "secondary",
+      "start": "2026-01-20T20:00:00Z",
+      "end": "2026-01-21T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s32p",
+      "member_id": "eng-5",
+      "role": "primary",
+      "start": "2026-01-21T08:00:00Z",
+      "end": "2026-01-21T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s32s",
+      "member_id": "eng-1",
+      "role": "secondary",
+      "start": "2026-01-21T08:00:00Z",
+      "end": "2026-01-21T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s33p",
+      "member_id": "eng-6",
+      "role": "primary",
+      "start": "2026-01-21T20:00:00Z",
+      "end": "2026-01-22T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s33s",
+      "member_id": "eng-2",
+      "role": "secondary",
+      "start": "2026-01-21T20:00:00Z",
+      "end": "2026-01-22T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s34p",
+      "member_id": "eng-7",
+      "role": "primary",
+      "start": "2026-01-22T08:00:00Z",
+      "end": "2026-01-22T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s34s",
+      "member_id": "eng-3",
+      "role": "secondary",
+      "start": "2026-01-22T08:00:00Z",
+      "end": "2026-01-22T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s35p",
+      "member_id": "eng-1",
+      "role": "primary",
+      "start": "2026-01-22T20:00:00Z",
+      "end": "2026-01-23T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s35s",
+      "member_id": "eng-4",
+      "role": "secondary",
+      "start": "2026-01-22T20:00:00Z",
+      "end": "2026-01-23T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s36p",
+      "member_id": "eng-2",
+      "role": "primary",
+      "start": "2026-01-23T08:00:00Z",
+      "end": "2026-01-23T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s36s",
+      "member_id": "eng-5",
+      "role": "secondary",
+      "start": "2026-01-23T08:00:00Z",
+      "end": "2026-01-23T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s37p",
+      "member_id": "eng-3",
+      "role": "primary",
+      "start": "2026-01-23T20:00:00Z",
+      "end": "2026-01-24T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s37s",
+      "member_id": "eng-6",
+      "role": "secondary",
+      "start": "2026-01-23T20:00:00Z",
+      "end": "2026-01-24T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s38p",
+      "member_id": "eng-4",
+      "role": "primary",
+      "start": "2026-01-24T08:00:00Z",
+      "end": "2026-01-24T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s38s",
+      "member_id": "eng-7",
+      "role": "secondary",
+      "start": "2026-01-24T08:00:00Z",
+      "end": "2026-01-24T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s39p",
+      "member_id": "eng-5",
+      "role": "primary",
+      "start": "2026-01-24T20:00:00Z",
+      "end": "2026-01-25T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s39s",
+      "member_id": "eng-1",
+      "role": "secondary",
+      "start": "2026-01-24T20:00:00Z",
+      "end": "2026-01-25T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s40p",
+      "member_id": "eng-6",
+      "role": "primary",
+      "start": "2026-01-25T08:00:00Z",
+      "end": "2026-01-25T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s40s",
+      "member_id": "eng-2",
+      "role": "secondary",
+      "start": "2026-01-25T08:00:00Z",
+      "end": "2026-01-25T20:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "s41p",
+      "member_id": "eng-7",
+      "role": "primary",
+      "start": "2026-01-25T20:00:00Z",
+      "end": "2026-01-26T08:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s41s",
+      "member_id": "eng-3",
+      "role": "secondary",
+      "start": "2026-01-25T20:00:00Z",
+      "end": "2026-01-26T08:00:00Z",
+      "timezone": "Europe/London"
+    }
+  ]
+}

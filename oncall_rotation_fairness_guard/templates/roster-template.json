@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "service": {
+    "id": "my-service",
+    "tier": "critical"
+  },
+  "generated_at": "2026-01-05T07:00:00Z",
+  "as_of": "2026-01-06T08:00:00Z",
+  "window_start": "2026-01-05T08:00:00Z",
+  "window_end": "2026-01-26T08:00:00Z",
+  "members": [
+    {
+      "id": "eng-1",
+      "skills": [
+        {
+          "name": "payments",
+          "expires_on": "2027-01-01"
+        }
+      ],
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "eng-2",
+      "fte": 0.8,
+      "unavailable": [
+        {
+          "start": "2026-01-12T00:00:00Z",
+          "end": "2026-01-16T00:00:00Z",
+          "reason_code": "pto"
+        }
+      ],
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "eng-3",
+      "eligible_from": "2026-01-12T08:00:00Z",
+      "timezone": "Europe/London"
+    }
+  ],
+  "shifts": [
+    {
+      "id": "s1",
+      "member_id": "eng-1",
+      "role": "primary",
+      "start": "2026-01-05T08:00:00Z",
+      "end": "2026-01-05T20:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    },
+    {
+      "id": "s2",
+      "member_id": "eng-2",
+      "role": "secondary",
+      "start": "2026-01-05T08:00:00Z",
+      "end": "2026-01-05T20:00:00Z",
+      "timezone": "America/New_York"
+    }
+  ],
+  "waivers": []
+}

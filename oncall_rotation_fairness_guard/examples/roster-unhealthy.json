@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "service": {
+    "id": "checkout-api",
+    "tier": "critical"
+  },
+  "generated_at": "2026-01-01T08:00:00Z",
+  "as_of": "2026-01-06T08:00:00Z",
+  "window_start": "2026-01-05T08:00:00Z",
+  "window_end": "2026-01-19T08:00:00Z",
+  "members": [
+    {
+      "id": "eng-1",
+      "unavailable": [
+        {
+          "start": "2026-01-07T00:00:00Z",
+          "end": "2026-01-09T00:00:00Z",
+          "reason_code": "pto"
+        }
+      ]
+    },
+    {
+      "id": "eng-2",
+      "fte": 0.5
+    }
+  ],
+  "shifts": [
+    {
+      "id": "a1",
+      "member_id": "eng-1",
+      "role": "primary",
+      "start": "2026-01-05T08:00:00Z",
+      "end": "2026-01-07T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "a2",
+      "member_id": "eng-1",
+      "role": "secondary",
+      "start": "2026-01-05T08:00:00Z",
+      "end": "2026-01-06T08:00:00Z",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "b1",
+      "member_id": "eng-2",
+      "role": "primary",
+      "start": "2026-01-07T12:00:00Z",
+      "end": "2026-01-08T12:00:00Z",
+      "timezone": "Europe/London",
+      "required_skill": "payments"
+    }
+  ]
+}

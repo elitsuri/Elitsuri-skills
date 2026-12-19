@@ -1,0 +1,5 @@
+name: oncall-rotation-fairness-guard
+title: On-Call Rotation Fairness & Fatigue Guard
+description: Audit an on-call roster before it burns people out — primary/secondary coverage gaps, double-booked self-escalation, rest floors, rolling 7/28-day hours, night and weekend load in each member's own timezone, FTE- and eligibility-proportional fairness with Gini and rebalance amounts, skill expiry, PTO collisions, roster staleness and horizon, and audited expiring waivers that can never waive coverage or the absolute rest floor. Offline, read-only, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true
