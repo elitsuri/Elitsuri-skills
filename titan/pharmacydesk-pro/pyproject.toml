@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pharmacydesk-pro"
+version = "1.0.0"
+description = "Local-first management software for independent pharmacies: batches, expiry, prescriptions, FEFO sales, purchasing, recalls, counts, and reports."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "TITAN Software Labs" }]
+requires-python = ">=3.11"
+keywords = ["pharmacy", "inventory", "prescriptions", "fefo", "sqlite", "local-first"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.scripts]
+pharmacydesk = "pharmacydesk.cli:main"
+
+[project.urls]
+Documentation = "docs/USER_GUIDE.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
