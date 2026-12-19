@@ -1,0 +1,18 @@
+{
+  "policy": {"monthly_budget_cents": {"USD": 30000}},
+  "subscriptions": [
+    {"id": "design-tool", "vendor": "DesignCo", "category": "design", "owner": "",
+     "criticality": "high", "status": "active", "amount_cents": 60000,
+     "previous_amount_cents": 40000, "currency": "USD", "period": "annual",
+     "renewal_date": "2026-12-28", "notice_days": 14, "auto_renew": true,
+     "seats_total": 20, "seats_used": 5, "last_used_date": "2026-12-10"},
+    {"id": "design-tool-2", "vendor": "Sketchy", "category": "design", "owner": "marketing",
+     "criticality": "medium", "status": "trial", "amount_cents": 3000,
+     "currency": "USD", "period": "monthly", "renewal_date": "2026-12-24",
+     "trial_end_date": "2026-12-24", "auto_renew": true, "last_used_date": "2026-12-15"},
+    {"id": "old-analytics", "vendor": "StatsOld", "category": "analytics", "owner": "data",
+     "criticality": "low", "status": "active", "amount_cents": 9900,
+     "currency": "USD", "period": "monthly", "renewal_date": "2027-02-01",
+     "auto_renew": true, "last_used_date": "2026-06-01"}
+  ]
+}

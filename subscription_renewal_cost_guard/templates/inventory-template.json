@@ -1,0 +1,30 @@
+{
+  "policy": {
+    "warn_days": 30,
+    "critical_days": 7,
+    "price_increase_warn_percent": 10,
+    "unused_seat_warn_percent": 25,
+    "require_owner": true,
+    "monthly_budget_cents": {"USD": 50000}
+  },
+  "subscriptions": [
+    {
+      "id": "replace-me",
+      "vendor": "Vendor name",
+      "category": "category-for-duplicate-detection",
+      "owner": "team-or-person-accountable",
+      "criticality": "medium",
+      "status": "active",
+      "amount_cents": 12000,
+      "previous_amount_cents": 12000,
+      "currency": "USD",
+      "period": "monthly",
+      "renewal_date": "2027-01-01",
+      "notice_days": 14,
+      "auto_renew": true,
+      "seats_total": 10,
+      "seats_used": 10,
+      "last_used_date": "2026-12-19"
+    }
+  ]
+}

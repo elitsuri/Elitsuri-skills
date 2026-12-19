@@ -1,0 +1,5 @@
+name: subscription-renewal-cost-guard
+title: Subscription Renewal & Cost Guard
+description: Stop subscription renewals nobody decided on from charging the card — check a subscription inventory against cancel-by deadlines (renewal minus notice period), trial conversions, price hikes, unused paid seats with monthly waste math, duplicate tools per category, ownerless critical subscriptions, and per-currency monthly budgets, with exact integer-cent money math and a renewal plan ordered by decision date. Offline, read-only, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true
