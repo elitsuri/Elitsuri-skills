@@ -1,0 +1,5 @@
+name: csv-schema-contract-gate
+title: CSV Schema Contract Gate
+description: Stop a bad CSV import before it poisons a database, CRM, or automation — strict schema-contract validation (types, nulls, enums, ranges, patterns, single and composite uniqueness, ragged rows, row bounds) with privacy-masked error reports, a counts-only profiler with type inference and honest null-rate denominators, breaking-change detection between schema versions, and canonical schema fingerprinting. Offline, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true

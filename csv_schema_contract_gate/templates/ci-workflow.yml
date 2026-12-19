@@ -1,0 +1,15 @@
+# Example CI gate: validate the feed contract on every change.
+# Adapt paths/commands to your CI system; the exit codes are the contract.
+name: csv-contract
+on: [push, pull_request]
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schema diff must not be breaking
+        run: |
+          git show origin/main:schema/orders.schema.json > /tmp/old.schema.json
+          python3 scripts/csv_contract.py diff /tmp/old.schema.json schema/orders.schema.json
+      - name: Sample feed must validate
+        run: python3 scripts/csv_contract.py validate samples/orders.csv --schema schema/orders.schema.json --json

@@ -1,0 +1,14 @@
+{
+  "name": "REPLACE_WITH_FEED_NAME",
+  "version": "1",
+  "allow_extra_columns": false,
+  "min_rows": 1,
+  "null_tokens": ["", "NULL", "N/A"],
+  "columns": [
+    {"name": "id", "type": "int", "unique": true, "min": 1},
+    {"name": "email", "type": "email", "unique": true, "unique_case_insensitive": true},
+    {"name": "created_at", "type": "datetime"},
+    {"name": "status", "type": "string", "enum": ["REPLACE", "WITH", "REAL", "VALUES"]},
+    {"name": "note", "type": "string", "required": false, "nullable": true, "max_length": 500}
+  ]
+}

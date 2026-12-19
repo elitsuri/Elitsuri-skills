@@ -1,0 +1,4 @@
+id,email,amount,status,note,surprise
+1,alice@example.com,10.50,new,ok,x
+1,ALICE@example.com,-5,bogus,duplicate id and email,x
+x,not-an-email,99999,paid,amount too big,x

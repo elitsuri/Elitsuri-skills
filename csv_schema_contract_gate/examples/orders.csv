@@ -1,0 +1,4 @@
+id,email,amount,status,note
+1,alice@example.com,10.50,new,first order
+2,bob@example.com,20.00,paid,
+3,carol@example.com,7.25,shipped,gift wrap
