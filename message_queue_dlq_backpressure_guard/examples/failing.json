@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T12:00:00Z",
+  "environment": "prod",
+  "queues": [
+    {
+      "name": "orders",
+      "provider": "sqs",
+      "fifo": false,
+      "ordering_required": false,
+      "visibility_timeout_seconds": 4,
+      "message_retention_seconds": 1209600,
+      "max_message_size_bytes": 262144,
+      "producer_max_message_size_bytes": 65536,
+      "max_receive_count": null,
+      "dlq": null,
+      "encryption_at_rest": false,
+      "encryption_in_transit": true,
+      "delivery_guarantee": "at_least_once",
+      "arrival_rate_per_second": 260,
+      "peak_arrival_rate_per_second": 320,
+      "backlog_messages": 500000,
+      "max_consumer_downtime_seconds": 86400
+    },
+    {
+      "name": "payments-fifo",
+      "provider": "sqs",
+      "fifo": true,
+      "ordering_required": true,
+      "partitions": 1,
+      "visibility_timeout_seconds": 90,
+      "message_retention_seconds": 604800,
+      "max_message_size_bytes": 262144,
+      "producer_max_message_size_bytes": 32768,
+      "max_receive_count": 4,
+      "dlq": {
+        "name": "payments-dlq",
+        "retention_seconds": 604800,
+        "alarm": {
+          "enabled": true,
+          "threshold_messages": 1
+        },
+        "redrive": {
+          "enabled": true,
+          "max_messages_per_second": 2,
+          "requires_fix_confirmation": true
+        }
+      },
+      "encryption_at_rest": true,
+      "encryption_in_transit": true,
+      "delivery_guarantee": "at_least_once",
+      "arrival_rate_per_second": 10,
+      "peak_arrival_rate_per_second": 14,
+      "backlog_messages": 600,
+      "max_consumer_downtime_seconds": 43200,
+      "dedup_window_seconds": 120,
+      "producer_retry_window_seconds": 900
+    }
+  ],
+  "consumers": [
+    {
+      "name": "orders-worker",
+      "queue": "orders",
+      "concurrency": 10,
+      "batch_size": 5,
+      "batch_processing": "parallel",
+      "partial_batch_failure": false,
+      "processing_time_seconds": {
+        "p50": 0.5,
+        "p95": 2,
+        "p99": 5,
+        "max": 20
+      },
+      "heartbeat": null,
+      "max_in_flight": 500,
+      "downstream_max_concurrency": 100,
+      "failure_rate": 0.02,
+      "retry": {
+        "max_attempts": 8,
+        "backoff": "none",
+        "initial_delay_seconds": 0,
+        "max_delay_seconds": 0,
+        "jitter": false
+      },
+      "idempotency": {
+        "enabled": false
+      },
+      "autoscaling": {
+        "enabled": true,
+        "min_instances": 2,
+        "max_instances": 10,
+        "current_instances": 2
+      }
+    },
+    {
+      "name": "payments-worker",
+      "queue": "payments-fifo",
+      "concurrency": 5,
+      "batch_size": 1,
+      "batch_processing": "sequential",
+      "partial_batch_failure": true,
+      "processing_time_seconds": {
+        "p50": 0.4,
+        "p95": 1.5,
+        "p99": 4,
+        "max": 10
+      },
+      "heartbeat": null,
+      "max_in_flight": 10,
+      "downstream_max_concurrency": 50,
+      "failure_rate": 0.01,
+      "retry": {
+        "max_attempts": 3,
+        "backoff": "exponential",
+        "initial_delay_seconds": 1,
+        "max_delay_seconds": 30,
+        "jitter": true
+      },
+      "idempotency": {
+        "enabled": true,
+        "key_source": "payment_id"
+      },
+      "autoscaling": {
+        "enabled": true,
+        "min_instances": 1,
+        "max_instances": 6,
+        "current_instances": 2
+      }
+    }
+  ]
+}

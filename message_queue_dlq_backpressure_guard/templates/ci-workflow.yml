@@ -1,0 +1,33 @@
+name: message-queue-guard
+on:
+  pull_request:
+    paths:
+      - "infra/queues/**"
+      - "queue-export.json"
+      - "queue-policy.json"
+jobs:
+  queue-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Export queue/consumer config + metrics to queue-export.json in a
+      # prior step (your IaC/broker exporter; schema: docs/protocol.md).
+      # Pin "expected_environment": "prod" in queue-policy.json: the
+      # export's environment is self-declared, and the pin stops a prod
+      # export relabeled "staging" from downgrading severities.
+      # Exit 0 = PASS, 2 = PASS_WITH_WARNINGS (fails the job here so a human
+      # reads the warnings), 3 = FAIL, 1 = input error.
+      - name: Audit queues and consumers
+        run: |
+          python3 scripts/message_queue_guard.py check queue-export.json \
+            --policy queue-policy.json --format md --masked | tee queue-report.md
+          test "${PIPESTATUS[0]}" = "0"
+      - name: Upload masked report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: queue-guard-report
+          path: queue-report.md
