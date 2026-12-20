@@ -1,0 +1,376 @@
+{
+    "areas": [
+        {
+            "capacity": 30,
+            "name": "Main Tatami",
+            "surface": "tatami"
+        },
+        {
+            "capacity": 20,
+            "name": "Mat Room B",
+            "surface": "mats"
+        },
+        {
+            "capacity": 16,
+            "name": "Padded Studio",
+            "surface": "padded"
+        },
+        {
+            "capacity": 24,
+            "name": "Wood Floor Hall",
+            "surface": "wood"
+        }
+    ],
+    "class_types": [
+        {
+            "credit_cost": 1,
+            "discipline": "karate",
+            "duration_minutes": 60,
+            "name": "Karate Fundamentals",
+            "price_cents": 2000
+        },
+        {
+            "credit_cost": 1,
+            "discipline": "karate",
+            "duration_minutes": 60,
+            "is_sparring": true,
+            "min_age": 14,
+            "min_rank": "green",
+            "name": "Karate Sparring (Kumite)",
+            "price_cents": 2500
+        },
+        {
+            "credit_cost": 1,
+            "discipline": "judo",
+            "duration_minutes": 75,
+            "is_grappling": true,
+            "is_throws": true,
+            "name": "Judo Throws",
+            "price_cents": 2200
+        },
+        {
+            "credit_cost": 1,
+            "discipline": "bjj",
+            "duration_minutes": 75,
+            "is_grappling": true,
+            "name": "BJJ Grappling",
+            "price_cents": 2400
+        },
+        {
+            "credit_cost": 1,
+            "discipline": "karate",
+            "duration_minutes": 60,
+            "is_weapons": true,
+            "min_rank": "blue",
+            "name": "Weapons (Bo Staff)",
+            "price_cents": 2800
+        },
+        {
+            "credit_cost": 1,
+            "discipline": "karate",
+            "duration_minutes": 45,
+            "max_age": 12,
+            "min_age": 6,
+            "name": "Kids Karate 6-12",
+            "price_cents": 1500
+        },
+        {
+            "credit_cost": 1,
+            "discipline": "muay-thai",
+            "duration_minutes": 60,
+            "name": "Muay Thai Conditioning",
+            "price_cents": 2100
+        }
+    ],
+    "equipment": [
+        {
+            "category": "gi",
+            "deposit_cents": 3000,
+            "name": "Loaner Gi #1"
+        },
+        {
+            "category": "gloves",
+            "deposit_cents": 2000,
+            "name": "Loaner Gloves #1"
+        },
+        {
+            "category": "weapon",
+            "deposit_cents": 2500,
+            "name": "Bo Staff #1"
+        }
+    ],
+    "instructors": [
+        {
+            "availability": {
+                "friday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "monday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "saturday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "thursday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "tuesday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "wednesday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ]
+            },
+            "certifications": [
+                {
+                    "cert_type": "first-aid",
+                    "expires_in_days": 730,
+                    "issued_days_ago": 365,
+                    "name": "First Aid Level 2"
+                },
+                {
+                    "cert_type": "weapons",
+                    "expires_in_days": 730,
+                    "issued_days_ago": 365,
+                    "name": "Traditional Weapons Instructor"
+                }
+            ],
+            "disciplines": [
+                "karate",
+                "judo"
+            ],
+            "email": "akira@example.com",
+            "name": "Sensei Akira Tanaka",
+            "per_class_fee_cents": 6000,
+            "rank": "black-4dan",
+            "revenue_share_bps": 1000
+        },
+        {
+            "availability": {
+                "friday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "monday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "saturday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "thursday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "tuesday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ],
+                "wednesday": [
+                    [
+                        "08:00",
+                        "21:00"
+                    ]
+                ]
+            },
+            "certifications": [
+                {
+                    "cert_type": "first-aid",
+                    "expires_in_days": 730,
+                    "issued_days_ago": 365,
+                    "name": "First Aid Level 1"
+                }
+            ],
+            "disciplines": [
+                "bjj",
+                "mma"
+            ],
+            "email": "maria@example.com",
+            "name": "Coach Maria Silva",
+            "per_class_fee_cents": 5500,
+            "rank": "black-2dan",
+            "revenue_share_bps": 1200
+        },
+        {
+            "certifications": [
+                {
+                    "cert_type": "coaching",
+                    "expires_in_days": 730,
+                    "issued_days_ago": 365,
+                    "name": "Coaching License"
+                }
+            ],
+            "disciplines": [
+                "muay-thai",
+                "boxing"
+            ],
+            "email": "somchai@example.com",
+            "name": "Kru Somchai Prasert",
+            "per_class_fee_cents": 5000,
+            "rank": "black-3dan",
+            "revenue_share_bps": 1000
+        }
+    ],
+    "plans": [
+        {
+            "credits": 10,
+            "freeze_allowance_days": 30,
+            "kind": "pack",
+            "name": "10-Class Pack",
+            "price_cents": 18000,
+            "valid_days": 180
+        },
+        {
+            "credits": 20,
+            "freeze_allowance_days": 60,
+            "kind": "pack",
+            "name": "20-Class Pack",
+            "price_cents": 32000,
+            "valid_days": 365
+        },
+        {
+            "credits": 0,
+            "freeze_allowance_days": 7,
+            "kind": "membership",
+            "name": "Monthly Unlimited",
+            "price_cents": 9900,
+            "valid_days": 30
+        },
+        {
+            "credits": 0,
+            "freeze_allowance_days": 60,
+            "kind": "membership",
+            "name": "Annual Unlimited",
+            "price_cents": 89000,
+            "valid_days": 365
+        }
+    ],
+    "products": [
+        {
+            "category": "gi",
+            "name": "Karate Gi White 160cm",
+            "price_cents": 5900,
+            "sku": "GI-WHITE-160",
+            "stock": 12
+        },
+        {
+            "category": "gloves",
+            "name": "Boxing Gloves 12oz",
+            "price_cents": 4500,
+            "sku": "GLOVES-12OZ",
+            "stock": 8
+        },
+        {
+            "category": "uniform",
+            "name": "Green Belt",
+            "price_cents": 1200,
+            "sku": "BELT-GREEN",
+            "stock": 20
+        }
+    ],
+    "sessions": [
+        {
+            "area": "Main Tatami",
+            "class_type": "Karate Fundamentals",
+            "instructor": "Sensei Akira Tanaka",
+            "start_time": "18:00",
+            "starts_in_days": 1
+        },
+        {
+            "area": "Main Tatami",
+            "class_type": "Judo Throws",
+            "instructor": "Sensei Akira Tanaka",
+            "start_time": "18:00",
+            "starts_in_days": 2
+        },
+        {
+            "area": "Mat Room B",
+            "class_type": "BJJ Grappling",
+            "instructor": "Coach Maria Silva",
+            "start_time": "19:30",
+            "starts_in_days": 1
+        }
+    ],
+    "settings": {
+        "business_name": "Rising Sun Dojo (Demo)",
+        "currency": "USD",
+        "vat_bps": "0"
+    },
+    "students": [
+        {
+            "date_of_birth": "1995-04-12",
+            "discipline": "karate",
+            "email": "one@example.com",
+            "joined_days_ago": 180,
+            "last_grading_days_ago": 60,
+            "medical_expires_in_days": 730,
+            "name": "Demo Student One",
+            "plan": "20-Class Pack",
+            "plan_started_days_ago": 5,
+            "protective_gear": true,
+            "rank": "green",
+            "waiver_expires_in_days": 730,
+            "waiver_signed_days_ago": 30
+        },
+        {
+            "date_of_birth": "2001-08-30",
+            "discipline": "bjj",
+            "email": "two@example.com",
+            "joined_days_ago": 180,
+            "last_grading_days_ago": 60,
+            "medical_expires_in_days": 730,
+            "name": "Demo Student Two",
+            "plan": "Monthly Unlimited",
+            "plan_started_days_ago": 5,
+            "protective_gear": true,
+            "rank": "blue",
+            "waiver_expires_in_days": 730,
+            "waiver_signed_days_ago": 30
+        },
+        {
+            "date_of_birth": "2017-05-20",
+            "discipline": "karate",
+            "email": "",
+            "guardian_name": "Demo Guardian",
+            "guardian_phone": "050-0000000",
+            "joined_days_ago": 180,
+            "last_grading_days_ago": 60,
+            "medical_expires_in_days": 730,
+            "name": "Demo Kid Three",
+            "plan": "10-Class Pack",
+            "plan_started_days_ago": 5,
+            "rank": "yellow",
+            "waiver_expires_in_days": 730,
+            "waiver_signed_days_ago": 30
+        }
+    ]
+}

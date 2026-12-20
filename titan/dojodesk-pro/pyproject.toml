@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dojodesk-pro"
+version = "1.0.0"
+description = "Local-first martial arts dojo and combat sports gym management: students with belt ranks, guardians, medical/waiver expiry, instructors with certifications and availability, training areas with surface safety rules, sparring/weapons safety enforcement, memberships and class packs with credit ledger and freeze, belt grading exams with eligibility and certificates, conflict-safe scheduling with waitlists, private lessons, seminars, retail, equipment loans with deposits, VAT invoices, payroll and reports, CSV import/export and JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["dojo", "martial-arts", "karate", "judo", "bjj", "grading", "memberships", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+dojodesk = "dojodesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
