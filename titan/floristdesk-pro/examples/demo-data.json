@@ -1,0 +1,368 @@
+{
+  "format": "floristdesk-pro-snapshot",
+  "tables": {
+    "addons": [
+      {
+        "active": 1,
+        "cost_cents": 1200,
+        "id": 1,
+        "kind": "vase",
+        "name": "Glass vase",
+        "price_cents": 3900
+      },
+      {
+        "active": 1,
+        "cost_cents": 150,
+        "id": 2,
+        "kind": "card",
+        "name": "Greeting card",
+        "price_cents": 900
+      }
+    ],
+    "arrangement_addons": [
+      {
+        "addon_id": 2,
+        "arrangement_id": 1,
+        "id": 1,
+        "qty": 1
+      },
+      {
+        "addon_id": 1,
+        "arrangement_id": 2,
+        "id": 2,
+        "qty": 1
+      }
+    ],
+    "arrangements": [
+      {
+        "active": 1,
+        "category": "bouquet",
+        "description": "Twelve red roses with a greeting card.",
+        "id": 1,
+        "name": "Classic Rose Bouquet",
+        "prep_minutes": 30,
+        "price_cents": 24900
+      },
+      {
+        "active": 1,
+        "category": "vase_arrangement",
+        "description": "",
+        "id": 2,
+        "name": "Spring Vase",
+        "prep_minutes": 30,
+        "price_cents": 32900
+      }
+    ],
+    "customers": [
+      {
+        "active": 1,
+        "address": "",
+        "created_at": "2026-12-20T07:20:42",
+        "credit_limit_cents": 0,
+        "discount_percent": 0,
+        "email": "",
+        "id": 1,
+        "kind": "retail",
+        "name": "Demo Customer",
+        "notes": "",
+        "payment_terms_days": 30,
+        "phone": "050-0000002"
+      },
+      {
+        "active": 1,
+        "address": "",
+        "created_at": "2026-12-20T07:20:42",
+        "credit_limit_cents": 500000,
+        "discount_percent": 0,
+        "email": "",
+        "id": 2,
+        "kind": "corporate",
+        "name": "Demo Hotel",
+        "notes": "",
+        "payment_terms_days": 30,
+        "phone": "050-0000003"
+      }
+    ],
+    "delivery_slots": [
+      {
+        "capacity": 12,
+        "end_time": "12:00",
+        "id": 1,
+        "slot_date": "2026-12-21",
+        "start_time": "09:00"
+      }
+    ],
+    "delivery_zones": [
+      {
+        "active": 1,
+        "fee_cents": 3500,
+        "id": 1,
+        "min_order_cents": 9900,
+        "name": "City center"
+      }
+    ],
+    "flower_batches": [
+      {
+        "expires_on": "2026-12-27",
+        "id": 1,
+        "notes": "",
+        "purchase_order_id": null,
+        "qty_received": 200,
+        "qty_remaining": 200,
+        "received_on": "2026-12-20",
+        "shelf_life_days": 7,
+        "supplier_id": 1,
+        "unit_cost_cents": 350,
+        "variety_id": 1
+      },
+      {
+        "expires_on": "2026-12-24",
+        "id": 2,
+        "notes": "",
+        "purchase_order_id": null,
+        "qty_received": 120,
+        "qty_remaining": 120,
+        "received_on": "2026-12-19",
+        "shelf_life_days": 5,
+        "supplier_id": 1,
+        "unit_cost_cents": 280,
+        "variety_id": 2
+      },
+      {
+        "expires_on": "2026-12-29",
+        "id": 3,
+        "notes": "",
+        "purchase_order_id": null,
+        "qty_received": 60,
+        "qty_remaining": 60,
+        "received_on": "2026-12-20",
+        "shelf_life_days": 9,
+        "supplier_id": 1,
+        "unit_cost_cents": 600,
+        "variety_id": 3
+      }
+    ],
+    "invoice_lines": [],
+    "invoices": [],
+    "occasions": [
+      {
+        "customer_id": 1,
+        "day": 25,
+        "id": 1,
+        "kind": "birthday",
+        "month": 12,
+        "notes": "",
+        "recipient_name": "Demo Recipient",
+        "remind_days_before": 7,
+        "year": null
+      }
+    ],
+    "order_lines": [
+      {
+        "arrangement_id": 1,
+        "description": "Classic Rose Bouquet",
+        "discount_percent": 0,
+        "id": 1,
+        "line_gross_cents": 25800,
+        "order_id": 1,
+        "qty": 1,
+        "unit_price_cents": 25800
+      }
+    ],
+    "orders": [
+      {
+        "cancellation_fee_cents": 0,
+        "cancellation_fee_percent": 0,
+        "cancelled_at": null,
+        "card_message": "Happy birthday!",
+        "created_at": "2026-12-20T07:20:42",
+        "customer_id": 1,
+        "delivery_fee_cents": 3500,
+        "delivery_slot_id": 1,
+        "delivery_zone_id": 1,
+        "deposit_percent": 0,
+        "deposit_required_cents": 0,
+        "discount_cents": 0,
+        "driver_id": 2,
+        "florist_id": 1,
+        "fulfillment": "delivery",
+        "gross_cents": 29300,
+        "id": 1,
+        "kind": "standard",
+        "net_cents": 24831,
+        "notes": "",
+        "quote_id": null,
+        "recipient_address": "1 Demo Street",
+        "recipient_name": "Demo Recipient",
+        "recipient_phone": "",
+        "scheduled_at": "2026-12-21T10:00:00",
+        "status": "confirmed",
+        "stock_consumed": 0,
+        "subscription_due_on": null,
+        "subscription_id": null,
+        "substitution_note": "Same color family if a variety runs out.",
+        "subtotal_cents": 25800,
+        "updated_at": "2026-12-20T07:20:42",
+        "vat_cents": 4469
+      }
+    ],
+    "payments": [],
+    "purchase_order_lines": [],
+    "purchase_orders": [],
+    "quote_lines": [],
+    "quotes": [],
+    "recipe_lines": [
+      {
+        "arrangement_id": 1,
+        "id": 1,
+        "stems": 12,
+        "variety_id": 1
+      },
+      {
+        "arrangement_id": 2,
+        "id": 2,
+        "stems": 10,
+        "variety_id": 2
+      },
+      {
+        "arrangement_id": 2,
+        "id": 3,
+        "stems": 5,
+        "variety_id": 3
+      }
+    ],
+    "sale_lines": [],
+    "sales": [],
+    "settings": [],
+    "shifts": [],
+    "staff": [
+      {
+        "active": 1,
+        "hourly_rate_cents": 5500,
+        "id": 1,
+        "max_deliveries_per_slot": 8,
+        "max_orders_per_day": 20,
+        "name": "Demo Florist",
+        "phone": "",
+        "role": "florist"
+      },
+      {
+        "active": 1,
+        "hourly_rate_cents": 4500,
+        "id": 2,
+        "max_deliveries_per_slot": 8,
+        "max_orders_per_day": 20,
+        "name": "Demo Driver",
+        "phone": "",
+        "role": "driver"
+      }
+    ],
+    "stock_movements": [
+      {
+        "balance_after_stems": 200,
+        "batch_id": 1,
+        "created_at": "2026-12-20T07:20:42",
+        "delta_stems": 200,
+        "id": 1,
+        "kind": "receipt",
+        "reason": "batch received",
+        "ref_id": 1,
+        "ref_type": "flower_batch",
+        "variety_id": 1
+      },
+      {
+        "balance_after_stems": 120,
+        "batch_id": 2,
+        "created_at": "2026-12-20T07:20:42",
+        "delta_stems": 120,
+        "id": 2,
+        "kind": "receipt",
+        "reason": "batch received",
+        "ref_id": 2,
+        "ref_type": "flower_batch",
+        "variety_id": 2
+      },
+      {
+        "balance_after_stems": 60,
+        "batch_id": 3,
+        "created_at": "2026-12-20T07:20:42",
+        "delta_stems": 60,
+        "id": 3,
+        "kind": "receipt",
+        "reason": "batch received",
+        "ref_id": 3,
+        "ref_type": "flower_batch",
+        "variety_id": 3
+      }
+    ],
+    "subscriptions": [
+      {
+        "arrangement_id": 2,
+        "card_message": "",
+        "created_at": "2026-12-20T07:20:42",
+        "customer_id": 2,
+        "delivery_zone_id": 1,
+        "end_on": null,
+        "frequency": "weekly",
+        "fulfillment": "delivery",
+        "id": 1,
+        "next_due_on": "2026-12-22",
+        "notes": "",
+        "qty": 1,
+        "recipient_address": "2 Demo Avenue",
+        "recipient_name": "Demo Hotel Lobby",
+        "start_on": "2026-12-22",
+        "status": "active"
+      }
+    ],
+    "suppliers": [
+      {
+        "active": 1,
+        "contact_name": "Demo Contact",
+        "email": "",
+        "id": 1,
+        "lead_time_days": 1,
+        "name": "Demo Flower Market",
+        "notes": "",
+        "phone": "050-0000001"
+      }
+    ],
+    "varieties": [
+      {
+        "active": 1,
+        "color": "red",
+        "default_shelf_life_days": 7,
+        "id": 1,
+        "low_stock_stems": 40,
+        "name": "Rose",
+        "notes": "",
+        "stem_cost_cents": 350,
+        "supplier_id": 1
+      },
+      {
+        "active": 1,
+        "color": "yellow",
+        "default_shelf_life_days": 5,
+        "id": 2,
+        "low_stock_stems": 30,
+        "name": "Tulip",
+        "notes": "",
+        "stem_cost_cents": 280,
+        "supplier_id": 1
+      },
+      {
+        "active": 1,
+        "color": "white",
+        "default_shelf_life_days": 9,
+        "id": 3,
+        "low_stock_stems": 15,
+        "name": "Lily",
+        "notes": "",
+        "stem_cost_cents": 600,
+        "supplier_id": 1
+      }
+    ],
+    "waste_records": []
+  },
+  "version": 1
+}

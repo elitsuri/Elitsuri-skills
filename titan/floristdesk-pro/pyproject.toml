@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floristdesk-pro"
+version = "1.0.0"
+description = "Local-first flower shop and florist management: flower varieties and dated batches with FEFO consumption, expiry and waste tracking, arrangement recipes with computed cost and margin, retail and corporate customers with occasion reminders and flower subscriptions, pickup/delivery orders with zones, time slots, driver and florist capacity, wedding/event quotes with guaranteed minimum and deposit gate, POS-lite sales and invoices with exact 18% VAT, staff shifts, owner reports, CSV and JSON snapshot backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["florist", "flower-shop", "inventory", "fefo", "orders", "subscriptions", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+floristdesk = "floristdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
