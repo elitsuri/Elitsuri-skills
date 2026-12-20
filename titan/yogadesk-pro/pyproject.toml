@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yogadesk-pro"
+version = "1.0.0"
+description = "Local-first yoga/pilates studio management: members with health flags and waiver tracking, instructors with specialties/certifications/availability, rooms with reformer/aerial/heated safety rules, unlimited plans and class packs with credit ledger and freeze, weekly timetable, booking window, cancellation and no-show policy, waitlists, private sessions, workshops, retail, prop rentals with deposits, VAT invoices, payroll and reports, CSV import/export and JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["yoga-studio", "pilates", "classes", "scheduling", "credits", "payroll", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+yogadesk = "yogadesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,45 @@
+{
+  "settings": {"studio_name": "Lotus Demo Yoga", "tax_rate_bps": "1700", "currency": "ILS"},
+  "rooms": [
+    {"name": "Sun Room", "capacity": 20, "mats": 20, "heated": true},
+    {"name": "Reformer Room", "capacity": 8, "reformers": 8},
+    {"name": "Aerial Loft", "capacity": 6, "aerial_rigs": 6, "mats": 6}
+  ],
+  "instructors": [
+    {"name": "Maya Levi", "specialties": ["vinyasa", "hot", "yin"], "email": "maya@example.com", "pay_per_class_cents": 15000, "pay_percent_bps": 1000,
+     "certifications": [{"name": "RYT-500 Yoga Alliance", "issued_on": "2020-01-15", "expires_on": "2028-01-15"}]},
+    {"name": "Noa Cohen", "specialties": ["pilates_reformer", "pilates_mat", "prenatal"], "email": "noa@example.com", "pay_per_class_cents": 18000,
+     "certifications": [{"name": "Prenatal Yoga Teacher Training", "issued_on": "2022-03-01", "expires_on": "2028-03-01"},
+                        {"name": "Comprehensive Pilates", "issued_on": "2021-06-01", "expires_on": "2028-06-01"}]},
+    {"name": "Adam Rosen", "specialties": ["aerial", "hatha", "meditation"], "email": "adam@example.com", "pay_per_class_cents": 14000}
+  ],
+  "plans": [
+    {"name": "Monthly Unlimited", "kind": "unlimited", "price_cents": 34900, "validity_days": 30, "max_freeze_days": 14},
+    {"name": "10-Class Pack", "kind": "pack", "price_cents": 45000, "credits_included": 10, "validity_days": 120, "max_freeze_days": 30},
+    {"name": "Intro 2 Weeks", "kind": "intro", "price_cents": 9900, "credits_included": 5, "validity_days": 14},
+    {"name": "Drop-In", "kind": "drop_in", "price_cents": 7000, "validity_days": 7}
+  ],
+  "members": [
+    {"name": "Dana Levi", "email": "dana@example.com", "phone": "050-1000001", "level": "intermediate", "birthdate": "1992-05-10", "waiver_signed": true, "waiver_expires": "2028-12-31", "emergency_name": "Tom Levi", "emergency_phone": "050-1000099"},
+    {"name": "Yossi Bar", "email": "yossi@example.com", "phone": "050-1000002", "level": "beginner", "birthdate": "1988-11-02", "waiver_signed": true, "waiver_expires": "2028-12-31", "health_flag": true, "health_notes": "Lower-back sensitivity; avoid deep forward folds."},
+    {"name": "Rina Azulay", "email": "rina@example.com", "phone": "050-1000003", "level": "advanced", "birthdate": "1995-02-20", "waiver_signed": true, "waiver_expires": "2028-12-31"}
+  ],
+  "enrollments": [
+    {"member": "Dana Levi", "plan": "10-Class Pack"},
+    {"member": "Yossi Bar", "plan": "Intro 2 Weeks"},
+    {"member": "Rina Azulay", "plan": "Monthly Unlimited"}
+  ],
+  "slots": [
+    {"weekday": "monday", "start_time": "07:00", "instructor": "Maya Levi", "room": "Sun Room", "class_type": "vinyasa", "duration_minutes": 60, "title": "Sunrise Vinyasa", "level": "all_levels", "capacity": 18},
+    {"weekday": "tuesday", "start_time": "18:00", "instructor": "Noa Cohen", "room": "Reformer Room", "class_type": "pilates_reformer", "duration_minutes": 50, "title": "Reformer Foundations", "level": "beginner", "capacity": 8},
+    {"weekday": "wednesday", "start_time": "19:00", "instructor": "Adam Rosen", "room": "Aerial Loft", "class_type": "aerial", "duration_minutes": 60, "title": "Aerial Flow", "level": "intermediate", "capacity": 6},
+    {"weekday": "thursday", "start_time": "18:30", "instructor": "Maya Levi", "room": "Sun Room", "class_type": "hot_yoga", "duration_minutes": 75, "title": "Hot 26", "level": "intermediate", "capacity": 16},
+    {"weekday": "friday", "start_time": "10:00", "instructor": "Noa Cohen", "room": "Sun Room", "class_type": "prenatal", "duration_minutes": 60, "title": "Prenatal Circle", "level": "all_levels", "capacity": 12}
+  ],
+  "products": [
+    {"sku": "MAT-PRO-6MM", "name": "Pro Yoga Mat 6mm", "category": "mat", "price_cents": 24900, "stock_qty": 12, "low_stock_qty": 3},
+    {"sku": "BLOCK-CORK", "name": "Cork Block", "category": "prop", "price_cents": 5900, "stock_qty": 20, "low_stock_qty": 5},
+    {"sku": "STRAP-2M", "name": "Cotton Strap 2m", "category": "prop", "price_cents": 3900, "stock_qty": 2, "low_stock_qty": 5},
+    {"sku": "TEE-LOTUS", "name": "Lotus Tee", "category": "apparel", "price_cents": 9900, "stock_qty": 15, "low_stock_qty": 4}
+  ]
+}

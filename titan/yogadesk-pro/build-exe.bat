@@ -1,0 +1,20 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+where python >nul 2>nul || (echo Python 3.11+ is required & pause & exit /b 1)
+rem Optional: builds a standalone EXE with PyInstaller inside a local
+rem .venv, so nothing is installed into the system Python. This step
+rem needs internet access to download PyInstaller; YogaDesk Pro
+rem itself ships as source and runs without any EXE.
+if not exist ".venv\Scripts\python.exe" (
+  python -m venv .venv
+  if errorlevel 1 (echo Failed to create the virtual environment. & pause & exit /b 1)
+)
+".venv\Scripts\python.exe" -m pip install --upgrade pyinstaller
+if errorlevel 1 (echo Failed to install PyInstaller. & pause & exit /b 1)
+".venv\Scripts\python.exe" -m pip install .
+if errorlevel 1 (echo Install failed. See the error above. & pause & exit /b 1)
+".venv\Scripts\python.exe" -m PyInstaller --onefile --name yogadesk-pro launcher.py
+if errorlevel 1 (echo EXE build failed. See the error above. & pause & exit /b 1)
+echo EXE created at dist\yogadesk-pro.exe
+pause
