@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-20",
+  "price_book_updated_at": "2026-10-01",
+  "products": [
+    {
+      "id": "prod-a",
+      "cost_cents": 8000,
+      "cost_currency": "USD",
+      "prices": [
+        {
+          "channel": "web",
+          "currency": "USD",
+          "list_price_cents": 10000,
+          "tiers": [
+            {
+              "min_qty": 5,
+              "unit_price_cents": 7000
+            },
+            {
+              "min_qty": 10,
+              "unit_price_cents": 6000
+            }
+          ],
+          "tax_inclusive": true,
+          "tax_bps": 2000,
+          "declared_net_cents": 9000,
+          "declared_gross_cents": 10000
+        },
+        {
+          "channel": "direct",
+          "currency": "USD",
+          "list_price_cents": 13000
+        }
+      ]
+    },
+    {
+      "id": "prod-b",
+      "cost_cents": 1000,
+      "cost_currency": "USD",
+      "prices": [
+        {
+          "channel": "web",
+          "currency": "USD",
+          "list_price_cents": 5000,
+          "tiers": [
+            {
+              "min_qty": 1,
+              "unit_price_cents": 5000
+            },
+            {
+              "min_qty": 10,
+              "unit_price_cents": 5500
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "promotions": [
+    {
+      "id": "promo-old",
+      "kind": "percent",
+      "value_bps": 2000,
+      "starts_on": "2026-01-01",
+      "ends_on": "2026-06-30",
+      "stackable": false,
+      "max_redemptions": 1,
+      "prior_redemptions": 1,
+      "min_subtotal_cents": 999999,
+      "min_subtotal_currency": "USD"
+    },
+    {
+      "id": "promo-fixed",
+      "kind": "fixed",
+      "amount_cents": 500,
+      "currency": "USD",
+      "starts_on": "2026-01-01",
+      "ends_on": "2027-12-31",
+      "stackable": true,
+      "eligible_product_ids": [
+        "prod-b"
+      ],
+      "eligible_channels": [
+        "direct"
+      ]
+    }
+  ],
+  "quotes": [
+    {
+      "id": "quote-9",
+      "customer_id": "cust-z",
+      "date": "2026-12-15",
+      "channel": "web",
+      "currency": "USD",
+      "requester_id": "rep-1",
+      "approval": {
+        "approver_id": "Rep_1",
+        "approved_on": "2026-12-14",
+        "expires_on": "2026-12-01"
+      },
+      "lines": [
+        {
+          "product_id": "prod-a",
+          "quantity": 10,
+          "promotion_ids": [
+            "promo-old",
+            "promo-fixed"
+          ],
+          "declared_effective_unit_price_cents": 9999,
+          "declared_line_total_cents": 99990
+        },
+        {
+          "product_id": "prod-b",
+          "quantity": 1,
+          "promotion_ids": []
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "min_margin_bps": 100,
+    "max_total_discount_bps": 9000,
+    "senior_approver_ids": [
+      "vp-1"
+    ]
+  },
+  "waivers": [
+    {
+      "id": "waiver-1",
+      "code": "below-cost",
+      "subject_id": "quote-9/prod-a",
+      "requester_id": "rep-1",
+      "approver_id": "mgr-1",
+      "reason_code": "clearance",
+      "expires_on": "2027-02-01"
+    }
+  ]
+}

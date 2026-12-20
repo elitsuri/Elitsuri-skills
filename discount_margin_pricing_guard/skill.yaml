@@ -1,0 +1,5 @@
+name: discount-margin-pricing-guard
+title: Discount & Margin Pricing Guard
+description: Audit a price-book and quote JSON export offline before quotes go out or a price book publishes — deterministic effective-price recomputation (quantity tier, then percent promotions in declared order, then fixed promotions, floor per step), margin floor on quote lines and every list/tier price point with non-waivable below-cost findings, max-discount cap and policy hard floors the export cannot weaken, approval tiers with self-approval and expiry checks, promotion validity (dates, eligibility, stackability, redemption caps, min subtotal), quantity-tier sanity including total-price cliffs, channel price parity, exact tax net/gross consistency, stale price-book gate, audited expiring waivers, a prioritized remediation plan with money at risk per currency, and a masked shareable report. Integer cents and basis points only, currencies never mixed or converted, read-only, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true

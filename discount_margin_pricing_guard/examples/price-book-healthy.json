@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-20",
+  "price_book_updated_at": "2026-12-18",
+  "products": [
+    {
+      "id": "prod-a",
+      "cost_cents": 4000,
+      "cost_currency": "USD",
+      "prices": [
+        {
+          "channel": "web",
+          "currency": "USD",
+          "list_price_cents": 10000,
+          "tiers": [
+            {
+              "min_qty": 1,
+              "unit_price_cents": 10000
+            },
+            {
+              "min_qty": 10,
+              "unit_price_cents": 9000
+            }
+          ],
+          "tax_inclusive": false,
+          "tax_bps": 1000,
+          "declared_net_cents": 10000,
+          "declared_gross_cents": 11000
+        },
+        {
+          "channel": "direct",
+          "currency": "USD",
+          "list_price_cents": 10200
+        }
+      ]
+    },
+    {
+      "id": "prod-b",
+      "cost_cents": 2000,
+      "cost_currency": "EUR",
+      "prices": [
+        {
+          "channel": "web",
+          "currency": "EUR",
+          "list_price_cents": 5000
+        }
+      ]
+    }
+  ],
+  "promotions": [
+    {
+      "id": "promo-10",
+      "kind": "percent",
+      "value_bps": 1000,
+      "starts_on": "2026-01-01",
+      "ends_on": "2026-12-31",
+      "stackable": true
+    }
+  ],
+  "quotes": [
+    {
+      "id": "quote-1",
+      "customer_id": "cust-a",
+      "date": "2026-12-15",
+      "channel": "web",
+      "currency": "USD",
+      "requester_id": "rep-1",
+      "approval": {
+        "approver_id": "mgr-1",
+        "approved_on": "2026-12-14",
+        "expires_on": "2027-01-31"
+      },
+      "lines": [
+        {
+          "product_id": "prod-a",
+          "quantity": 10,
+          "promotion_ids": [
+            "promo-10"
+          ],
+          "declared_effective_unit_price_cents": 8100,
+          "declared_line_total_cents": 81000
+        }
+      ]
+    },
+    {
+      "id": "quote-2",
+      "customer_id": "cust-b",
+      "date": "2026-12-16",
+      "channel": "web",
+      "currency": "EUR",
+      "requester_id": "rep-2",
+      "lines": [
+        {
+          "product_id": "prod-b",
+          "quantity": 2,
+          "promotion_ids": [],
+          "declared_effective_unit_price_cents": 5000,
+          "declared_line_total_cents": 10000
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "senior_approver_ids": [
+      "vp-1"
+    ]
+  },
+  "waivers": []
+}

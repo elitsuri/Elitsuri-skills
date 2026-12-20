@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-20",
+  "price_book_updated_at": "2026-12-19",
+  "products": [
+    {
+      "id": "prod-example",
+      "cost_cents": 4000,
+      "cost_currency": "USD",
+      "prices": [
+        {
+          "channel": "web",
+          "currency": "USD",
+          "list_price_cents": 10000,
+          "tiers": [
+            {
+              "min_qty": 1,
+              "unit_price_cents": 10000
+            },
+            {
+              "min_qty": 10,
+              "unit_price_cents": 9000
+            }
+          ],
+          "tax_inclusive": false,
+          "tax_bps": 1000,
+          "declared_net_cents": 10000,
+          "declared_gross_cents": 11000
+        }
+      ]
+    }
+  ],
+  "promotions": [
+    {
+      "id": "promo-example",
+      "kind": "percent",
+      "value_bps": 500,
+      "starts_on": "2026-01-01",
+      "ends_on": "2027-12-31",
+      "stackable": true
+    }
+  ],
+  "quotes": [
+    {
+      "id": "quote-example",
+      "customer_id": "cust-example",
+      "date": "2026-12-19",
+      "channel": "web",
+      "currency": "USD",
+      "requester_id": "rep-example",
+      "lines": [
+        {
+          "product_id": "prod-example",
+          "quantity": 1,
+          "promotion_ids": [],
+          "declared_effective_unit_price_cents": 10000,
+          "declared_line_total_cents": 10000
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "min_margin_bps": 1000,
+    "max_total_discount_bps": 4000,
+    "approval_required_above_bps": 1500,
+    "senior_approver_ids": [
+      "vp-example"
+    ]
+  },
+  "waivers": []
+}

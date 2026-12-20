@@ -1,0 +1,31 @@
+# Gate a price-book/quote export in CI/cron. Exit 0 PASS, 2 warnings/waivers,
+# 3 FAIL, 1 input error. Adjust the export path; the tool never writes files.
+name: discount-margin-pricing-guard
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Monday 06:00 UTC, before the weekly pricing review
+  workflow_dispatch:
+jobs:
+  pricing-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate schema (fail closed on malformed exports)
+        run: python3 scripts/discount_guard.py validate price-book.json
+      - name: Fingerprint for change tracking
+        run: python3 scripts/discount_guard.py fingerprint price-book.json
+      - name: Pricing gate (masked report is safe to attach to a ticket)
+        env:
+          DISCOUNT_GUARD_SALT: ${{ secrets.DISCOUNT_GUARD_SALT }}
+        # NOTE: `check` exits 2 on PASS_WITH_WARNINGS (warnings or applied
+        # waivers), 3 on FAIL, 1 on input error — so as written this step
+        # fails the job on warnings too, not only on FAIL. If warnings
+        # should not block, capture the code and treat 2 as success, e.g.:
+        #   set +e; ... check ... > pricing-report.json; code=$?;
+        #   [ "$code" -eq 0 ] || [ "$code" -eq 2 ]
+        run: |
+          python3 scripts/discount_guard.py check --masked --json price-book.json \
+            > pricing-report.json
