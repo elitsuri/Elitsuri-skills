@@ -1,0 +1,525 @@
+{
+  "settings": {
+    "spa_name": "Lotus Demo Spa",
+    "tax_rate_bps": "1700",
+    "currency": "ILS",
+    "free_cancel_hours": "24",
+    "late_cancel_fee_cents": "5000",
+    "no_show_fee_cents": "7500"
+  },
+  "rooms": [
+    {
+      "name": "Lotus Room",
+      "room_type": "massage",
+      "capacity": 1
+    },
+    {
+      "name": "Orchid Room",
+      "room_type": "massage",
+      "capacity": 1
+    },
+    {
+      "name": "Glow Room",
+      "room_type": "facial",
+      "capacity": 1
+    },
+    {
+      "name": "Hammam Suite",
+      "room_type": "hammam",
+      "capacity": 4
+    },
+    {
+      "name": "Rain Shower Room",
+      "room_type": "wet",
+      "capacity": 1
+    },
+    {
+      "name": "Couples Sanctuary",
+      "room_type": "couples",
+      "capacity": 2
+    }
+  ],
+  "therapists": [
+    {
+      "name": "Maya Levi",
+      "specialties": [
+        "swedish",
+        "deep_tissue",
+        "hot_stone"
+      ],
+      "email": "maya@example.com",
+      "per_treatment_fee_cents": 9000,
+      "revenue_share_bps": 1000,
+      "availability": {
+        "monday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tuesday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wednesday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thursday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "friday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "saturday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sunday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "certifications": [
+        {
+          "name": "Licensed Massage Therapist",
+          "issued_on": "2020-01-15",
+          "expires_on": "2028-01-15"
+        }
+      ]
+    },
+    {
+      "name": "Noa Cohen",
+      "specialties": [
+        "prenatal",
+        "swedish",
+        "facial",
+        "aromatherapy"
+      ],
+      "email": "noa@example.com",
+      "per_treatment_fee_cents": 9500,
+      "revenue_share_bps": 1200,
+      "availability": {
+        "monday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tuesday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wednesday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thursday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "friday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "saturday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sunday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "certifications": [
+        {
+          "name": "Prenatal Massage Certification",
+          "issued_on": "2022-03-01",
+          "expires_on": "2028-03-01",
+          "cert_type": "prenatal"
+        },
+        {
+          "name": "Licensed Esthetician",
+          "issued_on": "2021-06-01",
+          "expires_on": "2028-06-01"
+        }
+      ]
+    },
+    {
+      "name": "Adam Rosen",
+      "specialties": [
+        "hammam",
+        "scrub",
+        "sports",
+        "couples"
+      ],
+      "email": "adam@example.com",
+      "per_treatment_fee_cents": 8500,
+      "revenue_share_bps": 800,
+      "availability": {
+        "monday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tuesday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wednesday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thursday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "friday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "saturday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sunday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "certifications": [
+        {
+          "name": "Hammam Ritual Practitioner",
+          "issued_on": "2021-01-10",
+          "expires_on": "2028-01-10"
+        }
+      ]
+    },
+    {
+      "name": "Sara Azulay",
+      "specialties": [
+        "couples",
+        "swedish",
+        "reflexology"
+      ],
+      "email": "sara@example.com",
+      "per_treatment_fee_cents": 8000,
+      "revenue_share_bps": 1000,
+      "availability": {
+        "monday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tuesday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wednesday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thursday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "friday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "saturday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sunday": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "Swedish Massage 60",
+      "duration_minutes": 60,
+      "buffer_minutes": 15,
+      "price_cents": 28000,
+      "required_specialty": "swedish",
+      "room_type": "massage"
+    },
+    {
+      "name": "Deep Tissue 75",
+      "duration_minutes": 75,
+      "buffer_minutes": 15,
+      "price_cents": 34000,
+      "required_specialty": "deep_tissue",
+      "room_type": "massage",
+      "is_deep_pressure": true
+    },
+    {
+      "name": "Prenatal Massage 60",
+      "duration_minutes": 60,
+      "buffer_minutes": 15,
+      "price_cents": 30000,
+      "required_specialty": "prenatal",
+      "required_certification": "prenatal",
+      "room_type": "massage",
+      "is_prenatal": true
+    },
+    {
+      "name": "Hammam Ritual 90",
+      "duration_minutes": 90,
+      "buffer_minutes": 30,
+      "price_cents": 42000,
+      "required_specialty": "hammam",
+      "room_type": "hammam",
+      "is_heat": true,
+      "credit_cost": 2
+    },
+    {
+      "name": "Couples Retreat 60",
+      "duration_minutes": 60,
+      "buffer_minutes": 15,
+      "price_cents": 52000,
+      "required_specialty": "couples",
+      "room_type": "couples",
+      "is_couples": true,
+      "credit_cost": 2
+    },
+    {
+      "name": "Signature Facial 50",
+      "duration_minutes": 50,
+      "buffer_minutes": 10,
+      "price_cents": 26000,
+      "required_specialty": "facial",
+      "room_type": "facial"
+    }
+  ],
+  "addons": [
+    {
+      "name": "Aromatherapy Upgrade",
+      "price_cents": 4000,
+      "duration_minutes": 0,
+      "allergen_tags": [
+        "lavender"
+      ]
+    },
+    {
+      "name": "Hot Towel Finish",
+      "price_cents": 2500,
+      "duration_minutes": 10
+    },
+    {
+      "name": "Scalp Massage 15",
+      "price_cents": 6000,
+      "duration_minutes": 15
+    }
+  ],
+  "package_plans": [
+    {
+      "name": "5-Treatment Pack",
+      "credits": 5,
+      "price_cents": 125000,
+      "valid_days": 180,
+      "freeze_allowance_days": 30
+    },
+    {
+      "name": "10-Treatment Pack",
+      "credits": 10,
+      "price_cents": 230000,
+      "valid_days": 365,
+      "freeze_allowance_days": 60
+    },
+    {
+      "name": "Intro 3-Pack",
+      "credits": 3,
+      "price_cents": 72000,
+      "valid_days": 90,
+      "freeze_allowance_days": 14,
+      "intro_only": true
+    }
+  ],
+  "clients": [
+    {
+      "name": "Dana Levi",
+      "email": "dana@example.com",
+      "phone": "050-1000001",
+      "consent_signed_on": "2026-01-05",
+      "consent_expires_on": "2028-12-31",
+      "emergency_name": "Tom Levi",
+      "emergency_phone": "050-1000099"
+    },
+    {
+      "name": "Yossi Bar",
+      "email": "yossi@example.com",
+      "phone": "050-1000002",
+      "health_flags": [
+        "hypertension"
+      ],
+      "allergies": [
+        "lavender"
+      ],
+      "consent_signed_on": "2026-01-06",
+      "consent_expires_on": "2028-12-31"
+    },
+    {
+      "name": "Rina Azulay",
+      "email": "rina@example.com",
+      "phone": "050-1000003",
+      "pregnant": true,
+      "consent_signed_on": "2026-01-07",
+      "consent_expires_on": "2028-12-31"
+    },
+    {
+      "name": "Omar Haddad",
+      "email": "omar@example.com",
+      "phone": "050-1000004",
+      "consent_signed_on": "2026-01-08",
+      "consent_expires_on": "2028-12-31"
+    }
+  ],
+  "products": [
+    {
+      "sku": "OIL-ARGAN-100",
+      "name": "Argan Body Oil 100ml",
+      "price_cents": 8900,
+      "stock": 24,
+      "low_stock_threshold": 6
+    },
+    {
+      "sku": "SCRUB-SEA-250",
+      "name": "Sea Salt Scrub 250g",
+      "price_cents": 7400,
+      "stock": 18,
+      "low_stock_threshold": 5
+    },
+    {
+      "sku": "CANDLE-SOY",
+      "name": "Soy Candle",
+      "price_cents": 5900,
+      "stock": 3,
+      "low_stock_threshold": 5
+    },
+    {
+      "sku": "TEA-HERBAL",
+      "name": "Herbal Tea Blend",
+      "price_cents": 4200,
+      "stock": 40,
+      "low_stock_threshold": 10
+    }
+  ],
+  "enrollments": [
+    {
+      "client": "Dana Levi",
+      "plan": "10-Treatment Pack"
+    },
+    {
+      "client": "Omar Haddad",
+      "plan": "Intro 3-Pack"
+    }
+  ],
+  "gift_cards": [
+    {
+      "code": "DEMO-GIFT-100",
+      "amount_cents": 10000,
+      "expires_on": "2028-12-31",
+      "recipient_name": "Demo Recipient"
+    }
+  ],
+  "appointments": [
+    {
+      "client": "Dana Levi",
+      "service": "Swedish Massage 60",
+      "room": "Lotus Room",
+      "therapist": "Maya Levi",
+      "days_ahead": 1,
+      "hour": 10,
+      "minute": 0,
+      "use_credit": true,
+      "addons": [
+        "Hot Towel Finish"
+      ]
+    },
+    {
+      "client": "Rina Azulay",
+      "service": "Prenatal Massage 60",
+      "room": "Orchid Room",
+      "therapist": "Noa Cohen",
+      "days_ahead": 1,
+      "hour": 12,
+      "minute": 0
+    },
+    {
+      "client": "Omar Haddad",
+      "service": "Hammam Ritual 90",
+      "room": "Hammam Suite",
+      "therapist": "Adam Rosen",
+      "days_ahead": 2,
+      "hour": 11,
+      "minute": 0
+    },
+    {
+      "client": "Dana Levi",
+      "partner": "Omar Haddad",
+      "service": "Couples Retreat 60",
+      "room": "Couples Sanctuary",
+      "therapist": "Adam Rosen",
+      "therapist2": "Sara Azulay",
+      "days_ahead": 3,
+      "hour": 17,
+      "minute": 0
+    }
+  ]
+}
