@@ -1,0 +1,122 @@
+{
+  "claims": [
+    {
+      "copay_agorot": 4000,
+      "id": 1,
+      "plan_id": 1,
+      "rate_agorot": 18000,
+      "reference": "DEMO-CLM-1",
+      "sessions_approved": 12,
+      "status": "submitted"
+    }
+  ],
+  "note": "Fictional demo data only, mirroring the built-in demo seed (physiodesk demo). Every person, phone number, license number and figure is invented. Amounts are integer agorot, gross (18% VAT included). Demo appointments are booked for today and the next working day at seed time.",
+  "packages": [
+    {
+      "id": 1,
+      "name": "10-session pack (demo)",
+      "patient_id": 3,
+      "price_agorot": 220000,
+      "total_sessions": 10
+    }
+  ],
+  "patients": [
+    {
+      "birth_year": 1985,
+      "contraindications": "Pacemaker - no electrotherapy",
+      "id": 1,
+      "insurer": "Demo HMO",
+      "name": "Demo Patient One",
+      "phone": "050-0000001",
+      "referring_doctor": "Demo Dr. A"
+    },
+    {
+      "birth_year": 1972,
+      "id": 2,
+      "insurer": "Demo HMO",
+      "name": "Demo Patient Two",
+      "phone": "050-0000002"
+    },
+    {
+      "birth_year": 1998,
+      "id": 3,
+      "insurer": "Demo Insurance Co",
+      "name": "Demo Patient Three",
+      "phone": "050-0000003"
+    },
+    {
+      "birth_year": 1960,
+      "id": 4,
+      "name": "Demo Patient Four",
+      "phone": "050-0000004"
+    }
+  ],
+  "plans": [
+    {
+      "diagnosis": "Rotator cuff tendinopathy (demo)",
+      "goal_pain": 2,
+      "goal_rom_deg": 170,
+      "id": 1,
+      "intake_pain": 8,
+      "intake_rom_deg": 90,
+      "patient_id": 1,
+      "prescribed_sessions": 12
+    },
+    {
+      "diagnosis": "Post-stroke gait training (demo)",
+      "goal_pain": 2,
+      "goal_rom_deg": 100,
+      "id": 2,
+      "intake_pain": 5,
+      "intake_rom_deg": 40,
+      "patient_id": 2,
+      "prescribed_sessions": 20
+    }
+  ],
+  "rooms": [
+    {
+      "equipment": "Plinth, ultrasound",
+      "id": 1,
+      "name": "Treatment Room 1"
+    },
+    {
+      "equipment": "Parallel bars, treadmill",
+      "id": 2,
+      "name": "Gym Hall"
+    }
+  ],
+  "therapists": [
+    {
+      "id": 1,
+      "license_no": "DEMO-1001",
+      "name": "Demo Therapist Alpha",
+      "specialties": "Orthopedic, sports rehabilitation"
+    },
+    {
+      "id": 2,
+      "license_no": "DEMO-1002",
+      "name": "Demo Therapist Beta",
+      "specialties": "Neurological rehabilitation, balance"
+    }
+  ],
+  "treatment_types": [
+    {
+      "duration_min": 60,
+      "id": 1,
+      "name": "Initial evaluation",
+      "price_agorot": 35000
+    },
+    {
+      "duration_min": 45,
+      "id": 2,
+      "name": "Physiotherapy session",
+      "price_agorot": 25000
+    },
+    {
+      "duration_min": 40,
+      "id": 3,
+      "name": "Hydrotherapy session",
+      "price_agorot": 28000
+    }
+  ]
+}
