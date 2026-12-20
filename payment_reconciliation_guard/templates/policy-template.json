@@ -1,0 +1,27 @@
+{
+  "fee_schedule": {
+    "USD": {
+      "capture_bps": 290,
+      "capture_fixed_cents": 30,
+      "refund_fee_return": "proportional",
+      "chargeback_fee_cents": 1500,
+      "chargeback_fee_return_on_won": "returned"
+    },
+    "EUR": {
+      "capture_bps": 150,
+      "capture_fixed_cents": 25,
+      "refund_fee_return": "proportional",
+      "chargeback_fee_cents": 1200,
+      "chargeback_fee_return_on_won": "returned"
+    }
+  },
+  "fee_tolerance_cents": 1,
+  "order_tolerance_cents": 0,
+  "settlement_lag_days": 7,
+  "auth_stale_days": 7,
+  "max_export_age_hours": 48,
+  "max_waiver_days": 90,
+  "allow_partial_captures": false,
+  "expected_environment": "prod",
+  "waivers": []
+}

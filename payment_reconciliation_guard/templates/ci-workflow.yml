@@ -1,0 +1,32 @@
+name: payment-reconciliation-guard
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # month-end close gate, 06:00 UTC on the 1st
+  workflow_dispatch:
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Export orders/payments/refunds/chargebacks/fees/payouts to
+      # reconciliation-export.json in a prior step (your processor/billing
+      # exporter; schema: docs/protocol.md). Pin "expected_environment":
+      # "prod" in reconciliation-policy.json so a relabeled export cannot
+      # downgrade severities. Exit 0 = PASS, 1 = findings (FAIL or
+      # warnings/waivers — fails the job here so a human reads them),
+      # 2 = input error.
+      - name: Audit reconciliation export
+        run: |
+          python3 scripts/payment_reconciliation_guard.py check \
+            reconciliation-export.json --policy reconciliation-policy.json \
+            --format md --masked | tee reconciliation-report.md
+          test "${PIPESTATUS[0]}" = "0"
+      - name: Upload masked report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reconciliation-report
+          path: reconciliation-report.md

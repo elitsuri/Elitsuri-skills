@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T12:00:00Z",
+  "environment": "prod",
+  "policy": {
+    "fee_schedule": {
+      "USD": {
+        "capture_bps": 290,
+        "capture_fixed_cents": 30,
+        "refund_fee_return": "proportional",
+        "chargeback_fee_cents": 1500
+      },
+      "EUR": {
+        "capture_bps": 150,
+        "capture_fixed_cents": 25,
+        "refund_fee_return": "proportional",
+        "chargeback_fee_cents": 1200
+      }
+    },
+    "fee_tolerance_cents": 1,
+    "order_tolerance_cents": 0,
+    "settlement_lag_days": 7,
+    "auth_stale_days": 7,
+    "max_export_age_hours": 48,
+    "max_waiver_days": 90,
+    "allow_partial_captures": false,
+    "expected_environment": "prod",
+    "waivers": []
+  },
+  "orders": [
+    {
+      "id": "ord-1001",
+      "total_cents": 9000,
+      "currency": "USD",
+      "status": "paid",
+      "created_at": "2026-12-14T12:00:00Z",
+      "customer_ref": "cust-1"
+    },
+    {
+      "id": "ord-1002",
+      "total_cents": 5000,
+      "currency": "USD",
+      "status": "partially_refunded",
+      "created_at": "2026-12-14T12:00:00Z",
+      "customer_ref": "cust-2"
+    },
+    {
+      "id": "ord-2001",
+      "total_cents": 2000,
+      "currency": "EUR",
+      "status": "fulfilled",
+      "created_at": "2026-12-14T12:00:00Z",
+      "customer_ref": null
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-1001",
+      "order_id": "ord-1001",
+      "processor_txn_id": "txn-1001",
+      "idempotency_key": "idem-1001",
+      "currency": "USD",
+      "authorized_cents": 10000,
+      "captured_cents": 10000,
+      "status": "captured",
+      "authorized_at": "2026-12-14T12:00:00Z",
+      "captured_at": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "pay-1002",
+      "order_id": "ord-1002",
+      "processor_txn_id": "txn-1002",
+      "idempotency_key": "idem-1002",
+      "currency": "USD",
+      "authorized_cents": 5000,
+      "captured_cents": 5000,
+      "status": "captured",
+      "authorized_at": "2026-12-14T12:00:00Z",
+      "captured_at": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "pay-2001",
+      "order_id": "ord-2001",
+      "processor_txn_id": "txn-2001",
+      "idempotency_key": null,
+      "currency": "EUR",
+      "authorized_cents": 2000,
+      "captured_cents": 2000,
+      "status": "captured",
+      "authorized_at": "2026-12-14T12:00:00Z",
+      "captured_at": "2026-12-14T12:00:00Z"
+    }
+  ],
+  "refunds": [
+    {
+      "id": "ref-1002",
+      "payment_id": "pay-1002",
+      "processor_txn_id": "rtxn-1002",
+      "idempotency_key": "ridem-1002",
+      "amount_cents": 1000,
+      "currency": "USD",
+      "status": "succeeded",
+      "created_at": "2026-12-16T12:00:00Z",
+      "completed_at": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "ref-bad",
+      "payment_id": "pay-1001",
+      "processor_txn_id": "rtxn-bad",
+      "idempotency_key": null,
+      "amount_cents": 11000,
+      "currency": "USD",
+      "status": "succeeded",
+      "created_at": "2026-12-17T12:00:00Z",
+      "completed_at": "2026-12-17T12:00:00Z"
+    }
+  ],
+  "chargebacks": [
+    {
+      "id": "cb-1",
+      "payment_id": "pay-1002",
+      "processor_dispute_id": "dp-1",
+      "amount_cents": 4500,
+      "currency": "USD",
+      "status": "open",
+      "opened_at": "2026-12-18T12:00:00Z",
+      "evidence_due_at": "2026-12-19T12:00:00Z",
+      "representment_amount_cents": null,
+      "fee_cents": 1500,
+      "resolved_at": null
+    }
+  ],
+  "fees": [
+    {
+      "id": "fee-1001",
+      "subject_kind": "capture",
+      "subject_id": "pay-1001",
+      "processor_txn_id": null,
+      "amount_cents": 999,
+      "currency": "USD",
+      "charged_at": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "fee-1002",
+      "subject_kind": "capture",
+      "subject_id": "pay-1002",
+      "processor_txn_id": null,
+      "amount_cents": 175,
+      "currency": "USD",
+      "charged_at": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "fee-1003",
+      "subject_kind": "refund",
+      "subject_id": "ref-1002",
+      "processor_txn_id": null,
+      "amount_cents": -35,
+      "currency": "USD",
+      "charged_at": "2026-12-16T12:00:00Z"
+    },
+    {
+      "id": "fee-2001",
+      "subject_kind": "capture",
+      "subject_id": "pay-2001",
+      "processor_txn_id": null,
+      "amount_cents": 55,
+      "currency": "EUR",
+      "charged_at": "2026-12-14T12:00:00Z"
+    }
+  ],
+  "payouts": [
+    {
+      "id": "po-usd-1",
+      "currency": "USD",
+      "status": "paid",
+      "created_at": "2026-12-19T12:00:00Z",
+      "paid_at": "2026-12-20T00:00:00Z",
+      "net_cents": 13000,
+      "carryforward_cents": 0,
+      "bank_deposit_cents": 13540,
+      "lines": [
+        {
+          "id": "line-1",
+          "kind": "capture",
+          "ref_id": "pay-1001",
+          "amount_cents": 10000
+        },
+        {
+          "id": "line-2",
+          "kind": "capture",
+          "ref_id": "pay-1002",
+          "amount_cents": 5000
+        },
+        {
+          "id": "line-3",
+          "kind": "refund",
+          "ref_id": "ref-1002",
+          "amount_cents": -1000
+        },
+        {
+          "id": "line-4",
+          "kind": "fee",
+          "ref_id": "fee-1001",
+          "amount_cents": -320
+        },
+        {
+          "id": "line-5",
+          "kind": "fee",
+          "ref_id": "fee-1002",
+          "amount_cents": -175
+        },
+        {
+          "id": "line-6",
+          "kind": "fee",
+          "ref_id": "fee-1003",
+          "amount_cents": 35
+        },
+        {
+          "id": "line-dup",
+          "kind": "capture",
+          "ref_id": "pay-1001",
+          "amount_cents": 10000
+        }
+      ]
+    },
+    {
+      "id": "po-eur-1",
+      "currency": "EUR",
+      "status": "paid",
+      "created_at": "2026-12-19T12:00:00Z",
+      "paid_at": "2026-12-20T00:00:00Z",
+      "net_cents": 1945,
+      "carryforward_cents": 0,
+      "bank_deposit_cents": 1945,
+      "lines": [
+        {
+          "id": "line-7",
+          "kind": "capture",
+          "ref_id": "pay-2001",
+          "amount_cents": 2000
+        },
+        {
+          "id": "line-8",
+          "kind": "fee",
+          "ref_id": "fee-2001",
+          "amount_cents": -55
+        }
+      ]
+    }
+  ]
+}
