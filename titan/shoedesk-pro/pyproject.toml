@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shoedesk-pro"
+version = "1.0.0"
+description = "Local-first shoe repair / cobbler shop management: customers with credit limits, repair intake tickets with claim numbers and per-item tags, a guarded received-to-pickup pipeline with QC rework loop, service catalog with price codes (resole, half-sole, heels, stitching, zippers, leather patch, stretching, cleaning, waterproofing, key cutting), rush surcharges, deposits, materials inventory with stock moves and low-stock alerts, retail shoe-care sales with returns, bench assignments and hourly/piece/commission payroll, gift cards and store credit with exactly-once ledger, damage/loss claims with liability caps, unclaimed-items storage fees and disposal policy, sequential VAT invoices, end-of-day reconciliation, reports, CSV import/export and validated JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["shoe-repair", "cobbler", "key-cutting", "local-first"]
+dependencies = []
+
+[project.scripts]
+shoedesk = "shoedesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

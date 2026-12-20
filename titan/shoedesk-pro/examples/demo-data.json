@@ -1,0 +1,401 @@
+{
+  "customers": [
+    {
+      "email": "emma@example.com",
+      "jobs": [
+        {
+          "advance_to": "in_progress",
+          "assign": {
+            "staff": "Marta Vidal",
+            "stage": "resole"
+          },
+          "deposit": true,
+          "items": [
+            {
+              "brand": "Generic",
+              "color": "brown",
+              "condition": "worn",
+              "condition_notes": "Soles thin at toe",
+              "kind": "pair",
+              "lines": [
+                {
+                  "service_code": "RESOLE-FULL"
+                },
+                {
+                  "service_code": "CLEAN-POLISH"
+                }
+              ],
+              "material": "leather",
+              "photo_note": "Intake photo on counter tablet",
+              "shoe_type": "boots",
+              "size_label": "39"
+            }
+          ],
+          "promised_in_days": 4
+        }
+      ],
+      "name": "Emma Wilson",
+      "phone": "555-0201",
+      "source": "referral"
+    },
+    {
+      "email": "liam@example.com",
+      "jobs": [
+        {
+          "advance_to": "assessed",
+          "deposit": true,
+          "items": [
+            {
+              "color": "black",
+              "condition": "good",
+              "kind": "pair",
+              "lines": [
+                {
+                  "service_code": "HEEL-PAIR"
+                }
+              ],
+              "material": "leather",
+              "shoe_type": "dress_shoes",
+              "size_label": "43"
+            }
+          ],
+          "promised_in_days": 2,
+          "rush_level": "express"
+        },
+        {
+          "advance_to": "received",
+          "items": [
+            {
+              "color": "brass",
+              "condition": "good",
+              "kind": "key",
+              "lines": [
+                {
+                  "quantity": 3,
+                  "service_code": "KEY-CUT"
+                }
+              ],
+              "material": "other",
+              "shoe_type": "key"
+            }
+          ],
+          "promised_in_days": 0
+        }
+      ],
+      "name": "Liam Carter",
+      "phone": "555-0202",
+      "source": "walk_in"
+    },
+    {
+      "email": "sofia@example.com",
+      "jobs": [
+        {
+          "advance_to": "quality_check",
+          "deposit": true,
+          "items": [
+            {
+              "acknowledged": true,
+              "color": "red",
+              "condition": "fragile",
+              "condition_notes": "Suede scuffed at heel",
+              "kind": "single",
+              "lines": [
+                {
+                  "service_code": "HEEL-SINGLE"
+                }
+              ],
+              "material": "suede",
+              "shoe_type": "heels",
+              "size_label": "38"
+            }
+          ],
+          "promised_in_days": 1
+        }
+      ],
+      "name": "Sofia Rossi",
+      "phone": "555-0203",
+      "source": "online"
+    },
+    {
+      "email": "noah@example.com",
+      "jobs": [
+        {
+          "advance_to": "ready",
+          "items": [
+            {
+              "color": "white",
+              "condition": "worn",
+              "kind": "pair",
+              "lines": [
+                {
+                  "service_code": "CLEAN-POLISH"
+                }
+              ],
+              "material": "synthetic",
+              "shoe_type": "sneakers",
+              "size_label": "44"
+            }
+          ],
+          "pay_in_full": true,
+          "promised_in_days": -14,
+          "ready_days_ago": 20
+        },
+        {
+          "advance_to": "picked_up",
+          "items": [
+            {
+              "color": "tan",
+              "condition": "worn",
+              "declared_value_cents": 18000,
+              "kind": "bag",
+              "lines": [
+                {
+                  "service_code": "BAG-STRAP"
+                }
+              ],
+              "material": "leather",
+              "shoe_type": "handbag"
+            }
+          ],
+          "pay_in_full": true,
+          "promised_in_days": -2
+        }
+      ],
+      "name": "Noah Kim",
+      "phone": "555-0204",
+      "source": "repeat"
+    }
+  ],
+  "expenses": [
+    {
+      "amount_cents": 95000,
+      "category": "rent",
+      "description": "Shop rent",
+      "spent_days_ago": 5,
+      "vendor": "Demo Properties"
+    },
+    {
+      "amount_cents": 21400,
+      "category": "materials",
+      "description": "Soles and heels restock",
+      "spent_days_ago": 2,
+      "vendor": "Demo Shoe Supply"
+    }
+  ],
+  "inventory": [
+    {
+      "category": "sole",
+      "cost_cents": 1400,
+      "name": "Leather sole pair 42",
+      "quantity": 24,
+      "reorder_level": 6,
+      "sku": "SOLE-LEATHER-42",
+      "unit": "pair"
+    },
+    {
+      "category": "heel",
+      "cost_cents": 350,
+      "name": "Rubber heel tips black",
+      "quantity": 60,
+      "reorder_level": 15,
+      "sku": "HEEL-RUBBER-BLK",
+      "unit": "pair"
+    },
+    {
+      "category": "lace",
+      "cost_cents": 180,
+      "name": "Waxed laces brown 90cm",
+      "quantity": 80,
+      "reorder_level": 20,
+      "retail_price_cents": 700,
+      "sku": "LACE-BROWN-90",
+      "unit": "pair"
+    },
+    {
+      "category": "polish",
+      "cost_cents": 300,
+      "name": "Shoe polish black tin",
+      "quantity": 45,
+      "reorder_level": 10,
+      "retail_price_cents": 950,
+      "sku": "POLISH-BLK",
+      "unit": "piece"
+    },
+    {
+      "category": "polish",
+      "cost_cents": 300,
+      "name": "Shoe polish brown tin",
+      "quantity": 8,
+      "reorder_level": 10,
+      "retail_price_cents": 950,
+      "sku": "POLISH-BRN",
+      "unit": "piece"
+    },
+    {
+      "category": "glue",
+      "cost_cents": 650,
+      "name": "Contact adhesive 250ml",
+      "quantity": 12,
+      "reorder_level": 4,
+      "sku": "GLUE-CONTACT",
+      "unit": "piece"
+    },
+    {
+      "category": "key_blank",
+      "cost_cents": 90,
+      "name": "Key blank Y1",
+      "quantity": 120,
+      "reorder_level": 30,
+      "sku": "KEY-BLANK-Y1",
+      "unit": "piece"
+    },
+    {
+      "category": "retail",
+      "cost_cents": 520,
+      "name": "Waterproof protector spray",
+      "quantity": 30,
+      "reorder_level": 8,
+      "retail_price_cents": 1400,
+      "sku": "PROTECTOR-SPRAY",
+      "unit": "piece"
+    }
+  ],
+  "services": [
+    {
+      "category": "resole",
+      "code": "RESOLE-FULL",
+      "name": "Full resole (leather)",
+      "price_cents": 8500,
+      "turnaround_days": 7,
+      "unit": "pair"
+    },
+    {
+      "category": "half_sole",
+      "code": "HALF-SOLE",
+      "name": "Half sole",
+      "price_cents": 5500,
+      "turnaround_days": 5,
+      "unit": "pair"
+    },
+    {
+      "category": "heel",
+      "code": "HEEL-PAIR",
+      "name": "Heel replacement (pair)",
+      "price_cents": 3200,
+      "turnaround_days": 3,
+      "unit": "pair"
+    },
+    {
+      "category": "heel",
+      "code": "HEEL-SINGLE",
+      "name": "Heel tip (single shoe)",
+      "price_cents": 1800,
+      "turnaround_days": 2,
+      "unit": "single"
+    },
+    {
+      "category": "stitching",
+      "code": "STITCH",
+      "name": "Stitching repair",
+      "price_cents": 2400,
+      "turnaround_days": 4,
+      "unit": "item"
+    },
+    {
+      "category": "zipper",
+      "code": "ZIP-BOOT",
+      "name": "Boot zipper replacement",
+      "price_cents": 4200,
+      "turnaround_days": 6,
+      "unit": "single"
+    },
+    {
+      "category": "leather_patch",
+      "code": "PATCH-LEATHER",
+      "name": "Leather patch",
+      "price_cents": 3800,
+      "turnaround_days": 5,
+      "unit": "item"
+    },
+    {
+      "category": "stretching",
+      "code": "STRETCH",
+      "name": "Shoe stretching",
+      "price_cents": 2000,
+      "turnaround_days": 2,
+      "unit": "pair"
+    },
+    {
+      "category": "cleaning",
+      "code": "CLEAN-POLISH",
+      "name": "Clean and polish",
+      "price_cents": 2500,
+      "turnaround_days": 2,
+      "unit": "pair"
+    },
+    {
+      "category": "waterproofing",
+      "code": "WATERPROOF",
+      "name": "Waterproofing treatment",
+      "price_cents": 2200,
+      "turnaround_days": 2,
+      "unit": "pair"
+    },
+    {
+      "category": "key_cutting",
+      "code": "KEY-CUT",
+      "name": "Key cutting (standard)",
+      "price_cents": 900,
+      "turnaround_days": 0,
+      "unit": "key"
+    },
+    {
+      "category": "leather_patch",
+      "code": "BAG-STRAP",
+      "name": "Handbag strap repair",
+      "price_cents": 4600,
+      "turnaround_days": 6,
+      "unit": "item"
+    }
+  ],
+  "settings": {
+    "business_name": "Demo Shoe Repair",
+    "currency": "USD",
+    "deposit_percent": "50",
+    "vat_bps": "0"
+  },
+  "staff": [
+    {
+      "commission_bps": 200,
+      "email": "marta@example.com",
+      "hourly_rate_cents": 3200,
+      "name": "Marta Vidal",
+      "phone": "555-0111",
+      "piece_rate_bps": 3000,
+      "role": "master_cobbler"
+    },
+    {
+      "email": "jonas@example.com",
+      "hourly_rate_cents": 2600,
+      "name": "Jonas Weber",
+      "phone": "555-0112",
+      "piece_rate_bps": 2500,
+      "role": "cobbler"
+    },
+    {
+      "commission_bps": 300,
+      "email": "priya@example.com",
+      "hourly_rate_cents": 2000,
+      "name": "Priya Nair",
+      "phone": "555-0113",
+      "role": "counter"
+    },
+    {
+      "email": "tom@example.com",
+      "hourly_rate_cents": 2200,
+      "name": "Tom Okafor",
+      "phone": "555-0114",
+      "role": "key_cutter"
+    }
+  ]
+}
