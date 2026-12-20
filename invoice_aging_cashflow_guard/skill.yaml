@@ -1,0 +1,5 @@
+name: invoice-aging-cashflow-guard
+title: Invoice Aging & Cashflow Guard
+description: Audit an accounts-receivable JSON export offline — who owes what per currency, exact aging buckets with honest denominators, status-vs-payments cross-checks, FIFO allocation of unallocated payments, customer concentration (top-1/top-3/HHI), honest DSO only from supplied period credit sales, a weekly cashflow forecast from promises/due dates and user-supplied collection rates (never invented), broken-promise detection, a ranked chase plan with disputed invoices frozen, stale-export and policy-weakening gates, audited expiring waivers, and a masked shareable report. Integer cents only, currencies never mixed, read-only, no API keys, no network, never sends reminders.
+category: "Work and knowledge"
+include_in_prompt: true

@@ -1,0 +1,25 @@
+# Gate a receivables export in CI/cron. Exit 0 PASS, 2 warnings/waivers,
+# 3 FAIL, 1 input error. Adjust the export path; the tool never writes files.
+name: invoice-aging-cashflow-guard
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Monday 06:00 UTC, before the weekly chase review
+  workflow_dispatch:
+jobs:
+  receivables-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate schema (fail closed on malformed exports)
+        run: python3 scripts/invoice_guard.py validate receivables.json
+      - name: Fingerprint for change tracking
+        run: python3 scripts/invoice_guard.py fingerprint receivables.json
+      - name: Receivables gate (masked report is safe to attach to a ticket)
+        env:
+          INVOICE_GUARD_SALT: ${{ secrets.INVOICE_GUARD_SALT }}
+        run: |
+          python3 scripts/invoice_guard.py check --masked --json receivables.json \
+            > receivables-report.json

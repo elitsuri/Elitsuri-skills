@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-20",
+  "exported_at": "2026-12-19",
+  "invoices": [
+    {
+      "id": "inv-1001",
+      "customer_id": "cust-001",
+      "currency": "USD",
+      "amount_cents": 100000,
+      "issue_date": "2026-12-01",
+      "due_date": "2026-12-31",
+      "status": "open",
+      "promises": [
+        {
+          "id": "prom-1",
+          "date": "2026-12-24",
+          "amount_cents": 100000
+        }
+      ]
+    },
+    {
+      "id": "inv-1002",
+      "customer_id": "cust-002",
+      "currency": "USD",
+      "amount_cents": 120000,
+      "issue_date": "2026-12-01",
+      "terms_days": 30,
+      "status": "partially_paid"
+    },
+    {
+      "id": "inv-1003",
+      "customer_id": "cust-003",
+      "currency": "USD",
+      "amount_cents": 100000,
+      "issue_date": "2026-12-05",
+      "due_date": "2027-01-04",
+      "status": "open"
+    },
+    {
+      "id": "inv-1004",
+      "customer_id": "cust-004",
+      "currency": "USD",
+      "amount_cents": 100000,
+      "issue_date": "2026-12-10",
+      "due_date": "2027-01-09",
+      "status": "open"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-1",
+      "customer_id": "cust-002",
+      "currency": "USD",
+      "amount_cents": 20000,
+      "date": "2026-12-15",
+      "invoice_id": "inv-1002"
+    }
+  ],
+  "credit_notes": [],
+  "waivers": [],
+  "period_sales": [
+    {
+      "currency": "USD",
+      "period_credit_sales_cents": 1200000,
+      "period_days": 30
+    }
+  ],
+  "policy": {
+    "concentration_top1_max_bps": 5000,
+    "forecast_weeks": 8,
+    "max_export_age_days": 7,
+    "collection_rates_bps": {
+      "d1_30": 8000,
+      "d31_60": 6000,
+      "d61_90": 4000,
+      "d91_180": 2000,
+      "d181_plus": 1000
+    }
+  }
+}
