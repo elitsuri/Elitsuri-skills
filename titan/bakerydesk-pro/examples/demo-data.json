@@ -1,0 +1,395 @@
+{
+  "format": "bakerydesk-pro-snapshot",
+  "tables": {
+    "cake_orders": [
+      {
+        "cancellation_fee_cents": 0,
+        "cancelled_at": null,
+        "created_at": "2026-12-20T06:33:13",
+        "customer_id": 2,
+        "delivery_address": "",
+        "deposit_percent": 50,
+        "deposit_required_cents": 11000,
+        "discount_cents": 0,
+        "discount_percent": 0,
+        "extras_cents": 0,
+        "flavor": "chocolate",
+        "fulfillment": "pickup",
+        "gross_cents": 22000,
+        "id": 1,
+        "inscription": "Happy birthday",
+        "net_cents": 18644,
+        "notes": "",
+        "pickup_at": "2026-12-24T10:00:00",
+        "product_id": 3,
+        "qty": 1,
+        "size": "large",
+        "status": "inquiry",
+        "subtotal_cents": 22000,
+        "title": "Chocolate celebration cake",
+        "unit_price_cents": 22000,
+        "updated_at": "2026-12-20T06:33:13",
+        "vat_cents": 3356
+      }
+    ],
+    "customers": [
+      {
+        "active": 1,
+        "address": "",
+        "created_at": "2026-12-20T06:33:13",
+        "credit_limit_cents": 0,
+        "discount_percent": 20,
+        "email": "cafe@example.com",
+        "id": 1,
+        "kind": "wholesale",
+        "name": "Demo Cafe",
+        "notes": "",
+        "phone": "050-0000001",
+        "tier": "gold"
+      },
+      {
+        "active": 1,
+        "address": "",
+        "created_at": "2026-12-20T06:33:13",
+        "credit_limit_cents": 0,
+        "discount_percent": 0,
+        "email": "",
+        "id": 2,
+        "kind": "retail",
+        "name": "Demo Customer",
+        "notes": "",
+        "phone": "050-0000002",
+        "tier": ""
+      }
+    ],
+    "finished_batches": [],
+    "ingredients": [
+      {
+        "active": 1,
+        "cost_per_unit_cents": 450,
+        "expiry_date": "2027-02-18",
+        "id": 1,
+        "low_stock_milli": 25000,
+        "name": "Bread flour",
+        "stock_milli": 120000,
+        "supplier": "Demo Mill",
+        "unit": "kg"
+      },
+      {
+        "active": 1,
+        "cost_per_unit_cents": 1800,
+        "expiry_date": "2026-12-25",
+        "id": 2,
+        "low_stock_milli": 1000,
+        "name": "Fresh yeast",
+        "stock_milli": 4000,
+        "supplier": "Demo Mill",
+        "unit": "kg"
+      },
+      {
+        "active": 1,
+        "cost_per_unit_cents": 4200,
+        "expiry_date": "2027-01-10",
+        "id": 3,
+        "low_stock_milli": 5000,
+        "name": "Butter",
+        "stock_milli": 18000,
+        "supplier": "Demo Dairy",
+        "unit": "kg"
+      },
+      {
+        "active": 1,
+        "cost_per_unit_cents": 380,
+        "expiry_date": null,
+        "id": 4,
+        "low_stock_milli": 8000,
+        "name": "Sugar",
+        "stock_milli": 30000,
+        "supplier": "Demo Mill",
+        "unit": "kg"
+      },
+      {
+        "active": 1,
+        "cost_per_unit_cents": 90,
+        "expiry_date": "2027-01-01",
+        "id": 5,
+        "low_stock_milli": 60000,
+        "name": "Eggs",
+        "stock_milli": 360000,
+        "supplier": "Demo Farm",
+        "unit": "pcs"
+      },
+      {
+        "active": 1,
+        "cost_per_unit_cents": 6500,
+        "expiry_date": null,
+        "id": 6,
+        "low_stock_milli": 2000,
+        "name": "Dark chocolate",
+        "stock_milli": 6000,
+        "supplier": "Demo Imports",
+        "unit": "kg"
+      }
+    ],
+    "invoice_allocations": [],
+    "invoice_lines": [],
+    "invoices": [],
+    "payments": [],
+    "production_orders": [
+      {
+        "batches": 2,
+        "completed_at": null,
+        "created_at": "2026-12-20T06:33:13",
+        "end_at": "2026-12-21T06:00:00",
+        "id": 1,
+        "notes": "",
+        "produced_qty": null,
+        "product_id": 1,
+        "qty_planned": 20,
+        "start_at": "2026-12-21T04:00:00",
+        "station_id": 1,
+        "status": "planned"
+      },
+      {
+        "batches": 1,
+        "completed_at": null,
+        "created_at": "2026-12-20T06:33:13",
+        "end_at": "2026-12-21T07:00:00",
+        "id": 2,
+        "notes": "",
+        "produced_qty": null,
+        "product_id": 2,
+        "qty_planned": 24,
+        "start_at": "2026-12-21T05:00:00",
+        "station_id": 2,
+        "status": "planned"
+      }
+    ],
+    "products": [
+      {
+        "active": 1,
+        "allergens": "gluten",
+        "category": "bread",
+        "description": "",
+        "id": 1,
+        "name": "Sourdough loaf",
+        "sale_price_cents": 2400,
+        "shelf_life_hours": 48,
+        "yield_qty": 10
+      },
+      {
+        "active": 1,
+        "allergens": "gluten, milk, egg",
+        "category": "croissant",
+        "description": "",
+        "id": 2,
+        "name": "Butter croissant",
+        "sale_price_cents": 1400,
+        "shelf_life_hours": 24,
+        "yield_qty": 24
+      },
+      {
+        "active": 1,
+        "allergens": "gluten, milk, egg",
+        "category": "cake",
+        "description": "",
+        "id": 3,
+        "name": "Chocolate celebration cake",
+        "sale_price_cents": 22000,
+        "shelf_life_hours": 72,
+        "yield_qty": 1
+      }
+    ],
+    "recipe_lines": [
+      {
+        "id": 1,
+        "ingredient_id": 1,
+        "product_id": 1,
+        "qty_per_batch_milli": 5000
+      },
+      {
+        "id": 2,
+        "ingredient_id": 2,
+        "product_id": 1,
+        "qty_per_batch_milli": 100
+      },
+      {
+        "id": 3,
+        "ingredient_id": 1,
+        "product_id": 2,
+        "qty_per_batch_milli": 2400
+      },
+      {
+        "id": 4,
+        "ingredient_id": 3,
+        "product_id": 2,
+        "qty_per_batch_milli": 1200
+      },
+      {
+        "id": 5,
+        "ingredient_id": 4,
+        "product_id": 2,
+        "qty_per_batch_milli": 300
+      },
+      {
+        "id": 6,
+        "ingredient_id": 5,
+        "product_id": 2,
+        "qty_per_batch_milli": 6000
+      },
+      {
+        "id": 7,
+        "ingredient_id": 1,
+        "product_id": 3,
+        "qty_per_batch_milli": 400
+      },
+      {
+        "id": 8,
+        "ingredient_id": 3,
+        "product_id": 3,
+        "qty_per_batch_milli": 300
+      },
+      {
+        "id": 9,
+        "ingredient_id": 4,
+        "product_id": 3,
+        "qty_per_batch_milli": 350
+      },
+      {
+        "id": 10,
+        "ingredient_id": 5,
+        "product_id": 3,
+        "qty_per_batch_milli": 5000
+      },
+      {
+        "id": 11,
+        "ingredient_id": 6,
+        "product_id": 3,
+        "qty_per_batch_milli": 250
+      }
+    ],
+    "sale_allocations": [],
+    "sale_lines": [],
+    "sales": [],
+    "settings": [
+      {
+        "key": "business_name",
+        "value": "Demo Bakery"
+      }
+    ],
+    "shifts": [
+      {
+        "cost_cents": 52000,
+        "end_at": "2026-12-21T11:30:00",
+        "hourly_rate_cents": 6500,
+        "id": 1,
+        "notes": "",
+        "role": "head_baker",
+        "staff_id": 1,
+        "start_at": "2026-12-21T03:30:00",
+        "station_id": 1,
+        "status": "assigned"
+      }
+    ],
+    "staff": [
+      {
+        "active": 1,
+        "email": "",
+        "hourly_rate_cents": 6500,
+        "id": 1,
+        "name": "Demo Baker",
+        "notes": "",
+        "phone": "",
+        "role": "head_baker"
+      }
+    ],
+    "stations": [
+      {
+        "active": 1,
+        "capacity_qty": 60,
+        "id": 1,
+        "kind": "oven",
+        "name": "Deck oven",
+        "notes": ""
+      },
+      {
+        "active": 1,
+        "capacity_qty": 40,
+        "id": 2,
+        "kind": "bench",
+        "name": "Pastry bench",
+        "notes": ""
+      }
+    ],
+    "stock_movements": [
+      {
+        "balance_after_milli": 120000,
+        "created_at": "2026-12-20T06:33:13",
+        "delta_milli": 120000,
+        "id": 1,
+        "ingredient_id": 1,
+        "kind": "receipt",
+        "reason": "opening stock",
+        "ref_id": null,
+        "ref_type": ""
+      },
+      {
+        "balance_after_milli": 4000,
+        "created_at": "2026-12-20T06:33:13",
+        "delta_milli": 4000,
+        "id": 2,
+        "ingredient_id": 2,
+        "kind": "receipt",
+        "reason": "opening stock",
+        "ref_id": null,
+        "ref_type": ""
+      },
+      {
+        "balance_after_milli": 18000,
+        "created_at": "2026-12-20T06:33:13",
+        "delta_milli": 18000,
+        "id": 3,
+        "ingredient_id": 3,
+        "kind": "receipt",
+        "reason": "opening stock",
+        "ref_id": null,
+        "ref_type": ""
+      },
+      {
+        "balance_after_milli": 30000,
+        "created_at": "2026-12-20T06:33:13",
+        "delta_milli": 30000,
+        "id": 4,
+        "ingredient_id": 4,
+        "kind": "receipt",
+        "reason": "opening stock",
+        "ref_id": null,
+        "ref_type": ""
+      },
+      {
+        "balance_after_milli": 360000,
+        "created_at": "2026-12-20T06:33:13",
+        "delta_milli": 360000,
+        "id": 5,
+        "ingredient_id": 5,
+        "kind": "receipt",
+        "reason": "opening stock",
+        "ref_id": null,
+        "ref_type": ""
+      },
+      {
+        "balance_after_milli": 6000,
+        "created_at": "2026-12-20T06:33:13",
+        "delta_milli": 6000,
+        "id": 6,
+        "ingredient_id": 6,
+        "kind": "receipt",
+        "reason": "opening stock",
+        "ref_id": null,
+        "ref_type": ""
+      }
+    ],
+    "waste_records": []
+  },
+  "version": 1
+}

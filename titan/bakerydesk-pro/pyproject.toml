@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bakerydesk-pro"
+version = "1.0.0"
+description = "Local-first bakery and pastry-shop management: ingredients with audited stock and expiry alerts, recipes with food-cost and margin, production planning with ingredient reservation and oven/station capacity checks, finished-goods FEFO stock and waste tracking, retail and wholesale customers with discount tiers, custom cake orders with deposit gate and cancellation fees, daily POS-lite sales and wholesale invoices with exact 18% VAT, staff shifts, owner reports, CSV and JSON snapshot backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["bakery", "pastry", "production", "recipes", "food-cost", "inventory", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+bakerydesk = "bakerydesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
