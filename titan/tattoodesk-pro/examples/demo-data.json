@@ -1,0 +1,38 @@
+{
+  "settings": {"business_name": "Ink & Anchor Studio (Demo)", "currency": "USD", "vat_bps": "0"},
+  "products": [
+    {"sku": "INK-BLK-30", "name": "Black Ink 30ml", "category": "ink", "price_cents": 1800, "cost_cents": 900, "stock_qty": 12, "low_stock_threshold": 3},
+    {"sku": "NDL-RL7-50", "name": "Round Liner Needles 7 (50)", "category": "needle", "price_cents": 2500, "cost_cents": 1200, "stock_qty": 8, "low_stock_threshold": 2, "sterilized": true},
+    {"sku": "JWL-TI-16G", "name": "Titanium Labret 16G", "category": "jewelry", "material": "titanium", "gauge": "16G", "sterilized": true, "price_cents": 4500, "cost_cents": 1800, "stock_qty": 20, "low_stock_threshold": 5},
+    {"sku": "AFT-BALM", "name": "Aftercare Balm", "category": "aftercare", "price_cents": 1500, "cost_cents": 600, "stock_qty": 30, "low_stock_threshold": 6}
+  ],
+  "stations": [
+    {"name": "Station 1", "station_type": "tattoo", "autoclave_id": "AUTO-1"},
+    {"name": "Station 2", "station_type": "tattoo", "autoclave_id": "AUTO-1"},
+    {"name": "Piercing Room", "station_type": "piercing", "autoclave_id": "AUTO-1"},
+    {"name": "Consult Corner", "station_type": "consultation", "sterilization_required": false}
+  ],
+  "artists": [
+    {"name": "Maya Ink", "role": "both", "specialties": "traditional,blackwork,fine-line", "piercing_types": "ear-lobe,helix,nostril,septum", "hourly_rate_cents": 12000, "commission_bps": 5000, "license_expires_on_days": 300, "bloodborne_expires_on_days": 300, "first_aid_expires_on_days": 300, "portfolio_tags": "bold lines, floral"},
+    {"name": "Leo Shade", "role": "artist", "specialties": "realism,geometric,dotwork", "hourly_rate_cents": 15000, "commission_bps": 5500, "license_expires_on_days": 300, "bloodborne_expires_on_days": 300, "first_aid_expires_on_days": 300},
+    {"name": "Nora Pierce", "role": "piercer", "piercing_types": "ear-lobe,helix,tragus,conch,nostril,septum,navel", "hourly_rate_cents": 8000, "commission_bps": 4000, "license_expires_on_days": 300, "bloodborne_expires_on_days": 300, "first_aid_expires_on_days": 300}
+  ],
+  "services": [
+    {"name": "Custom Tattoo (hourly)", "kind": "tattoo_hourly", "duration_minutes": 120, "hourly_rate_cents": 12000, "min_charge_cents": 8000},
+    {"name": "Flash Tattoo", "kind": "tattoo_flat", "duration_minutes": 60, "price_cents": 10000},
+    {"name": "Ear Lobe Piercing", "kind": "piercing", "piercing_type": "ear-lobe", "duration_minutes": 30, "price_cents": 5000, "jewelry_sku": "JWL-TI-16G"},
+    {"name": "Design Consultation", "kind": "consultation", "duration_minutes": 30, "price_cents": 0, "deposit_required": false, "requires_consent": false},
+    {"name": "Touch-Up", "kind": "touchup", "duration_minutes": 45, "price_cents": 6000},
+    {"name": "Cover-Up (hourly)", "kind": "coverup", "duration_minutes": 180, "hourly_rate_cents": 14000, "min_charge_cents": 15000}
+  ],
+  "clients": [
+    {"name": "Alex Demo", "email": "alex@example.com", "age_years": 29, "id_verified": true, "consent_signed_days_ago": 0},
+    {"name": "Sam Sample", "email": "sam@example.com", "age_years": 34, "id_verified": true, "consent_signed_days_ago": 0, "allergies": "nickel", "medical_flags": "nickel-allergy"},
+    {"name": "Jamie Example", "email": "jamie@example.com", "age_years": 22, "id_verified": true, "consent_signed_days_ago": 0}
+  ],
+  "appointments": [
+    {"client": "Alex Demo", "artist": "Maya Ink", "service": "Custom Tattoo (hourly)", "station": "Station 1", "days_ahead": 1, "hour": 10, "pay_deposit": true, "design_approved": true},
+    {"client": "Sam Sample", "artist": "Nora Pierce", "service": "Ear Lobe Piercing", "station": "Piercing Room", "days_ahead": 1, "hour": 12, "pay_deposit": true},
+    {"client": "Jamie Example", "artist": "Leo Shade", "service": "Design Consultation", "station": "Consult Corner", "days_ahead": 2, "hour": 11}
+  ]
+}

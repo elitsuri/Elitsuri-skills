@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tattoodesk-pro"
+version = "1.0.0"
+description = "Local-first tattoo and piercing studio management: clients with 18+ enforcement, medical flags and consent expiry, artists/piercers with certification expiry, stations with sterilization and spore-test blocking, conflict-safe scheduling with deposits and design approval, needle-lot traceability, healing follow-ups, inventory, quotes, VAT invoices, gift cards, commission payroll and reports, CSV import/export and JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["tattoo", "piercing", "studio", "appointments", "deposits", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+tattoodesk = "tattoodesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
