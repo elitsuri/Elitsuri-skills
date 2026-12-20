@@ -1,0 +1,22 @@
+# Example CI gate: fail the build unless the header export passes clean.
+# Adjust the export step to however your stack dumps response headers
+# into the normalized JSON schema (docs/protocol.md).
+name: security-headers-gate
+on: [push, pull_request]
+jobs:
+  headers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export response headers
+        run: ./scripts/export-headers.sh > headers-export.json
+      - name: Gate on security headers
+        run: >
+          python3 http_security_headers_csp_guard/scripts/http_security_headers_csp_guard.py
+          check headers-export.json --policy headers-policy.json --json
+      - name: Shareable masked report (artifact)
+        if: always()
+        run: >
+          python3 http_security_headers_csp_guard/scripts/http_security_headers_csp_guard.py
+          check headers-export.json --policy headers-policy.json
+          --json --masked > headers-report-masked.json || true

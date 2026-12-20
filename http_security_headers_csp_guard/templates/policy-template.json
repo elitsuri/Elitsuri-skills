@@ -1,0 +1,30 @@
+{
+  "expected_environment": "production",
+  "max_export_age_hours": 72,
+  "hsts_min_max_age": 31536000,
+  "hsts_require_include_subdomains": true,
+  "require_csp_sensitivities": [
+    "public",
+    "authenticated",
+    "admin"
+  ],
+  "require_frame_protection_sensitivities": [
+    "authenticated",
+    "admin"
+  ],
+  "referrer_policy_required_sensitivities": [
+    "authenticated",
+    "admin"
+  ],
+  "coop_required_sensitivities": [
+    "authenticated",
+    "admin"
+  ],
+  "coep_required_sensitivities": [],
+  "sensitive_cache_mode": "no-store",
+  "session_cookie_max_age_days": 30,
+  "max_waiver_days": 90,
+  "permissions_policy_required": false,
+  "allow_unsafe_inline_style": false,
+  "waivers": []
+}

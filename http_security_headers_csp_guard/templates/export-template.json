@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T12:00:00Z",
+  "environment": "production",
+  "policy": {
+    "expected_environment": "production",
+    "max_export_age_hours": 72,
+    "hsts_min_max_age": 31536000,
+    "hsts_require_include_subdomains": true,
+    "require_csp_sensitivities": [
+      "public",
+      "authenticated",
+      "admin"
+    ],
+    "require_frame_protection_sensitivities": [
+      "authenticated",
+      "admin"
+    ],
+    "referrer_policy_required_sensitivities": [
+      "authenticated",
+      "admin"
+    ],
+    "coop_required_sensitivities": [
+      "authenticated",
+      "admin"
+    ],
+    "coep_required_sensitivities": [],
+    "sensitive_cache_mode": "no-store",
+    "session_cookie_max_age_days": 30,
+    "max_waiver_days": 90,
+    "permissions_policy_required": false,
+    "allow_unsafe_inline_style": false,
+    "waivers": []
+  },
+  "sites": [
+    {
+      "id": "app-authenticated",
+      "origin": "https://app.example.com",
+      "sensitivity": "authenticated",
+      "headers": {
+        "Content-Type": [
+          "text/html; charset=utf-8"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'self'; script-src 'nonce-xQ41HT7AUEIr88+c72WDGe3k' 'strict-dynamic'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "DENY"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Referrer-Policy": [
+          "strict-origin-when-cross-origin"
+        ],
+        "Permissions-Policy": [
+          "camera=(), microphone=(), geolocation=(), payment=(self), usb=(), serial=(), bluetooth=(), display-capture=(), clipboard-read=(self), clipboard-write=(self), fullscreen=(self), autoplay=(self)"
+        ],
+        "Cross-Origin-Opener-Policy": [
+          "same-origin"
+        ],
+        "Cross-Origin-Embedder-Policy": [
+          "require-corp"
+        ],
+        "Cross-Origin-Resource-Policy": [
+          "same-origin"
+        ],
+        "Cache-Control": [
+          "no-store"
+        ]
+      },
+      "cookies": [
+        {
+          "name": "__Host-session",
+          "secure": true,
+          "http_only": true,
+          "same_site": "Strict",
+          "domain": null,
+          "path": "/",
+          "max_age_seconds": 86400,
+          "partitioned": false,
+          "session_cookie": true
+        }
+      ]
+    },
+    {
+      "id": "www-public",
+      "origin": "https://www.example.com",
+      "sensitivity": "public",
+      "headers": {
+        "Content-Type": [
+          "text/html; charset=utf-8"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'self'; script-src 'nonce-xQ41HT7AUEIr88+c72WDGe3k' 'strict-dynamic'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Referrer-Policy": [
+          "strict-origin-when-cross-origin"
+        ],
+        "Permissions-Policy": [
+          "camera=(), microphone=(), geolocation=(), payment=(self), usb=(), serial=(), bluetooth=(), display-capture=(), clipboard-read=(self), clipboard-write=(self), fullscreen=(self), autoplay=(self)"
+        ],
+        "Cross-Origin-Opener-Policy": [
+          "same-origin"
+        ],
+        "Cross-Origin-Embedder-Policy": [
+          "require-corp"
+        ],
+        "Cross-Origin-Resource-Policy": [
+          "same-origin"
+        ],
+        "Cache-Control": [
+          "public, max-age=3600"
+        ]
+      },
+      "cookies": []
+    }
+  ]
+}

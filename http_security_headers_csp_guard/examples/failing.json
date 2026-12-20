@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T12:00:00Z",
+  "environment": "production",
+  "policy": {
+    "expected_environment": "production",
+    "waivers": []
+  },
+  "sites": [
+    {
+      "id": "admin-panel",
+      "origin": "https://admin.example.com",
+      "sensitivity": "admin",
+      "headers": {
+        "Content-Type": [
+          "text/html; charset=utf-8"
+        ],
+        "Content-Security-Policy": [
+          "default-src * 'unsafe-inline' 'unsafe-eval' data: http:; frame-ancestors *"
+        ],
+        "X-Powered-By": [
+          "ExampleFramework/4.2.1"
+        ],
+        "Server": [
+          "ExampleServer/2.4.58"
+        ],
+        "Cache-Control": [
+          "public, max-age=3600"
+        ],
+        "Referrer-Policy": [
+          "unsafe-url"
+        ],
+        "Permissions-Policy": [
+          "camera=*, geolocation=(self \"https://tracker.example.net\")"
+        ],
+        "Access-Control-Allow-Origin": [
+          "*"
+        ],
+        "Access-Control-Allow-Credentials": [
+          "true"
+        ]
+      },
+      "cookies": [
+        {
+          "name": "session_id",
+          "secure": false,
+          "http_only": false,
+          "same_site": "None",
+          "domain": "example.com",
+          "path": "/",
+          "max_age_seconds": 7776000,
+          "partitioned": false,
+          "session_cookie": true
+        }
+      ]
+    },
+    {
+      "id": "legacy-api",
+      "origin": "http://api.example.com",
+      "sensitivity": "api",
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=300; preload"
+        ],
+        "X-Frame-Options": [
+          "ALLOW-FROM https://partner.example.com"
+        ]
+      },
+      "cookies": []
+    }
+  ]
+}
