@@ -1,0 +1,5 @@
+name: oauth-oidc-config-guard
+title: OAuth2 / OIDC Configuration Guard
+description: Audit an OAuth2/OIDC client and authorization-server configuration export offline before it ships — redirect/post-logout URI and web-origin safety (wildcards, http, fragments, userinfo, backslashes, loopback-in-production, private IPs, custom schemes, duplicates, cross-client sharing), grant and response-type rules (implicit and password grants, client_credentials misuse, hybrid front-channel tokens), PKCE enforcement (public clients, plain method, server S256 support), client authentication and secret age/entropy, refresh-token rotation and reuse detection, access/refresh/ID-token and authorization-code lifetimes, broad and unknown scopes, third-party consent, wildcard audiences, issuer/TLS and signing-algorithm checks (none, symmetric HS with multiple/public clients), policy hard floors the export cannot weaken, audited expiring waivers, and a masked shareable report. Metadata only — secret values are rejected — read-only, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true

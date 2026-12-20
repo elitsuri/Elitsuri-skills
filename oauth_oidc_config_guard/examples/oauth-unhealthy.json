@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-20",
+  "environment": "production",
+  "authorization_server": {
+    "issuer": "http://auth.example.com",
+    "id_token_signing_algorithms": [
+      "HS256",
+      "none"
+    ],
+    "supported_grant_types": [
+      "authorization_code",
+      "implicit",
+      "password"
+    ],
+    "pkce_methods_supported": [
+      "plain"
+    ],
+    "tls_required": false
+  },
+  "clients": [
+    {
+      "id": "legacy-spa",
+      "client_type": "public",
+      "application_type": "spa",
+      "grant_types": [
+        "implicit",
+        "authorization_code",
+        "refresh_token"
+      ],
+      "response_types": [
+        "token",
+        "code"
+      ],
+      "redirect_uris": [
+        "https://*.example.com/callback",
+        "http://app.example.com/callback#frag"
+      ],
+      "web_origins": [
+        "*"
+      ],
+      "scopes": [
+        "openid",
+        "email",
+        "offline_access",
+        "admin"
+      ],
+      "token_endpoint_auth_method": "client_secret_post",
+      "pkce_required": false,
+      "pkce_methods": [
+        "plain"
+      ],
+      "first_party": false,
+      "require_consent": false,
+      "access_token_lifetime_seconds": 86400,
+      "refresh_token_lifetime_seconds": 31536000,
+      "refresh_token_rotation": false,
+      "refresh_token_reuse_detection": false,
+      "id_token_lifetime_seconds": 86400,
+      "authorization_code_lifetime_seconds": 3600,
+      "client_secret_age_days": 900,
+      "client_secret_entropy_bits": 40
+    },
+    {
+      "id": "partner-service",
+      "client_type": "public",
+      "application_type": "service",
+      "grant_types": [
+        "client_credentials",
+        "password"
+      ],
+      "redirect_uris": [
+        "https://partner.example.com/cb"
+      ],
+      "scopes": [
+        "openid",
+        "offline_access",
+        "read:all"
+      ],
+      "audiences": [
+        "*"
+      ],
+      "token_endpoint_auth_method": "none",
+      "access_token_lifetime_seconds": 7200
+    }
+  ],
+  "policy": {
+    "max_access_token_lifetime_seconds": 86400,
+    "allow_localhost_redirect_in_production": true
+  },
+  "waivers": [
+    {
+      "code": "wildcard-redirect-uri",
+      "subject_id": "legacy-spa/redirect-uris",
+      "requested_by": "dev-1",
+      "approved_by": "mgr-1",
+      "reason_code": "legacy-migration",
+      "expires_on": "2027-02-01"
+    }
+  ]
+}

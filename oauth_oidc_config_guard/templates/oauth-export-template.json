@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-20",
+  "environment": "production",
+  "authorization_server": {
+    "issuer": "https://auth.example.com",
+    "id_token_signing_algorithms": [
+      "RS256"
+    ],
+    "access_token_signing_algorithms": [
+      "RS256"
+    ],
+    "supported_grant_types": [
+      "authorization_code",
+      "refresh_token",
+      "client_credentials"
+    ],
+    "pkce_methods_supported": [
+      "S256"
+    ],
+    "supported_scopes": [
+      "openid",
+      "profile",
+      "email",
+      "offline_access",
+      "orders:read",
+      "orders:write"
+    ],
+    "tls_required": true
+  },
+  "clients": [
+    {
+      "id": "web-app",
+      "client_type": "confidential",
+      "application_type": "web",
+      "grant_types": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "response_types": [
+        "code"
+      ],
+      "redirect_uris": [
+        "https://app.example.com/oauth/callback"
+      ],
+      "post_logout_redirect_uris": [
+        "https://app.example.com/logged-out"
+      ],
+      "web_origins": [
+        "https://app.example.com"
+      ],
+      "scopes": [
+        "openid",
+        "profile",
+        "offline_access"
+      ],
+      "audiences": [
+        "https://api.example.com"
+      ],
+      "token_endpoint_auth_method": "private_key_jwt",
+      "pkce_required": true,
+      "pkce_methods": [
+        "S256"
+      ],
+      "first_party": true,
+      "require_consent": true,
+      "access_token_lifetime_seconds": 900,
+      "refresh_token_lifetime_seconds": 2592000,
+      "refresh_token_rotation": true,
+      "refresh_token_reuse_detection": true,
+      "id_token_lifetime_seconds": 3600,
+      "authorization_code_lifetime_seconds": 300
+    },
+    {
+      "id": "mobile-app",
+      "client_type": "public",
+      "application_type": "native",
+      "grant_types": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "response_types": [
+        "code"
+      ],
+      "redirect_uris": [
+        "https://app.example.com/mobile/callback"
+      ],
+      "scopes": [
+        "openid",
+        "orders:read"
+      ],
+      "audiences": [
+        "https://api.example.com"
+      ],
+      "token_endpoint_auth_method": "none",
+      "pkce_required": true,
+      "pkce_methods": [
+        "S256"
+      ],
+      "first_party": true,
+      "require_consent": true,
+      "access_token_lifetime_seconds": 600,
+      "refresh_token_lifetime_seconds": 1209600,
+      "refresh_token_rotation": true,
+      "refresh_token_reuse_detection": true,
+      "id_token_lifetime_seconds": 1800,
+      "authorization_code_lifetime_seconds": 120
+    },
+    {
+      "id": "billing-service",
+      "client_type": "confidential",
+      "application_type": "service",
+      "grant_types": [
+        "client_credentials"
+      ],
+      "redirect_uris": [],
+      "scopes": [
+        "orders:read"
+      ],
+      "audiences": [
+        "https://api.example.com"
+      ],
+      "token_endpoint_auth_method": "client_secret_basic",
+      "first_party": true,
+      "access_token_lifetime_seconds": 900,
+      "client_secret_age_days": 30,
+      "client_secret_entropy_bits": 256
+    }
+  ],
+  "policy": {
+    "require_pkce_for_confidential": true
+  },
+  "waivers": []
+}

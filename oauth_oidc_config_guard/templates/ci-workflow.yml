@@ -1,0 +1,15 @@
+# Example CI gate: fail the build when the OAuth/OIDC export breaks policy.
+name: oauth-config-gate
+on: [push, pull_request]
+jobs:
+  oauth-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate export schema
+        run: python3 scripts/oauth_guard.py validate oauth-export.json
+      - name: Gate (exit 3 = FAIL, 2 = warnings, 0 = PASS)
+        run: python3 scripts/oauth_guard.py check --json oauth-export.json
