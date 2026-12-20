@@ -1,0 +1,10 @@
+{
+  "fail_on": "breaking",
+  "require_reserved_on_removal": true,
+  "treat_rename_as": "breaking",
+  "unresolved_types": "warning",
+  "max_waiver_days": 180,
+  "disabled_checks": [],
+  "severity_overrides": {},
+  "waivers": []
+}

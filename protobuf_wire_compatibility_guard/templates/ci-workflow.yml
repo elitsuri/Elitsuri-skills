@@ -1,0 +1,18 @@
+name: protobuf-compatibility
+on: [pull_request]
+jobs:
+  protobuf-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Extract base schema
+        run: git show "origin/${{ github.base_ref }}:api/schema.proto" > /tmp/old.proto
+      - name: Gate schema change
+        run: |
+          python3 scripts/protobuf_guard.py check /tmp/old.proto api/schema.proto \
+            --policy policy.json --format json

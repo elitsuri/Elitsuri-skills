@@ -1,0 +1,27 @@
+syntax = "proto3";
+package acme.billing.v1;
+
+import "google/protobuf/timestamp.proto";
+
+message Invoice {
+  string invoice_id = 1;
+  int64 amount_cents = 2;
+  Status status = 3;
+  google.protobuf.Timestamp issued_at = 4;
+  map<string, string> labels = 5;
+  reserved 9, 12 to 14;
+  reserved "legacy_code";
+}
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  PAID = 1;
+  reserved 7;
+  reserved "VOIDED";
+}
+
+message GetInvoiceRequest { string invoice_id = 1; }
+
+service Billing {
+  rpc GetInvoice (GetInvoiceRequest) returns (Invoice);
+}
