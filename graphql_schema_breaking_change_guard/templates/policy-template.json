@@ -1,0 +1,9 @@
+{
+  "as_of": "2026-01-01",
+  "enum_addition_severity": "warn",
+  "union_addition_severity": "warn",
+  "interface_field_addition_severity": "warn",
+  "max_waiver_days": 180,
+  "require_deprecation_before_removal": false,
+  "waivers": []
+}

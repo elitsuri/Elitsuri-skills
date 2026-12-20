@@ -1,0 +1,75 @@
+# Breaking evolution of old-breaking.graphql. Among other things:
+#  - schema roots: query type renamed, mutation root removed
+#  - types removed (Legacy, Mutation), Settings changed kind
+#  - field removed (User.email), output loosened (User.name String! -> String)
+#  - interface implementation dropped (User no longer implements Node)
+#  - interface field added (Node.label)
+#  - argument removed (verbose), required argument added (tenant),
+#    argument tightened (search term), default changed (limit 10 -> 20),
+#    list/nullability loosened on search result
+#  - enum value removed (Role.GUEST) and added (Role.SUPERADMIN)
+#  - union member removed (Post) and added (Comment)
+#  - input field removed (term), tightened (limit), required field added (since)
+#  - directive @legacy removed; @auth lost a location, lost repeatable,
+#    gained a required argument, and its role argument tightened
+#  - @specifiedBy URL changed; User.role newly deprecated
+# Expected: FAIL, exit 3.
+schema {
+  query: RootQuery
+}
+
+directive @auth(role: String!, level: Int!) on FIELD_DEFINITION
+
+scalar DateTime @specifiedBy(url: "https://example.com/datetime-v2")
+
+interface Node {
+  id: ID!
+  label: String
+}
+
+enum Role {
+  ADMIN
+  USER
+  SUPERADMIN
+}
+
+input UserFilter {
+  limit: Int!
+  since: DateTime!
+}
+
+type User {
+  id: ID!
+  name: String
+  role: Role! @deprecated(reason: "Use roles instead")
+  createdAt: DateTime!
+  label: String
+}
+
+type Post implements Node {
+  id: ID!
+  title: String
+  label: String
+}
+
+type Comment {
+  id: ID!
+}
+
+input Settings {
+  theme: String
+}
+
+union SearchResult = User | Comment
+
+type Query {
+  user(id: ID!, tenant: ID!): User
+  search(term: String!, limit: Int = 20): [User]
+  users(filter: UserFilter): [User!]!
+  node: Node
+  result: SearchResult
+}
+
+type RootQuery {
+  health: String
+}

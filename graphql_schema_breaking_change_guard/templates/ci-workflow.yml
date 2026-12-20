@@ -1,0 +1,19 @@
+# Example CI gate: fail the build when the new schema breaks existing clients.
+# Exit 3 = FAIL (breaking), 2 = PASS_WITH_WARNINGS (review), 0 = PASS,
+# 1 = malformed SDL/policy (fix the input, not the gate).
+name: graphql-schema-gate
+on: [push, pull_request]
+jobs:
+  graphql-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate the new schema on its own
+        run: python3 scripts/graphql_guard.py validate schema/new.graphql
+      - name: Gate old vs new (policy carries waivers + severities)
+        run: python3 scripts/graphql_guard.py check --format json --policy policy.json schema/old.graphql schema/new.graphql
+      - name: Record the canonical fingerprint
+        run: python3 scripts/graphql_guard.py fingerprint schema/new.graphql

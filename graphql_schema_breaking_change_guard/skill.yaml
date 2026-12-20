@@ -1,0 +1,5 @@
+name: graphql-schema-breaking-change-guard
+title: GraphQL Schema Breaking-Change Guard
+description: Gate a GraphQL schema release offline by comparing OLD vs NEW SDL for direction-aware breaking changes — output positions (removing/loosening fields fails, tightening Non-Null is safe) versus input positions (removing/tightening arguments and input fields fails, loosening is safe), required-argument/input-field additions, default-value changes, enum/union exhaustiveness (input-only enum additions are safe), interface implementation loss and interface-field additions, directive definition/location/repeatable changes, schema-root changes, and type-kind changes — with a real SDL parser, self-consistency validation of both schemas, policy hard floors the policy cannot weaken, audited expiring waivers, an order-insensitive canonical fingerprint, honest denominators, and a masked shareable report. Offline, read-only, no API keys, no network.
+category: "Work and knowledge"
+include_in_prompt: true

@@ -1,0 +1,69 @@
+# Safe evolution of old-healthy.graphql:
+#  - field added (User.email, Post.comments, new Comment type)
+#  - output type tightened (Post.title String -> String!)
+#  - optional argument added (Query.search locale, with default)
+#  - input type loosened (UserFilter.limit Int! -> Int, default kept)
+#  - optional input field added (UserFilter.since)
+#  - value added to an input-only enum (SortOrder.NEWEST)
+#  - directive location added (@tag on ARGUMENT_DEFINITION)
+# Expected: PASS, exit 0, info findings only.
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+directive @tag(name: String!) repeatable on OBJECT | FIELD_DEFINITION | ARGUMENT_DEFINITION
+
+scalar DateTime @specifiedBy(url: "https://example.com/datetime-v1")
+
+interface Node {
+  id: ID!
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum SortOrder {
+  ASC
+  DESC
+  NEWEST
+}
+
+input UserFilter {
+  term: String
+  limit: Int = 10
+  since: DateTime
+}
+
+type User implements Node @tag(name: "core") {
+  id: ID!
+  name: String!
+  email: String
+  role: Role!
+  createdAt: DateTime!
+}
+
+type Comment implements Node {
+  id: ID!
+  body: String!
+}
+
+type Post implements Node {
+  id: ID!
+  title: String!
+  author: User!
+  comments: [Comment!]!
+}
+
+union SearchResult = User | Post
+
+type Query {
+  user(id: ID!): User
+  search(term: String, order: SortOrder = ASC, filter: UserFilter, locale: String = "en"): [SearchResult!]!
+}
+
+type Mutation {
+  renameUser(id: ID!, name: String!): User
+}

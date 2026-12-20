@@ -1,0 +1,54 @@
+# Baseline schema. Evolving to new-healthy.graphql is a safe, additive
+# change: the gate must PASS (exit 0, info findings only).
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+directive @tag(name: String!) repeatable on OBJECT | FIELD_DEFINITION
+
+scalar DateTime @specifiedBy(url: "https://example.com/datetime-v1")
+
+interface Node {
+  id: ID!
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+# Used only in input positions, so adding a value later is safe.
+enum SortOrder {
+  ASC
+  DESC
+}
+
+input UserFilter {
+  term: String
+  limit: Int! = 10
+}
+
+type User implements Node @tag(name: "core") {
+  id: ID!
+  name: String!
+  role: Role!
+  createdAt: DateTime!
+}
+
+type Post implements Node {
+  id: ID!
+  title: String
+  author: User!
+}
+
+union SearchResult = User | Post
+
+type Query {
+  user(id: ID!): User
+  search(term: String, order: SortOrder = ASC, filter: UserFilter): [SearchResult!]!
+}
+
+type Mutation {
+  renameUser(id: ID!, name: String!): User
+}

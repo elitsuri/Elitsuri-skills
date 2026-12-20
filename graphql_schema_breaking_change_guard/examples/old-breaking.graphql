@@ -1,0 +1,61 @@
+# Baseline schema. Evolving to new-breaking.graphql breaks clients in many
+# ways at once: the gate must FAIL (exit 3).
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+directive @auth(role: String = "user") repeatable on FIELD_DEFINITION | OBJECT
+directive @legacy on OBJECT
+
+scalar DateTime @specifiedBy(url: "https://example.com/datetime-v1")
+
+interface Node {
+  id: ID!
+}
+
+enum Role {
+  ADMIN
+  USER
+  GUEST
+}
+
+input UserFilter {
+  term: String
+  limit: Int
+}
+
+type User implements Node {
+  id: ID!
+  name: String!
+  email: String
+  role: Role!
+  createdAt: DateTime!
+}
+
+type Post implements Node {
+  id: ID!
+  title: String
+}
+
+type Legacy {
+  x: String
+}
+
+type Settings {
+  theme: String
+}
+
+union SearchResult = User | Post
+
+type Query {
+  user(id: ID!, verbose: Boolean = false): User
+  search(term: String, limit: Int = 10): [User!]!
+  users(filter: UserFilter): [User!]!
+  node: Node
+  result: SearchResult
+}
+
+type Mutation {
+  renameUser(id: ID!, name: String!): User
+}
