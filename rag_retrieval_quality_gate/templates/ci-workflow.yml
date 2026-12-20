@@ -1,0 +1,19 @@
+name: rag-retrieval-quality
+on: [pull_request]
+jobs:
+  rag-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gate retrieval export against baseline
+        run: |
+          python3 scripts/rag_guard.py check eval/export.json \
+            --policy eval/policy.json \
+            --baseline eval/baseline-export.json \
+            --format json
+# Pin actions to full commit SHAs before production use (tags are
+# mutable): replace actions/checkout@v4 and actions/setup-python@v5
+# with actions/<name>@<full-sha>  # vX.Y.Z, and let Dependabot bump them.

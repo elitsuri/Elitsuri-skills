@@ -1,0 +1,320 @@
+{
+  "generated_at": "2026-12-20T10:00:00Z",
+  "environment": "prod",
+  "index": {
+    "index_id": "idx-main",
+    "corpus_version": "corpus-v6",
+    "embedding_model": "embed-x",
+    "embedding_version": "2.0",
+    "built_at": "2026-12-10T08:00:00Z",
+    "chunk_count": 99
+  },
+  "corpus": {
+    "version": "corpus-v7",
+    "updated_at": "2026-12-18T08:00:00Z",
+    "chunks": [
+      {
+        "chunk_id": "c1",
+        "doc_id": "doc1",
+        "content_hash": "h1",
+        "normalized_hash": "n1"
+      },
+      {
+        "chunk_id": "c2",
+        "doc_id": "doc1",
+        "content_hash": "h2",
+        "normalized_hash": "n2"
+      },
+      {
+        "chunk_id": "c3",
+        "doc_id": "doc2",
+        "content_hash": "h3",
+        "normalized_hash": "n3"
+      },
+      {
+        "chunk_id": "c4",
+        "doc_id": "doc2",
+        "content_hash": "h3",
+        "normalized_hash": "n3b"
+      },
+      {
+        "chunk_id": "c5",
+        "doc_id": "doc3",
+        "content_hash": "h5",
+        "normalized_hash": "n5",
+        "metadata": {
+          "origin": "eval_query",
+          "gold_for_query_ids": [
+            "q1"
+          ]
+        }
+      },
+      {
+        "chunk_id": "c6",
+        "doc_id": "doc3",
+        "content_hash": "h6",
+        "normalized_hash": "n6"
+      }
+    ]
+  },
+  "query_embedding": {
+    "model": "embed-x",
+    "version": "2.1"
+  },
+  "queries": [
+    {
+      "query_id": "q1",
+      "language": "en",
+      "source": "docs",
+      "intent": "howto",
+      "relevant": [
+        {
+          "chunk_id": "c1",
+          "grade": 3
+        },
+        {
+          "chunk_id": "c2",
+          "grade": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "c1",
+          "score": 0.9
+        },
+        {
+          "chunk_id": "c3",
+          "score": 0.8
+        },
+        {
+          "chunk_id": "c6",
+          "score": 0.7
+        }
+      ],
+      "answer": {
+        "claims": [
+          {
+            "claim_id": "a1",
+            "citations": [
+              "c1"
+            ]
+          },
+          {
+            "claim_id": "a2",
+            "citations": [
+              "c9-ghost"
+            ]
+          }
+        ]
+      },
+      "latency_ms": 9000,
+      "cost_usd": 0.09
+    },
+    {
+      "query_id": "q2",
+      "language": "en",
+      "source": "docs",
+      "intent": "howto",
+      "relevant": [
+        {
+          "chunk_id": "c3",
+          "grade": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "c3",
+          "score": 0.9
+        },
+        {
+          "chunk_id": "c6",
+          "score": 0.8
+        }
+      ],
+      "answer": {
+        "claims": [
+          {
+            "claim_id": "a1",
+            "citations": [
+              "c3"
+            ]
+          }
+        ]
+      },
+      "latency_ms": 8000,
+      "cost_usd": 0.09
+    },
+    {
+      "query_id": "q3",
+      "language": "he",
+      "source": "docs",
+      "intent": "howto",
+      "relevant": [
+        {
+          "chunk_id": "c1",
+          "grade": 3
+        },
+        {
+          "chunk_id": "c2",
+          "grade": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "c6",
+          "score": 0.9
+        },
+        {
+          "chunk_id": "c3",
+          "score": 0.8
+        }
+      ],
+      "answer": {
+        "claims": [
+          {
+            "claim_id": "a1",
+            "citations": []
+          }
+        ]
+      },
+      "latency_ms": 9500,
+      "cost_usd": 0.09
+    },
+    {
+      "query_id": "q4",
+      "language": "he",
+      "source": "docs",
+      "intent": "howto",
+      "relevant": [
+        {
+          "chunk_id": "c2",
+          "grade": 2
+        }
+      ],
+      "retrieved": [],
+      "answer": {
+        "claims": [
+          {
+            "claim_id": "a1",
+            "citations": []
+          }
+        ]
+      },
+      "latency_ms": 7000,
+      "cost_usd": 0.09
+    },
+    {
+      "query_id": "q5",
+      "language": "he",
+      "source": "docs",
+      "intent": "howto",
+      "relevant": [
+        {
+          "chunk_id": "c6",
+          "grade": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "c3",
+          "score": 0.9
+        },
+        {
+          "chunk_id": "c4",
+          "score": 0.8
+        }
+      ],
+      "answer": {
+        "claims": [
+          {
+            "claim_id": "a1",
+            "citations": [
+              "c3"
+            ]
+          }
+        ]
+      },
+      "latency_ms": 8500,
+      "cost_usd": 0.09
+    },
+    {
+      "query_id": "q6",
+      "language": "en",
+      "source": "docs",
+      "intent": "howto",
+      "relevant": [
+        {
+          "chunk_id": "c6",
+          "grade": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "c6",
+          "score": 0.9
+        }
+      ],
+      "answer": {
+        "claims": [
+          {
+            "claim_id": "a1",
+            "citations": [
+              "c6"
+            ]
+          }
+        ]
+      },
+      "latency_ms": 6000,
+      "cost_usd": 0.09
+    }
+  ],
+  "declared_metrics": {
+    "recall_at_k": {
+      "5": 0.99
+    },
+    "mrr": 0.99
+  },
+  "baseline": {
+    "label": "previous-release",
+    "results": [
+      {
+        "query_id": "q1",
+        "retrieved": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "query_id": "q2",
+        "retrieved": [
+          "c3"
+        ]
+      },
+      {
+        "query_id": "q3",
+        "retrieved": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "query_id": "q4",
+        "retrieved": [
+          "c2"
+        ]
+      },
+      {
+        "query_id": "q5",
+        "retrieved": [
+          "c6"
+        ]
+      },
+      {
+        "query_id": "q6",
+        "retrieved": [
+          "c6"
+        ]
+      }
+    ]
+  }
+}
