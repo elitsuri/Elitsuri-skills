@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laundrydesk-pro"
+version = "1.0.0"
+description = "Local-first laundry and dry-cleaning shop management: customers with starch/fragrance preferences and credit limits, garment intake with unique tags and delicate-item acknowledgment, a guarded intake-to-pickup order pipeline with QC rewash loop, rush surcharges, per-item and per-kg wash & fold pricing with minimum charge, prepaid credit packs with exactly-once ledger, loyalty points, machines with capacity/maintenance blocking and separation-safe load planning, chemical inventory with reorder points, staff shifts and ironing piece-rate payroll, damage/loss claims with liability caps, delivery/pickup routes by zone, unclaimed-items storage fees and disposal policy, sequential VAT invoices, end-of-day reconciliation, reports, CSV import/export and validated JSON backup. Python standard library only, single atomic JSON file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["laundry", "dry-cleaning", "wash-and-fold", "garment-tagging", "local-first"]
+dependencies = []
+
+[project.scripts]
+laundrydesk = "laundrydesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

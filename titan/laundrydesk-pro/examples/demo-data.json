@@ -1,0 +1,356 @@
+{
+    "customers": [
+        {
+            "address": "12 Pier Street",
+            "credit_limit_cents": 100000,
+            "email": "housekeeping@harborhotel.example.com",
+            "fragrance": "unscented",
+            "name": "Harbor Hotel",
+            "phone": "555-0201",
+            "preferences": "Fold towels in thirds; invoice monthly.",
+            "starch": "medium",
+            "zone": "central"
+        },
+        {
+            "address": "48 Elm Avenue",
+            "allergy_notes": "No scented detergent.",
+            "credit_limit_cents": 20000,
+            "email": "nina@example.com",
+            "fragrance": "hypoallergenic",
+            "name": "Nina Alvarez",
+            "phone": "555-0202",
+            "starch": "light",
+            "zone": "north"
+        },
+        {
+            "address": "9 Birch Road",
+            "email": "tom@example.com",
+            "name": "Tom Okafor",
+            "phone": "555-0203",
+            "starch": "heavy",
+            "zone": "south"
+        },
+        {
+            "address": "221 Cedar Lane",
+            "email": "grace@example.com",
+            "fragrance": "unscented",
+            "name": "Grace Liu",
+            "phone": "555-0204",
+            "preferences": "Hang dresses, never fold.",
+            "zone": "east"
+        }
+    ],
+    "inventory": [
+        {
+            "category": "detergent",
+            "name": "Liquid detergent",
+            "quantity": 40000,
+            "reorder_point": 10000,
+            "sku": "DET-01",
+            "unit": "ml",
+            "unit_cost_cents": 1
+        },
+        {
+            "category": "solvent",
+            "name": "Dry-cleaning solvent",
+            "quantity": 6000,
+            "reorder_point": 8000,
+            "sku": "SOLV-01",
+            "unit": "ml",
+            "unit_cost_cents": 2
+        },
+        {
+            "category": "chemical",
+            "name": "Spray starch",
+            "quantity": 5000,
+            "reorder_point": 1000,
+            "sku": "STARCH-01",
+            "unit": "ml",
+            "unit_cost_cents": 1
+        },
+        {
+            "category": "packaging",
+            "name": "Garment bags",
+            "quantity": 800,
+            "reorder_point": 200,
+            "sku": "BAG-01",
+            "unit": "piece",
+            "unit_cost_cents": 12
+        },
+        {
+            "category": "hanger",
+            "name": "Hangers",
+            "quantity": 150,
+            "reorder_point": 200,
+            "sku": "HANG-01",
+            "unit": "piece",
+            "unit_cost_cents": 8
+        }
+    ],
+    "machines": [
+        {
+            "capacity_grams": 18000,
+            "kind": "washer",
+            "last_maintenance_days_ago": 20,
+            "maintenance_interval_days": 90,
+            "name": "Washer 1"
+        },
+        {
+            "capacity_grams": 12000,
+            "kind": "washer",
+            "last_maintenance_days_ago": 80,
+            "maintenance_interval_days": 90,
+            "name": "Washer 2"
+        },
+        {
+            "capacity_grams": 16000,
+            "kind": "dryer",
+            "last_maintenance_days_ago": 10,
+            "maintenance_interval_days": 60,
+            "name": "Dryer 1"
+        },
+        {
+            "capacity_grams": 15000,
+            "kind": "dry-clean",
+            "last_maintenance_days_ago": 5,
+            "maintenance_interval_days": 45,
+            "name": "DryClean 1"
+        },
+        {
+            "capacity_grams": 8000,
+            "kind": "press",
+            "last_maintenance_days_ago": 30,
+            "maintenance_interval_days": 120,
+            "name": "Press 1"
+        }
+    ],
+    "orders": [
+        {
+            "advance_to": "cleaning",
+            "customer": "Harbor Hotel",
+            "garments": [
+                {
+                    "color_group": "whites",
+                    "fabric": "cotton",
+                    "garment_type": "bedding",
+                    "quantity": 12,
+                    "service_type": "household",
+                    "weight_grams": 18000
+                },
+                {
+                    "color_group": "colors",
+                    "fabric": "polyester",
+                    "garment_type": "uniform",
+                    "quantity": 20,
+                    "service_type": "wash",
+                    "weight_grams": 10000
+                }
+            ],
+            "pay": null
+        },
+        {
+            "advance_to": "ready",
+            "customer": "Nina Alvarez",
+            "garments": [
+                {
+                    "color_group": "colors",
+                    "delicate_ack": true,
+                    "fabric": "silk",
+                    "garment_type": "dress",
+                    "quantity": 2,
+                    "service_type": "dry-clean",
+                    "stain_notes": "Small mark near hem, customer aware."
+                },
+                {
+                    "color_group": "lights",
+                    "fabric": "cotton",
+                    "garment_type": "blouse",
+                    "quantity": 1,
+                    "service_type": "dry-clean",
+                    "unit_price_cents": 700
+                }
+            ],
+            "pay": "full"
+        },
+        {
+            "advance_to": "sorting",
+            "customer": "Tom Okafor",
+            "garments": [
+                {
+                    "color_group": "whites",
+                    "fabric": "cotton",
+                    "garment_type": "shirt",
+                    "quantity": 5,
+                    "service_type": "dry-clean"
+                },
+                {
+                    "color_group": "darks",
+                    "fabric": "wool",
+                    "garment_type": "trousers",
+                    "quantity": 2,
+                    "service_type": "pressing",
+                    "unit_price_cents": 500
+                }
+            ],
+            "pay": null,
+            "rush": "express"
+        },
+        {
+            "advance_to": "intake",
+            "customer": "Grace Liu",
+            "delivery_requested": true,
+            "garments": [
+                {
+                    "color_group": "mixed",
+                    "fabric": "mixed",
+                    "garment_type": "other",
+                    "quantity": 1,
+                    "service_type": "wash-fold",
+                    "weight_grams": 6500
+                }
+            ],
+            "pay": null
+        }
+    ],
+    "packages": [
+        {
+            "customer": "Harbor Hotel",
+            "expires_in_days": 180,
+            "face_value_cents": 50000,
+            "method": "bank-transfer",
+            "name": "Hotel credit pack",
+            "price_paid_cents": 45000
+        },
+        {
+            "customer": "Nina Alvarez",
+            "expires_in_days": 90,
+            "face_value_cents": 10000,
+            "method": "card",
+            "name": "Regulars pack",
+            "price_paid_cents": 9000
+        }
+    ],
+    "price_items": [
+        {
+            "code": "WF-KG",
+            "min_charge_cents": 1200,
+            "name": "Wash & fold per kg",
+            "price_cents": 350,
+            "service_type": "wash-fold",
+            "turnaround_hours": 48,
+            "unit": "kg"
+        },
+        {
+            "code": "DC-SHIRT",
+            "garment_type": "shirt",
+            "name": "Dry clean shirt",
+            "price_cents": 650,
+            "service_type": "dry-clean",
+            "turnaround_hours": 48
+        },
+        {
+            "code": "DC-DRESS",
+            "garment_type": "dress",
+            "name": "Dry clean dress",
+            "price_cents": 1400,
+            "service_type": "dry-clean",
+            "turnaround_hours": 72
+        },
+        {
+            "code": "DC-SUIT",
+            "garment_type": "suit-jacket",
+            "name": "Dry clean suit jacket",
+            "price_cents": 1600,
+            "service_type": "dry-clean",
+            "turnaround_hours": 72
+        },
+        {
+            "code": "DC-COAT",
+            "garment_type": "coat",
+            "name": "Dry clean coat",
+            "price_cents": 2200,
+            "service_type": "dry-clean",
+            "turnaround_hours": 96
+        },
+        {
+            "code": "PR-SHIRT",
+            "garment_type": "shirt",
+            "name": "Press shirt",
+            "price_cents": 300,
+            "service_type": "pressing",
+            "turnaround_hours": 24
+        },
+        {
+            "code": "WASH-ITEM",
+            "name": "Wash per item",
+            "price_cents": 400,
+            "service_type": "wash",
+            "turnaround_hours": 48
+        },
+        {
+            "code": "ALT-HEM",
+            "name": "Alterations (hem)",
+            "price_cents": 1500,
+            "service_type": "alterations",
+            "turnaround_hours": 120
+        },
+        {
+            "code": "LEATHER",
+            "name": "Leather special care",
+            "price_cents": 4500,
+            "service_type": "leather-special",
+            "turnaround_hours": 168
+        },
+        {
+            "code": "HH-BEDDING",
+            "garment_type": "bedding",
+            "name": "Household bedding",
+            "price_cents": 1800,
+            "service_type": "household",
+            "turnaround_hours": 72
+        }
+    ],
+    "settings": {
+        "business_name": "Bright Wash Laundry & Dry Cleaning",
+        "currency": "USD",
+        "delivery_fee_cents": "700",
+        "delivery_free_threshold_cents": "5000",
+        "disposal_after_days": "90",
+        "storage_fee_cents_per_day": "100",
+        "storage_free_days": "7",
+        "vat_bps": "0"
+    },
+    "staff": [
+        {
+            "commission_bps": 200,
+            "email": "marta@example.com",
+            "hourly_rate_cents": 2800,
+            "name": "Marta Gomez",
+            "phone": "555-0111",
+            "role": "manager"
+        },
+        {
+            "email": "devon@example.com",
+            "hourly_rate_cents": 1900,
+            "name": "Devon Price",
+            "phone": "555-0112",
+            "piece_rate_cents": 45,
+            "role": "presser"
+        },
+        {
+            "commission_bps": 100,
+            "email": "aisha@example.com",
+            "hourly_rate_cents": 1800,
+            "name": "Aisha Khan",
+            "phone": "555-0113",
+            "role": "counter"
+        },
+        {
+            "email": "leo@example.com",
+            "hourly_rate_cents": 2000,
+            "name": "Leo Fischer",
+            "phone": "555-0114",
+            "role": "driver"
+        }
+    ]
+}
