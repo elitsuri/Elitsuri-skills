@@ -1,0 +1,208 @@
+{
+  "appointments": [
+    {
+      "client": "Alex Demo",
+      "days_ahead": 1,
+      "hour": 10,
+      "pay_deposit": true,
+      "service": "Gel Polish",
+      "station": "Table 1",
+      "technician": "Mia Polish"
+    },
+    {
+      "client": "Sam Sample",
+      "days_ahead": 1,
+      "hour": 12,
+      "pay_deposit": true,
+      "service": "Spa Pedicure",
+      "station": "Pedicure Chair 1",
+      "technician": "Lena Lacquer"
+    },
+    {
+      "client": "Jamie Example",
+      "days_ahead": 2,
+      "hour": 11,
+      "service": "Consultation",
+      "station": "Consult Corner",
+      "technician": "Mia Polish"
+    }
+  ],
+  "clients": [
+    {
+      "age_years": 29,
+      "consent_signed_days_ago": 0,
+      "email": "alex@example.com",
+      "name": "Alex Demo",
+      "preferred_colors": "reds, nudes",
+      "preferred_shape": "almond"
+    },
+    {
+      "age_years": 41,
+      "consent_signed_days_ago": 0,
+      "email": "sam@example.com",
+      "medical_clearance": true,
+      "medical_flags": "diabetes",
+      "name": "Sam Sample"
+    },
+    {
+      "age_years": 24,
+      "allergies": "fragrance",
+      "consent_signed_days_ago": 0,
+      "email": "jamie@example.com",
+      "name": "Jamie Example"
+    }
+  ],
+  "products": [
+    {
+      "brand": "DemoGel",
+      "category": "gel-polish",
+      "color": "Crimson",
+      "cost_cents": 600,
+      "expires_in_days": 300,
+      "lot": "LOT-G100",
+      "low_stock_threshold": 6,
+      "name": "Gel Polish Crimson 15ml",
+      "price_cents": 1400,
+      "sku": "GEL-RED-15",
+      "stock_qty": 24
+    },
+    {
+      "brand": "DemoAcrylic",
+      "category": "acrylic-powder",
+      "color": "Pink",
+      "cost_cents": 1500,
+      "expires_in_days": 500,
+      "lot": "LOT-A200",
+      "low_stock_threshold": 2,
+      "name": "Acrylic Powder Pink 120g",
+      "price_cents": 3200,
+      "sku": "ACR-PWD-PINK",
+      "stock_qty": 8
+    },
+    {
+      "category": "single-use",
+      "cost_cents": 400,
+      "low_stock_threshold": 10,
+      "name": "Single-Use Files 180 grit (50)",
+      "price_cents": 900,
+      "sku": "FILE-180-50",
+      "stock_qty": 40
+    },
+    {
+      "brand": "DemoCare",
+      "category": "retail",
+      "cost_cents": 500,
+      "expires_in_days": 400,
+      "lot": "LOT-R300",
+      "low_stock_threshold": 6,
+      "name": "Cuticle Oil 10ml",
+      "price_cents": 1200,
+      "sku": "CUT-OIL",
+      "stock_qty": 30
+    }
+  ],
+  "services": [
+    {
+      "buffer_minutes": 10,
+      "duration_minutes": 45,
+      "kind": "manicure",
+      "name": "Classic Manicure",
+      "price_cents": 3500
+    },
+    {
+      "buffer_minutes": 15,
+      "duration_minutes": 60,
+      "kind": "pedicure",
+      "name": "Spa Pedicure",
+      "price_cents": 5500
+    },
+    {
+      "buffer_minutes": 10,
+      "duration_minutes": 60,
+      "kind": "gel-polish",
+      "name": "Gel Polish",
+      "price_cents": 4500
+    },
+    {
+      "buffer_minutes": 15,
+      "duration_minutes": 120,
+      "kind": "acrylic-full-set",
+      "name": "Acrylic Full Set",
+      "price_cents": 8000
+    },
+    {
+      "buffer_minutes": 10,
+      "duration_minutes": 75,
+      "fill_cycle_weeks": 2,
+      "kind": "fill-in",
+      "name": "Acrylic Fill-In",
+      "price_cents": 5500
+    },
+    {
+      "buffer_minutes": 5,
+      "duration_minutes": 30,
+      "kind": "nail-art",
+      "name": "Nail Art Add-On",
+      "price_cents": 2000
+    },
+    {
+      "buffer_minutes": 5,
+      "duration_minutes": 30,
+      "kind": "removal",
+      "name": "Soak-Off Removal",
+      "price_cents": 1500
+    },
+    {
+      "deposit_required": false,
+      "duration_minutes": 15,
+      "kind": "consultation",
+      "name": "Consultation",
+      "price_cents": 0,
+      "requires_consent": false
+    }
+  ],
+  "settings": {
+    "business_name": "Polished Demo Salon",
+    "currency": "USD",
+    "vat_bps": "0"
+  },
+  "stations": [
+    {
+      "name": "Table 1",
+      "station_type": "manicure-table"
+    },
+    {
+      "name": "Table 2",
+      "station_type": "manicure-table"
+    },
+    {
+      "name": "Pedicure Chair 1",
+      "station_type": "pedicure-chair"
+    },
+    {
+      "name": "Consult Corner",
+      "station_type": "consultation",
+      "sterilization_required": false
+    }
+  ],
+  "technicians": [
+    {
+      "commission_bps": 2000,
+      "email": "mia@example.com",
+      "hourly_rate_cents": 1800,
+      "hygiene_cert_expires_on_days": 300,
+      "license_expires_on_days": 300,
+      "name": "Mia Polish",
+      "skills": "manicure,pedicure,gel,acrylic,nail-art,removal"
+    },
+    {
+      "commission_bps": 1800,
+      "email": "lena@example.com",
+      "hourly_rate_cents": 1600,
+      "hygiene_cert_expires_on_days": 300,
+      "license_expires_on_days": 300,
+      "name": "Lena Lacquer",
+      "skills": "manicure,pedicure,gel,nail-art"
+    }
+  ]
+}

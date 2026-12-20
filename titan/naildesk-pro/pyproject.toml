@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "naildesk-pro"
+version = "1.0.0"
+description = "Local-first nail salon management: clients with allergy and medical safety gates, minor acrylic/gel policy and consent expiry, technicians with skill/certification expiry, stations with UV/LED lamp bulb-hour, maintenance and sterilization blocking, conflict-safe scheduling with recurring fill-ins, waitlist and deposits, prepaid membership packs with an exactly-once credit ledger, chemical lot/expiry inventory, VAT invoices, gift cards, commission payroll on collected money only, hygiene/compliance logs and reports, CSV import/export and JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["nail-salon", "manicure", "pedicure", "appointments", "memberships", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+naildesk = "naildesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
