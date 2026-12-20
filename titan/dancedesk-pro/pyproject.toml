@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dancedesk-pro"
+version = "1.0.0"
+description = "Local-first dance studio management: students with guardian contacts and waiver tracking, instructors and studio rooms with floor-safety rules, membership plans and class packs with credits, weekly timetable, conflict detection, cancellation and make-up policy, waitlists, attendance, performances with cast/costumes/tickets, costume loans with deposits, dancewear retail, payments, payroll and reports, CSV import/export and JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["dance-studio", "classes", "scheduling", "credits", "payroll", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+dancedesk = "dancedesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

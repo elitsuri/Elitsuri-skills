@@ -1,0 +1,375 @@
+{
+  "costumes": [
+    {
+      "color": "white",
+      "deposit_cents": 15000,
+      "name": "Swan tutu",
+      "quantity": 8,
+      "rental_cents": 6000,
+      "size": "M"
+    },
+    {
+      "color": "white",
+      "deposit_cents": 15000,
+      "name": "Swan tutu",
+      "quantity": 6,
+      "rental_cents": 6000,
+      "size": "S"
+    },
+    {
+      "color": "gold",
+      "deposit_cents": 8000,
+      "name": "Jazz sequin jacket",
+      "quantity": 10,
+      "rental_cents": 3500,
+      "size": "L"
+    },
+    {
+      "color": "teal",
+      "deposit_cents": 9000,
+      "name": "Contemporary flow dress",
+      "quantity": 12,
+      "rental_cents": 4000,
+      "size": "M"
+    }
+  ],
+  "enrollments": [
+    {
+      "plan": "pack20",
+      "starts_on": "2026-01-05",
+      "student": "ava"
+    },
+    {
+      "plan": "pack10",
+      "starts_on": "2026-01-05",
+      "student": "leo"
+    },
+    {
+      "plan": "unlimited",
+      "starts_on": "2026-01-05",
+      "student": "mia"
+    },
+    {
+      "plan": "trial",
+      "starts_on": "2026-01-05",
+      "student": "sam"
+    },
+    {
+      "plan": "pack10",
+      "starts_on": "2026-01-05",
+      "student": "zoe"
+    }
+  ],
+  "instructors": [
+    {
+      "email": "vera@example.com",
+      "hourly_rate_cents": 14000,
+      "key": "vera",
+      "name": "Vera Lindqvist",
+      "styles": [
+        "ballet",
+        "pointe",
+        "conditioning"
+      ]
+    },
+    {
+      "email": "marcus@example.com",
+      "hourly_rate_cents": 11000,
+      "key": "marcus",
+      "name": "Marcus Bell",
+      "styles": [
+        "hip_hop",
+        "jazz",
+        "musical_theatre"
+      ]
+    },
+    {
+      "email": "priya@example.com",
+      "hourly_rate_cents": 12000,
+      "key": "priya",
+      "name": "Priya Nair",
+      "styles": [
+        "contemporary",
+        "lyrical",
+        "improvisation"
+      ]
+    },
+    {
+      "email": "tomas@example.com",
+      "hourly_rate_cents": 10000,
+      "key": "tomas",
+      "name": "Tomas Rivera",
+      "styles": [
+        "ballroom",
+        "latin",
+        "tap"
+      ]
+    }
+  ],
+  "performances": [
+    {
+      "starts_at": "2026-06-20T19:00",
+      "ticket_capacity": 220,
+      "ticket_price_cents": 3500,
+      "title": "Spring Recital (Demo)",
+      "venue": "Riverside Community Theatre"
+    }
+  ],
+  "plans": [
+    {
+      "credits_included": 0,
+      "key": "unlimited",
+      "kind": "monthly_unlimited",
+      "name": "Monthly Unlimited",
+      "price_cents": 45000,
+      "validity_days": 31
+    },
+    {
+      "credits_included": 10,
+      "key": "pack10",
+      "kind": "pack",
+      "name": "10-Class Pack",
+      "price_cents": 32000,
+      "validity_days": 120
+    },
+    {
+      "credits_included": 20,
+      "key": "pack20",
+      "kind": "pack",
+      "name": "20-Class Pack",
+      "price_cents": 56000,
+      "validity_days": 180
+    },
+    {
+      "credits_included": 1,
+      "key": "trial",
+      "kind": "trial",
+      "name": "Trial Class",
+      "price_cents": 4000,
+      "validity_days": 30
+    },
+    {
+      "credits_included": 24,
+      "key": "ballet_term",
+      "kind": "term",
+      "name": "Ballet Term (12 weeks)",
+      "price_cents": 54000,
+      "style_restriction": "ballet",
+      "validity_days": 90
+    }
+  ],
+  "products": [
+    {
+      "category": "shoes",
+      "low_stock_qty": 4,
+      "name": "Canvas ballet shoes 38",
+      "price_cents": 6500,
+      "sku": "SHOE-BAL-38",
+      "stock_qty": 18
+    },
+    {
+      "category": "shoes",
+      "low_stock_qty": 2,
+      "name": "Tap shoes 40",
+      "price_cents": 12900,
+      "sku": "SHOE-TAP-40",
+      "stock_qty": 6
+    },
+    {
+      "category": "dancewear",
+      "low_stock_qty": 3,
+      "name": "Leotard M",
+      "price_cents": 8900,
+      "sku": "WEAR-LEO-M",
+      "stock_qty": 12
+    },
+    {
+      "category": "accessories",
+      "low_stock_qty": 2,
+      "name": "Studio dance bag",
+      "price_cents": 7400,
+      "sku": "ACC-BAG",
+      "stock_qty": 9
+    },
+    {
+      "category": "accessories",
+      "low_stock_qty": 5,
+      "name": "Resistance band set",
+      "price_cents": 2900,
+      "sku": "ACC-BAND",
+      "stock_qty": 25
+    }
+  ],
+  "students": [
+    {
+      "birthdate": "2012-04-18",
+      "email": "ava@example.com",
+      "guardian_email": "nora@example.com",
+      "guardian_name": "Nora Thompson",
+      "guardian_phone": "050-1000002",
+      "key": "ava",
+      "level": "intermediate",
+      "name": "Ava Thompson",
+      "phone": "050-1000001",
+      "styles": [
+        "ballet",
+        "contemporary"
+      ],
+      "waiver_expires": "2027-12-31",
+      "waiver_signed": true
+    },
+    {
+      "birthdate": "2014-09-02",
+      "email": "leo@example.com",
+      "guardian_name": "Ben Fischer",
+      "guardian_phone": "050-1000004",
+      "key": "leo",
+      "level": "beginner",
+      "name": "Leo Fischer",
+      "phone": "050-1000003",
+      "styles": [
+        "hip_hop"
+      ],
+      "waiver_expires": "2027-12-31",
+      "waiver_signed": true
+    },
+    {
+      "birthdate": "2008-01-25",
+      "email": "mia@example.com",
+      "guardian_name": "Ewa Kowalski",
+      "guardian_phone": "050-1000006",
+      "key": "mia",
+      "level": "advanced",
+      "name": "Mia Kowalski",
+      "phone": "050-1000005",
+      "styles": [
+        "ballet",
+        "pointe"
+      ],
+      "waiver_expires": "2027-12-31",
+      "waiver_signed": true
+    },
+    {
+      "birthdate": "1998-06-14",
+      "email": "sam@example.com",
+      "key": "sam",
+      "level": "elementary",
+      "name": "Sam Okafor",
+      "phone": "050-1000007",
+      "styles": [
+        "latin",
+        "ballroom"
+      ],
+      "waiver_expires": "2027-12-31",
+      "waiver_signed": true
+    },
+    {
+      "birthdate": "2011-11-30",
+      "email": "zoe@example.com",
+      "guardian_name": "Claire Laurent",
+      "guardian_phone": "050-1000009",
+      "key": "zoe",
+      "level": "intermediate",
+      "name": "Zoe Laurent",
+      "phone": "050-1000008",
+      "styles": [
+        "jazz",
+        "lyrical"
+      ],
+      "waiver_expires": "2027-12-31",
+      "waiver_signed": true
+    }
+  ],
+  "studios": [
+    {
+      "capacity": 24,
+      "features": "sprung floor, wall mirrors, double barre",
+      "floor_type": "sprung",
+      "has_barre": true,
+      "has_mirrors": true,
+      "key": "main",
+      "name": "Main Studio"
+    },
+    {
+      "capacity": 14,
+      "features": "marley surface, portable barre",
+      "floor_type": "marley",
+      "has_barre": true,
+      "has_mirrors": true,
+      "key": "annex",
+      "name": "Annex Studio"
+    },
+    {
+      "capacity": 40,
+      "features": "wood floor for rehearsals and social dance",
+      "floor_type": "wood",
+      "has_barre": false,
+      "has_mirrors": false,
+      "key": "hall",
+      "name": "Rehearsal Hall"
+    }
+  ],
+  "timetable_slots": [
+    {
+      "age_max": 18,
+      "age_min": 10,
+      "capacity": 20,
+      "duration_minutes": 90,
+      "instructor": "vera",
+      "level": "intermediate",
+      "start_time": "17:00",
+      "studio": "main",
+      "style": "ballet",
+      "title": "Intermediate Ballet",
+      "weekday": 0
+    },
+    {
+      "age_max": 16,
+      "age_min": 8,
+      "capacity": 14,
+      "duration_minutes": 60,
+      "instructor": "marcus",
+      "level": "beginner",
+      "start_time": "18:00",
+      "studio": "annex",
+      "style": "hip_hop",
+      "title": "Hip Hop Foundations",
+      "weekday": 1
+    },
+    {
+      "capacity": 18,
+      "duration_minutes": 75,
+      "instructor": "priya",
+      "level": "intermediate",
+      "start_time": "17:30",
+      "studio": "main",
+      "style": "contemporary",
+      "title": "Contemporary Flow",
+      "weekday": 2
+    },
+    {
+      "capacity": 30,
+      "duration_minutes": 60,
+      "instructor": "tomas",
+      "level": "elementary",
+      "start_time": "19:00",
+      "studio": "hall",
+      "style": "latin",
+      "title": "Latin Social",
+      "weekday": 3
+    },
+    {
+      "age_min": 12,
+      "capacity": 12,
+      "duration_minutes": 60,
+      "instructor": "vera",
+      "is_pointe": true,
+      "level": "advanced",
+      "start_time": "11:00",
+      "studio": "main",
+      "style": "pointe",
+      "title": "Pointe Technique",
+      "weekday": 5
+    }
+  ]
+}
