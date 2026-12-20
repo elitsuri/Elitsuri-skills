@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cateringdesk-pro"
+version = "1.0.0"
+description = "Local-first catering and events company management: clients with dietary/allergy notes, menus and set-menu packages with recipes, venues, events with a guarded lifecycle and venue conflict checks, per-guest quotes with guaranteed-minimum billing, deposit gate and exact 18% VAT, staff scheduling with overlap protection, equipment reservations that never over-reserve, prep timelines, ingredient shopping lists, payments, cancellation fees and owner reports. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["catering", "events", "menus", "quotes", "staffing", "equipment", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+cateringdesk = "cateringdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

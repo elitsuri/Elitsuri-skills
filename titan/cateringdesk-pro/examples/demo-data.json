@@ -1,0 +1,541 @@
+{
+  "format": "cateringdesk-pro-snapshot",
+  "tables": {
+    "clients": [
+      {
+        "active": 1,
+        "address": "",
+        "allergy_notes": "Two guests: peanut allergy",
+        "created_at": "2026-12-20 05:22:55",
+        "dietary_notes": "Vegetarian options for 20 guests",
+        "email": "client.one@example.invalid",
+        "id": 1,
+        "name": "Demo Client One",
+        "notes": "",
+        "phone": "050-0000001"
+      },
+      {
+        "active": 1,
+        "address": "",
+        "allergy_notes": "",
+        "created_at": "2026-12-20 05:22:55",
+        "dietary_notes": "",
+        "email": "client.two@example.invalid",
+        "id": 2,
+        "name": "Demo Client Two",
+        "notes": "",
+        "phone": "050-0000002"
+      }
+    ],
+    "equipment": [
+      {
+        "active": 1,
+        "category": "furniture",
+        "id": 1,
+        "name": "Round table (10 seats)",
+        "notes": "",
+        "quantity_total": 40,
+        "rental_price_cents": 3500,
+        "replacement_cost_cents": 45000
+      },
+      {
+        "active": 1,
+        "category": "furniture",
+        "id": 2,
+        "name": "Chair",
+        "notes": "",
+        "quantity_total": 400,
+        "rental_price_cents": 600,
+        "replacement_cost_cents": 9000
+      },
+      {
+        "active": 1,
+        "category": "serving",
+        "id": 3,
+        "name": "Chafing dish",
+        "notes": "",
+        "quantity_total": 24,
+        "rental_price_cents": 2500,
+        "replacement_cost_cents": 28000
+      }
+    ],
+    "equipment_reservations": [
+      {
+        "damage_charge_cents": 0,
+        "damage_recorded": 0,
+        "end_at": "2027-01-10T23:00:00",
+        "equipment_id": 1,
+        "event_id": 1,
+        "id": 1,
+        "notes": "",
+        "out_of_service": 0,
+        "qty": 22,
+        "start_at": "2027-01-10T18:00:00",
+        "status": "reserved"
+      },
+      {
+        "damage_charge_cents": 0,
+        "damage_recorded": 0,
+        "end_at": "2027-01-10T23:00:00",
+        "equipment_id": 2,
+        "event_id": 1,
+        "id": 2,
+        "notes": "",
+        "out_of_service": 0,
+        "qty": 220,
+        "start_at": "2027-01-10T18:00:00",
+        "status": "reserved"
+      },
+      {
+        "damage_charge_cents": 0,
+        "damage_recorded": 0,
+        "end_at": "2027-01-10T23:00:00",
+        "equipment_id": 3,
+        "event_id": 1,
+        "id": 3,
+        "notes": "",
+        "out_of_service": 0,
+        "qty": 12,
+        "start_at": "2027-01-10T18:00:00",
+        "status": "reserved"
+      }
+    ],
+    "events": [
+      {
+        "cancellation_fee_cents": 0,
+        "cancelled_at": null,
+        "client_id": 1,
+        "created_at": "2026-12-20 05:22:55",
+        "end_at": "2027-01-10T23:00:00",
+        "event_type": "wedding",
+        "expected_guests": 220,
+        "final_guests": null,
+        "guaranteed_guests": 200,
+        "id": 1,
+        "notes": "",
+        "start_at": "2027-01-10T18:00:00",
+        "status": "confirmed",
+        "title": "Demo wedding",
+        "updated_at": "2026-12-20T05:22:55",
+        "venue_id": 1
+      },
+      {
+        "cancellation_fee_cents": 0,
+        "cancelled_at": null,
+        "client_id": 2,
+        "created_at": "2026-12-20 05:22:55",
+        "end_at": "2027-01-24T23:00:00",
+        "event_type": "corporate",
+        "expected_guests": 90,
+        "final_guests": null,
+        "guaranteed_guests": 80,
+        "id": 2,
+        "notes": "",
+        "start_at": "2027-01-24T19:00:00",
+        "status": "quoted",
+        "title": "Demo company party",
+        "updated_at": "2026-12-20T05:22:55",
+        "venue_id": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "active": 1,
+        "id": 1,
+        "name": "Chicken breast",
+        "supplier": "Demo Meats",
+        "unit": "kg",
+        "unit_cost_cents": 4200
+      },
+      {
+        "active": 1,
+        "id": 2,
+        "name": "Rice",
+        "supplier": "Demo Dry Goods",
+        "unit": "kg",
+        "unit_cost_cents": 800
+      },
+      {
+        "active": 1,
+        "id": 3,
+        "name": "Mixed greens",
+        "supplier": "Demo Produce",
+        "unit": "kg",
+        "unit_cost_cents": 1800
+      },
+      {
+        "active": 1,
+        "id": 4,
+        "name": "Chocolate",
+        "supplier": "Demo Dry Goods",
+        "unit": "kg",
+        "unit_cost_cents": 6500
+      }
+    ],
+    "menu_items": [
+      {
+        "active": 1,
+        "allergens": "",
+        "category": "salad",
+        "description": "",
+        "dietary_tags": "vegan,gluten-free",
+        "id": 1,
+        "min_guests": 1,
+        "name": "Garden salad",
+        "price_per_guest_cents": 1800
+      },
+      {
+        "active": 1,
+        "allergens": "",
+        "category": "main",
+        "description": "",
+        "dietary_tags": "gluten-free",
+        "id": 2,
+        "min_guests": 1,
+        "name": "Herb chicken",
+        "price_per_guest_cents": 6500
+      },
+      {
+        "active": 1,
+        "allergens": "",
+        "category": "side",
+        "description": "",
+        "dietary_tags": "vegan",
+        "id": 3,
+        "min_guests": 1,
+        "name": "Saffron rice",
+        "price_per_guest_cents": 1500
+      },
+      {
+        "active": 1,
+        "allergens": "milk,egg",
+        "category": "dessert",
+        "description": "",
+        "dietary_tags": "",
+        "id": 4,
+        "min_guests": 1,
+        "name": "Chocolate mousse",
+        "price_per_guest_cents": 2200
+      }
+    ],
+    "menu_packages": [
+      {
+        "active": 1,
+        "description": "",
+        "id": 1,
+        "min_guests": 50,
+        "name": "Demo Classic Package",
+        "price_per_guest_cents": 12000
+      }
+    ],
+    "package_items": [
+      {
+        "id": 1,
+        "menu_item_id": 1,
+        "package_id": 1,
+        "qty_per_guest_milli": 1000
+      },
+      {
+        "id": 2,
+        "menu_item_id": 2,
+        "package_id": 1,
+        "qty_per_guest_milli": 1000
+      },
+      {
+        "id": 3,
+        "menu_item_id": 3,
+        "package_id": 1,
+        "qty_per_guest_milli": 1000
+      },
+      {
+        "id": 4,
+        "menu_item_id": 4,
+        "package_id": 1,
+        "qty_per_guest_milli": 1000
+      }
+    ],
+    "payments": [
+      {
+        "amount_cents": 1157580,
+        "created_at": "2026-12-20 05:22:55",
+        "event_id": 1,
+        "id": 1,
+        "kind": "deposit",
+        "method": "bank_transfer",
+        "notes": "Deposit on quote acceptance",
+        "paid_on": "2026-12-20",
+        "quote_id": 1
+      }
+    ],
+    "prep_tasks": [
+      {
+        "category": "planning",
+        "completed_at": null,
+        "due_at": "2027-01-03T18:00:00",
+        "event_id": 1,
+        "id": 1,
+        "notes": "",
+        "offset_minutes": -10080,
+        "sort_order": 0,
+        "status": "pending",
+        "title": "Confirm final guest count with client"
+      },
+      {
+        "category": "ordering",
+        "completed_at": null,
+        "due_at": "2027-01-07T18:00:00",
+        "event_id": 1,
+        "id": 2,
+        "notes": "",
+        "offset_minutes": -4320,
+        "sort_order": 1,
+        "status": "pending",
+        "title": "Order ingredients from suppliers"
+      },
+      {
+        "category": "prep",
+        "completed_at": null,
+        "due_at": "2027-01-08T18:00:00",
+        "event_id": 1,
+        "id": 3,
+        "notes": "",
+        "offset_minutes": -2880,
+        "sort_order": 2,
+        "status": "pending",
+        "title": "Marinades, stocks and dough preparation"
+      },
+      {
+        "category": "prep",
+        "completed_at": null,
+        "due_at": "2027-01-09T18:00:00",
+        "event_id": 1,
+        "id": 4,
+        "notes": "",
+        "offset_minutes": -1440,
+        "sort_order": 3,
+        "status": "pending",
+        "title": "Bake, chill desserts and portion mains"
+      },
+      {
+        "category": "packing",
+        "completed_at": null,
+        "due_at": "2027-01-10T06:00:00",
+        "event_id": 1,
+        "id": 5,
+        "notes": "",
+        "offset_minutes": -720,
+        "sort_order": 4,
+        "status": "pending",
+        "title": "Pack equipment and check reservation list"
+      },
+      {
+        "category": "logistics",
+        "completed_at": null,
+        "due_at": "2027-01-10T12:00:00",
+        "event_id": 1,
+        "id": 6,
+        "notes": "",
+        "offset_minutes": -360,
+        "sort_order": 5,
+        "status": "pending",
+        "title": "Load van and transport food (cold chain)"
+      },
+      {
+        "category": "setup",
+        "completed_at": null,
+        "due_at": "2027-01-10T15:00:00",
+        "event_id": 1,
+        "id": 7,
+        "notes": "",
+        "offset_minutes": -180,
+        "sort_order": 6,
+        "status": "pending",
+        "title": "Venue setup: tables, stations and bar"
+      },
+      {
+        "category": "service",
+        "completed_at": null,
+        "due_at": "2027-01-10T17:00:00",
+        "event_id": 1,
+        "id": 8,
+        "notes": "",
+        "offset_minutes": -60,
+        "sort_order": 7,
+        "status": "pending",
+        "title": "Final plating check and allergen briefing"
+      },
+      {
+        "category": "service",
+        "completed_at": null,
+        "due_at": "2027-01-10T18:00:00",
+        "event_id": 1,
+        "id": 9,
+        "notes": "",
+        "offset_minutes": 0,
+        "sort_order": 8,
+        "status": "pending",
+        "title": "Doors open - service begins"
+      }
+    ],
+    "quote_extras": [
+      {
+        "description": "Wait staff (12)",
+        "id": 1,
+        "kind": "staff",
+        "qty": 12,
+        "quote_id": 1,
+        "total_cents": 540000,
+        "unit_price_cents": 45000
+      },
+      {
+        "description": "Truck + driver",
+        "id": 2,
+        "kind": "transport",
+        "qty": 1,
+        "quote_id": 1,
+        "total_cents": 90000,
+        "unit_price_cents": 90000
+      }
+    ],
+    "quotes": [
+      {
+        "accepted_at": "2026-12-20T05:22:55",
+        "billable_guests": 220,
+        "created_at": "2026-12-20 05:22:55",
+        "deposit_percent": 30,
+        "deposit_required_cents": 1157580,
+        "discount_cents": 0,
+        "event_id": 1,
+        "extras_cents": 630000,
+        "food_cents": 2640000,
+        "gross_cents": 3858600,
+        "id": 1,
+        "net_cents": 3270000,
+        "notes": "",
+        "package_id": 1,
+        "per_guest_cents": 12000,
+        "status": "accepted",
+        "valid_until": "2027-01-03",
+        "vat_cents": 588600
+      },
+      {
+        "accepted_at": null,
+        "billable_guests": 90,
+        "created_at": "2026-12-20 05:22:55",
+        "deposit_percent": 30,
+        "deposit_required_cents": 382320,
+        "discount_cents": 0,
+        "event_id": 2,
+        "extras_cents": 0,
+        "food_cents": 1080000,
+        "gross_cents": 1274400,
+        "id": 2,
+        "net_cents": 1080000,
+        "notes": "",
+        "package_id": 1,
+        "per_guest_cents": 12000,
+        "status": "sent",
+        "valid_until": null,
+        "vat_cents": 194400
+      }
+    ],
+    "recipe_lines": [
+      {
+        "id": 1,
+        "ingredient_id": 3,
+        "menu_item_id": 1,
+        "qty_per_guest_milli": 120
+      },
+      {
+        "id": 2,
+        "ingredient_id": 1,
+        "menu_item_id": 2,
+        "qty_per_guest_milli": 250
+      },
+      {
+        "id": 3,
+        "ingredient_id": 2,
+        "menu_item_id": 3,
+        "qty_per_guest_milli": 90
+      },
+      {
+        "id": 4,
+        "ingredient_id": 4,
+        "menu_item_id": 4,
+        "qty_per_guest_milli": 50
+      }
+    ],
+    "settings": [],
+    "staff": [
+      {
+        "active": 1,
+        "email": "",
+        "hourly_rate_cents": 12000,
+        "id": 1,
+        "name": "Demo Chef",
+        "notes": "",
+        "phone": "050-0000020",
+        "role": "chef"
+      },
+      {
+        "active": 1,
+        "email": "",
+        "hourly_rate_cents": 4500,
+        "id": 2,
+        "name": "Demo Waiter",
+        "notes": "",
+        "phone": "050-0000021",
+        "role": "waiter"
+      }
+    ],
+    "staff_assignments": [
+      {
+        "cost_cents": 108000,
+        "end_at": "2027-01-10T23:00:00",
+        "event_id": 1,
+        "hourly_rate_cents": 12000,
+        "id": 1,
+        "notes": "",
+        "role": "chef",
+        "staff_id": 1,
+        "start_at": "2027-01-10T14:00:00",
+        "status": "assigned"
+      },
+      {
+        "cost_cents": 27000,
+        "end_at": "2027-01-10T23:00:00",
+        "event_id": 1,
+        "hourly_rate_cents": 4500,
+        "id": 2,
+        "notes": "",
+        "role": "waiter",
+        "staff_id": 2,
+        "start_at": "2027-01-10T17:00:00",
+        "status": "assigned"
+      }
+    ],
+    "venues": [
+      {
+        "active": 1,
+        "address": "1 Demo Street, Demo Town",
+        "capacity": 400,
+        "contact_name": "Demo Manager",
+        "id": 1,
+        "name": "Demo Garden Hall",
+        "notes": "",
+        "phone": "050-0000010"
+      },
+      {
+        "active": 1,
+        "address": "",
+        "capacity": 120,
+        "contact_name": "",
+        "id": 2,
+        "name": "Demo Rooftop",
+        "notes": "",
+        "phone": ""
+      }
+    ]
+  },
+  "version": 1
+}
