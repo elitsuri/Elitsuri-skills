@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weddingdesk-pro"
+version = "1.0.0"
+description = "Local-first wedding and event planning studio management: couples with a lead-to-completed pipeline, vendors with contract/deposit tracking and insurance-expiry warnings, conflict-safe vendor booking, budgets with planned-vs-actual, contingency and per-guest cost, guest lists with RSVP, households, meals, dietary flags and capacity-enforced seating, planning checklists and day-of run sheets, client payment schedules, vendor payments due, cancellation refund tiers, sequential VAT invoices, staff assignments and commission payroll, decor/rental inventory with same-date reservation conflicts and damage fees, reports, CSV import/export and JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["wedding", "event-planning", "rsvp", "seating", "vendors", "budget", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+weddingdesk = "weddingdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

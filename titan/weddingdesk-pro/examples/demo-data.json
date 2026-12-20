@@ -1,0 +1,750 @@
+{
+  "settings": {
+    "business_name": "Willow & Vine Weddings",
+    "currency": "USD",
+    "vat_bps": "0",
+    "contingency_percent": "10",
+    "deposit_percent": "30"
+  },
+  "staff": [
+    {
+      "name": "Ruth Callahan",
+      "role": "lead-planner",
+      "email": "ruth@example.com",
+      "phone": "555-0111",
+      "hourly_rate_cents": 6500,
+      "commission_bps": 500
+    },
+    {
+      "name": "Priya Nair",
+      "role": "planner",
+      "email": "priya@example.com",
+      "phone": "555-0112",
+      "hourly_rate_cents": 4500,
+      "commission_bps": 300
+    },
+    {
+      "name": "Tom Becker",
+      "role": "coordinator",
+      "email": "tom@example.com",
+      "phone": "555-0113",
+      "hourly_rate_cents": 3200,
+      "commission_bps": 0
+    },
+    {
+      "name": "June Park",
+      "role": "designer",
+      "email": "june@example.com",
+      "phone": "555-0114",
+      "hourly_rate_cents": 4000,
+      "commission_bps": 200
+    }
+  ],
+  "vendors": [
+    {
+      "name": "Rosewood Manor",
+      "category": "venue",
+      "contact_name": "Helen Voss",
+      "email": "events@rosewood.example.com",
+      "phone": "555-0201",
+      "rating": 5,
+      "insurance_expires_on_in_days": 210,
+      "license_expires_on_in_days": 400
+    },
+    {
+      "name": "Golden Fork Catering",
+      "category": "catering",
+      "contact_name": "Marco Ruiz",
+      "email": "hello@goldenfork.example.com",
+      "phone": "555-0202",
+      "rating": 5,
+      "insurance_expires_on_in_days": 25,
+      "license_expires_on_in_days": 180
+    },
+    {
+      "name": "Lumen Photo Studio",
+      "category": "photo",
+      "contact_name": "Sara Lind",
+      "email": "book@lumen.example.com",
+      "phone": "555-0203",
+      "rating": 5,
+      "insurance_expires_on_in_days": 300
+    },
+    {
+      "name": "Everframe Films",
+      "category": "video",
+      "contact_name": "Jon Hale",
+      "email": "jon@everframe.example.com",
+      "phone": "555-0204",
+      "rating": 4,
+      "insurance_expires_on_in_days": 150
+    },
+    {
+      "name": "DJ Nova",
+      "category": "music",
+      "contact_name": "Nova Reyes",
+      "email": "nova@example.com",
+      "phone": "555-0205",
+      "rating": 5,
+      "insurance_expires_on_in_days": 90
+    },
+    {
+      "name": "Petal & Stem",
+      "category": "florist",
+      "contact_name": "Iris Chen",
+      "email": "iris@petalstem.example.com",
+      "phone": "555-0206",
+      "rating": 5
+    },
+    {
+      "name": "Sugar Atelier",
+      "category": "cake",
+      "contact_name": "Marta Vidal",
+      "email": "orders@sugaratelier.example.com",
+      "phone": "555-0207",
+      "rating": 4,
+      "license_expires_on_in_days": 120
+    },
+    {
+      "name": "Glow Beauty Team",
+      "category": "makeup",
+      "contact_name": "Ana Sousa",
+      "email": "ana@glow.example.com",
+      "phone": "555-0208",
+      "rating": 5
+    },
+    {
+      "name": "Rev. Daniel Moore",
+      "category": "officiant",
+      "contact_name": "Daniel Moore",
+      "email": "daniel@example.com",
+      "phone": "555-0209",
+      "rating": 5,
+      "license_expires_on_in_days": 500
+    },
+    {
+      "name": "Cityline Cars",
+      "category": "transport",
+      "contact_name": "Omar Haddad",
+      "email": "book@cityline.example.com",
+      "phone": "555-0210",
+      "rating": 4,
+      "insurance_expires_on_in_days": 60
+    }
+  ],
+  "inventory": [
+    {
+      "sku": "DEC-ARCH",
+      "name": "Wooden ceremony arch",
+      "category": "ceremony",
+      "quantity": 2,
+      "replacement_cents": 45000
+    },
+    {
+      "sku": "DEC-CANDLE",
+      "name": "Glass candle holders (set of 10)",
+      "category": "decor",
+      "quantity": 30,
+      "replacement_cents": 2500
+    },
+    {
+      "sku": "LIN-NAPKIN",
+      "name": "Linen napkins (pack of 50)",
+      "category": "linen",
+      "quantity": 12,
+      "replacement_cents": 6000
+    },
+    {
+      "sku": "LGT-STRING",
+      "name": "String light strands",
+      "category": "lighting",
+      "quantity": 20,
+      "replacement_cents": 4000
+    },
+    {
+      "sku": "SGN-WELCOME",
+      "name": "Welcome sign easel",
+      "category": "signage",
+      "quantity": 3,
+      "replacement_cents": 9000
+    }
+  ],
+  "weddings": [
+    {
+      "partner1_name": "Emma Wilson",
+      "partner2_name": "Jack Murphy",
+      "email": "emma.jack@example.com",
+      "phone": "555-0301",
+      "wedding_in_days": 75,
+      "venue_name": "Rosewood Manor",
+      "venue_capacity": 180,
+      "guest_estimate": 140,
+      "package_tier": "full",
+      "package_price_cents": 650000,
+      "status": "planning",
+      "source": "referral",
+      "notes": "Garden ceremony, barn reception.",
+      "vendor_bookings": [
+        {
+          "vendor": "Rosewood Manor",
+          "contract_status": "contracted",
+          "total_cents": 850000,
+          "deposit_cents": 255000,
+          "deposit_due_on_in_days": -40,
+          "balance_due_on_in_days": 61,
+          "arrival_time": "09:00"
+        },
+        {
+          "vendor": "Golden Fork Catering",
+          "contract_status": "contracted",
+          "total_cents": 1120000,
+          "deposit_cents": 336000,
+          "deposit_due_on_in_days": -30,
+          "balance_due_on_in_days": 68,
+          "arrival_time": "13:00"
+        },
+        {
+          "vendor": "Lumen Photo Studio",
+          "contract_status": "contracted",
+          "total_cents": 380000,
+          "deposit_cents": 114000,
+          "deposit_due_on_in_days": -20,
+          "balance_due_on_in_days": 75,
+          "arrival_time": "11:00"
+        },
+        {
+          "vendor": "DJ Nova",
+          "contract_status": "contracted",
+          "total_cents": 150000,
+          "deposit_cents": 45000,
+          "deposit_due_on_in_days": -10,
+          "balance_due_on_in_days": 75,
+          "arrival_time": "15:00"
+        },
+        {
+          "vendor": "Petal & Stem",
+          "contract_status": "quoted",
+          "total_cents": 240000,
+          "deposit_cents": 72000,
+          "deposit_due_on_in_days": 14,
+          "balance_due_on_in_days": 68,
+          "arrival_time": "10:00"
+        }
+      ],
+      "budget": [
+        {
+          "category": "venue",
+          "description": "Rosewood Manor rental",
+          "planned_cents": 850000,
+          "actual_cents": 850000
+        },
+        {
+          "category": "catering",
+          "description": "Dinner for 140",
+          "planned_cents": 1100000,
+          "actual_cents": 1120000
+        },
+        {
+          "category": "photo",
+          "description": "8h coverage + album",
+          "planned_cents": 380000,
+          "actual_cents": 380000
+        },
+        {
+          "category": "music",
+          "description": "DJ Nova",
+          "planned_cents": 150000,
+          "actual_cents": 150000
+        },
+        {
+          "category": "flowers",
+          "description": "Bouquets and centerpieces",
+          "planned_cents": 220000,
+          "actual_cents": 240000
+        },
+        {
+          "category": "cake",
+          "description": "Three-tier cake",
+          "planned_cents": 65000,
+          "actual_cents": 0
+        },
+        {
+          "category": "planner",
+          "description": "Full planning package",
+          "planned_cents": 650000,
+          "actual_cents": 650000
+        }
+      ],
+      "tables": [
+        {
+          "name": "Table 1",
+          "capacity": 10
+        },
+        {
+          "name": "Table 2",
+          "capacity": 10
+        },
+        {
+          "name": "Table 3",
+          "capacity": 10
+        }
+      ],
+      "guests": [
+        {
+          "name": "Ava Thompson",
+          "household": "Thompson",
+          "email": "guest1@example.com",
+          "side": "partner2",
+          "rsvp_status": "confirmed",
+          "plus_one": true,
+          "plus_one_name": "Guest of Ava",
+          "meal": "chicken",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 1"
+        },
+        {
+          "name": "Liam Carter",
+          "household": "Carter",
+          "email": "guest2@example.com",
+          "side": "partner1",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "beef",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 1"
+        },
+        {
+          "name": "Sophia Reed",
+          "household": "Reed",
+          "email": "guest3@example.com",
+          "side": "partner2",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "vegetarian",
+          "dietary": "",
+          "allergies": "peanuts",
+          "table": "Table 1"
+        },
+        {
+          "name": "Noah Brooks",
+          "household": "Brooks",
+          "email": "guest4@example.com",
+          "side": "partner1",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "fish",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 1"
+        },
+        {
+          "name": "Mia Lawson",
+          "household": "Lawson",
+          "email": "guest5@example.com",
+          "side": "partner2",
+          "rsvp_status": "confirmed",
+          "plus_one": true,
+          "plus_one_name": "Guest of Mia",
+          "meal": "vegan",
+          "dietary": "gluten-free",
+          "allergies": "",
+          "table": "Table 1"
+        },
+        {
+          "name": "Ethan Ward",
+          "household": "Ward",
+          "email": "guest6@example.com",
+          "side": "partner1",
+          "rsvp_status": "maybe",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "",
+          "dietary": "",
+          "allergies": ""
+        },
+        {
+          "name": "Isabella Ford",
+          "household": "Ford",
+          "email": "guest7@example.com",
+          "side": "partner2",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "chicken",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 1"
+        },
+        {
+          "name": "Lucas Grant",
+          "household": "Grant",
+          "email": "guest8@example.com",
+          "side": "partner1",
+          "rsvp_status": "declined",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "",
+          "dietary": "",
+          "allergies": ""
+        },
+        {
+          "name": "Amelia Ross",
+          "household": "Ross",
+          "email": "guest9@example.com",
+          "side": "partner2",
+          "rsvp_status": "confirmed",
+          "plus_one": true,
+          "plus_one_name": "Guest of Amelia",
+          "meal": "beef",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 2"
+        },
+        {
+          "name": "James Holt",
+          "household": "Holt",
+          "email": "guest10@example.com",
+          "side": "partner1",
+          "rsvp_status": "no-reply",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "",
+          "dietary": "",
+          "allergies": ""
+        },
+        {
+          "name": "Evelyn Shaw",
+          "household": "Shaw",
+          "email": "guest11@example.com",
+          "side": "partner2",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "fish",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 2"
+        },
+        {
+          "name": "Benjamin Cole",
+          "household": "Cole",
+          "email": "guest12@example.com",
+          "side": "partner1",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "chicken",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 2"
+        },
+        {
+          "name": "Harper Lane",
+          "household": "Lane",
+          "email": "guest13@example.com",
+          "side": "partner2",
+          "rsvp_status": "invited",
+          "plus_one": true,
+          "plus_one_name": "Guest of Harper",
+          "meal": "",
+          "dietary": "",
+          "allergies": ""
+        },
+        {
+          "name": "Henry Moss",
+          "household": "Moss",
+          "email": "guest14@example.com",
+          "side": "partner1",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "beef",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 2"
+        },
+        {
+          "name": "Ella Quinn",
+          "household": "Quinn",
+          "email": "guest15@example.com",
+          "side": "partner2",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "vegetarian",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 2"
+        },
+        {
+          "name": "Daniel Price",
+          "household": "Price",
+          "email": "guest16@example.com",
+          "side": "partner1",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "chicken",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 2"
+        },
+        {
+          "name": "Grace Nolan",
+          "household": "Nolan",
+          "email": "guest17@example.com",
+          "side": "partner2",
+          "rsvp_status": "maybe",
+          "plus_one": true,
+          "plus_one_name": "Guest of Grace",
+          "meal": "",
+          "dietary": "",
+          "allergies": ""
+        },
+        {
+          "name": "Samuel Ortiz",
+          "household": "Ortiz",
+          "email": "guest18@example.com",
+          "side": "partner1",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "fish",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 3"
+        },
+        {
+          "name": "Chloe Bennett",
+          "household": "Bennett",
+          "email": "guest19@example.com",
+          "side": "partner2",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "vegan",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 3"
+        },
+        {
+          "name": "David Kim",
+          "household": "Kim",
+          "email": "guest20@example.com",
+          "side": "partner1",
+          "rsvp_status": "confirmed",
+          "plus_one": false,
+          "plus_one_name": "",
+          "meal": "beef",
+          "dietary": "",
+          "allergies": "",
+          "table": "Table 3"
+        }
+      ],
+      "checklist": true,
+      "payment_schedule": true,
+      "pay_client_deposit": true,
+      "timeline": [
+        {
+          "title": "Venue access and setup",
+          "kind": "setup",
+          "start_time": "09:00",
+          "duration_minutes": 120,
+          "vendor": "Rosewood Manor"
+        },
+        {
+          "title": "Florist delivery",
+          "kind": "vendor-arrival",
+          "start_time": "10:00",
+          "duration_minutes": 45,
+          "vendor": "Petal & Stem"
+        },
+        {
+          "title": "Photographer arrives",
+          "kind": "vendor-arrival",
+          "start_time": "11:00",
+          "duration_minutes": 30,
+          "vendor": "Lumen Photo Studio"
+        },
+        {
+          "title": "Ceremony",
+          "kind": "ceremony",
+          "start_time": "16:00",
+          "duration_minutes": 30
+        },
+        {
+          "title": "Cocktail hour and photos",
+          "kind": "photos",
+          "start_time": "16:30",
+          "duration_minutes": 60
+        },
+        {
+          "title": "Reception dinner",
+          "kind": "meal",
+          "start_time": "18:00",
+          "duration_minutes": 90
+        },
+        {
+          "title": "First dance",
+          "kind": "dance",
+          "start_time": "19:30",
+          "duration_minutes": 15
+        },
+        {
+          "title": "Cake cutting",
+          "kind": "cake",
+          "start_time": "20:30",
+          "duration_minutes": 15
+        }
+      ],
+      "assignments": [
+        {
+          "staff": "Ruth Callahan",
+          "role": "lead-planner",
+          "hours_x100": 1000
+        },
+        {
+          "staff": "Tom Becker",
+          "role": "coordinator",
+          "hours_x100": 900
+        }
+      ],
+      "reservations": [
+        {
+          "sku": "DEC-ARCH",
+          "quantity": 1
+        },
+        {
+          "sku": "DEC-CANDLE",
+          "quantity": 14
+        },
+        {
+          "sku": "LGT-STRING",
+          "quantity": 10
+        }
+      ],
+      "pay_vendor_deposits": true,
+      "complete_past_tasks": true
+    },
+    {
+      "partner1_name": "Olivia Chen",
+      "partner2_name": "Marcus Webb",
+      "email": "olivia.marcus@example.com",
+      "phone": "555-0302",
+      "wedding_in_days": 160,
+      "venue_name": "Lakeside Pavilion",
+      "venue_capacity": 120,
+      "guest_estimate": 90,
+      "package_tier": "partial",
+      "package_price_cents": 380000,
+      "status": "booked",
+      "source": "instagram",
+      "notes": "Sunset ceremony.",
+      "vendor_bookings": [
+        {
+          "vendor": "Everframe Films",
+          "contract_status": "contracted",
+          "total_cents": 320000,
+          "deposit_cents": 96000,
+          "deposit_due_on_in_days": 7,
+          "balance_due_on_in_days": 153,
+          "arrival_time": "14:00"
+        },
+        {
+          "vendor": "Sugar Atelier",
+          "contract_status": "inquiry",
+          "total_cents": 58000,
+          "deposit_cents": 0
+        }
+      ],
+      "budget": [
+        {
+          "category": "venue",
+          "description": "Lakeside Pavilion",
+          "planned_cents": 600000,
+          "actual_cents": 600000
+        },
+        {
+          "category": "video",
+          "description": "Highlight film",
+          "planned_cents": 320000,
+          "actual_cents": 320000
+        },
+        {
+          "category": "cake",
+          "description": "Cake",
+          "planned_cents": 58000,
+          "actual_cents": 0
+        }
+      ],
+      "tables": [
+        {
+          "name": "Table 1",
+          "capacity": 10
+        }
+      ],
+      "guests": [
+        {
+          "name": "Nina Webb",
+          "household": "Webb",
+          "rsvp_status": "confirmed",
+          "meal": "fish",
+          "table": "Table 1"
+        },
+        {
+          "name": "Paul Chen",
+          "household": "Chen",
+          "rsvp_status": "invited"
+        }
+      ],
+      "checklist": true,
+      "payment_schedule": true,
+      "assignments": [
+        {
+          "staff": "Priya Nair",
+          "role": "planner",
+          "hours_x100": 800
+        }
+      ],
+      "reservations": [
+        {
+          "sku": "SGN-WELCOME",
+          "quantity": 1
+        }
+      ],
+      "pay_vendor_deposits": true,
+      "complete_past_tasks": true
+    },
+    {
+      "partner1_name": "Hannah Lee",
+      "partner2_name": "Owen Doyle",
+      "email": "hannah@example.com",
+      "phone": "555-0303",
+      "wedding_in_days": 240,
+      "venue_name": "",
+      "guest_estimate": 200,
+      "package_tier": "luxury",
+      "package_price_cents": 1200000,
+      "status": "consultation",
+      "source": "venue",
+      "notes": "Wants a castle venue shortlist."
+    },
+    {
+      "partner1_name": "Zoe Martin",
+      "partner2_name": "Leo Fischer",
+      "email": "zoe@example.com",
+      "phone": "555-0304",
+      "wedding_in_days": 320,
+      "guest_estimate": 80,
+      "package_tier": "day-of",
+      "package_price_cents": 180000,
+      "status": "lead",
+      "source": "website"
+    }
+  ]
+}
