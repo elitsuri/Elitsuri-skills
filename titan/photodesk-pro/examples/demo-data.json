@@ -1,0 +1,399 @@
+{
+  "bookings": [
+    {
+      "client": "Emma Wilson",
+      "final_status": "delivered",
+      "gear": [
+        "Canon EOS R5",
+        "RF 85mm f/1.2"
+      ],
+      "orders": [
+        {
+          "description": "8x10 fine-art prints (set of 4)",
+          "lab_cost_cents": 1400,
+          "product_type": "print",
+          "quantity": 4,
+          "status": "ordered",
+          "unit_price_cents": 4500,
+          "vendor": "ProLab"
+        }
+      ],
+      "package": "Family Session",
+      "pay_all": true,
+      "photographer": "Maya Chen",
+      "proof": {
+        "proof_selected": 18,
+        "proof_total": 60
+      },
+      "shoot_in_days": -40,
+      "sign_contract": true,
+      "space": "Studio A",
+      "start": "10:00",
+      "status": "booked"
+    },
+    {
+      "client": "Sofia Rossi",
+      "final_status": "proofing",
+      "gear": [
+        "Sony A7 IV"
+      ],
+      "package": "Newborn Session",
+      "pay_deposit": true,
+      "photographer": "Priya Nair",
+      "proof": {
+        "proof_selected": 24,
+        "proof_total": 45
+      },
+      "shoot_in_days": -9,
+      "shoot_weekday": 2,
+      "sign_contract": true,
+      "space": "Backdrop Bay",
+      "start": "10:00",
+      "status": "booked"
+    },
+    {
+      "client": "Acme Legal LLP",
+      "final_status": "editing",
+      "gear": [
+        "Profoto B10"
+      ],
+      "package": "Corporate Headshots",
+      "pay_all": true,
+      "photographer": "Jonas Weber",
+      "shoot_in_days": -4,
+      "shoot_weekday": 3,
+      "sign_contract": true,
+      "space": "Studio A",
+      "start": "09:00",
+      "status": "booked"
+    },
+    {
+      "addons": [
+        {
+          "name": "Second shooter",
+          "price_cents": 45000
+        }
+      ],
+      "client": "Jack Murphy",
+      "gear": [
+        "Canon EOS R5",
+        "Profoto B10"
+      ],
+      "location": "Rosewood Manor",
+      "location_type": "on-location",
+      "package": "Wedding Day",
+      "pay_deposit": true,
+      "photographer": "Maya Chen",
+      "shoot_in_days": 45,
+      "sign_contract": true,
+      "staff": [
+        {
+          "flat_fee_cents": 35000,
+          "hours_minutes": 480,
+          "photographer": "Jonas Weber",
+          "role": "second-shooter"
+        }
+      ],
+      "start": "11:00",
+      "status": "booked",
+      "travel_km": 55,
+      "travel_min": 45
+    },
+    {
+      "client": "Emma Wilson",
+      "location": "Studio garden",
+      "location_type": "outdoor",
+      "package": "Mini Session",
+      "pay_deposit": true,
+      "photographer": "Maya Chen",
+      "shoot_in_days": 12,
+      "space": "Garden Terrace",
+      "start": "16:00",
+      "status": "booked"
+    },
+    {
+      "client": "Noah Kim",
+      "location": "Riverside Park",
+      "location_type": "outdoor",
+      "package": "Family Session",
+      "photographer": "Maya Chen",
+      "shoot_in_days": 20,
+      "start": "10:00",
+      "status": "inquiry",
+      "travel_km": 25
+    }
+  ],
+  "clients": [
+    {
+      "client_type": "family",
+      "email": "emma@example.com",
+      "lead_status": "client",
+      "model_release": "signed",
+      "name": "Emma Wilson",
+      "phone": "555-1001",
+      "source": "referral"
+    },
+    {
+      "client_type": "wedding",
+      "email": "jack@example.com",
+      "lead_status": "booked",
+      "name": "Jack Murphy",
+      "phone": "555-1002",
+      "source": "instagram"
+    },
+    {
+      "client_type": "newborn",
+      "email": "sofia@example.com",
+      "lead_status": "booked",
+      "name": "Sofia Rossi",
+      "phone": "555-1003",
+      "source": "website"
+    },
+    {
+      "client_type": "corporate",
+      "email": "office@acme.example.com",
+      "lead_status": "client",
+      "name": "Acme Legal LLP",
+      "phone": "555-1004",
+      "source": "google"
+    },
+    {
+      "client_type": "portrait",
+      "email": "liam@example.com",
+      "lead_status": "quoted",
+      "name": "Liam O'Brien",
+      "next_followup_date": "2020-01-01",
+      "phone": "555-1005",
+      "source": "fair"
+    },
+    {
+      "client_type": "family",
+      "email": "noah@example.com",
+      "lead_status": "contacted",
+      "name": "Noah Kim",
+      "phone": "555-1006",
+      "source": "repeat"
+    }
+  ],
+  "expenses": [
+    {
+      "amount_cents": 5600,
+      "category": "lab",
+      "description": "Fine-art print run",
+      "expense_days_ago": 30,
+      "vendor": "ProLab"
+    },
+    {
+      "amount_cents": 2000,
+      "category": "software",
+      "description": "Gallery hosting",
+      "expense_days_ago": 15,
+      "vendor": "GalleryCloud"
+    },
+    {
+      "amount_cents": 3200,
+      "category": "travel",
+      "description": "Mileage to client office",
+      "expense_days_ago": 4
+    }
+  ],
+  "gear": [
+    {
+      "category": "camera",
+      "name": "Canon EOS R5",
+      "replacement_cents": 389900,
+      "serial": "CR5-001"
+    },
+    {
+      "category": "camera",
+      "name": "Sony A7 IV",
+      "replacement_cents": 249900,
+      "serial": "SA7-002"
+    },
+    {
+      "category": "lens",
+      "name": "RF 85mm f/1.2",
+      "replacement_cents": 269900,
+      "serial": "L85-010"
+    },
+    {
+      "category": "lighting",
+      "name": "Profoto B10",
+      "replacement_cents": 159900,
+      "serial": "PB10-020"
+    },
+    {
+      "category": "backdrop",
+      "name": "Seamless white backdrop",
+      "replacement_cents": 18000
+    },
+    {
+      "category": "camera",
+      "maintenance_until_in_days": 9,
+      "name": "Nikon Z6 (service)",
+      "replacement_cents": 199900,
+      "serial": "NZ6-003",
+      "status": "maintenance"
+    }
+  ],
+  "gift_cards": [
+    {
+      "amount_cents": 15000,
+      "code": "GC-DEMO-100",
+      "expires_in_days": 300,
+      "purchaser": "Emma Wilson",
+      "recipient": "Noah Kim"
+    }
+  ],
+  "packages": [
+    {
+      "addons": [
+        {
+          "name": "Extra hour",
+          "price_cents": 12000
+        },
+        {
+          "name": "Fine-art album 10x10",
+          "price_cents": 29000
+        }
+      ],
+      "deposit_percent": 30,
+      "duration_min": 60,
+      "included_digitals": 15,
+      "included_prints": 2,
+      "name": "Family Session",
+      "price_cents": 35000,
+      "session_type": "family",
+      "turnaround_days": 10
+    },
+    {
+      "addons": [
+        {
+          "name": "Second shooter",
+          "price_cents": 45000
+        },
+        {
+          "name": "Engagement session",
+          "price_cents": 30000
+        }
+      ],
+      "deposit_percent": 30,
+      "duration_min": 480,
+      "included_digitals": 400,
+      "included_prints": 20,
+      "name": "Wedding Day",
+      "price_cents": 240000,
+      "session_type": "wedding",
+      "turnaround_days": 30
+    },
+    {
+      "deposit_percent": 50,
+      "duration_min": 120,
+      "included_digitals": 20,
+      "included_prints": 5,
+      "name": "Newborn Session",
+      "price_cents": 45000,
+      "session_type": "newborn",
+      "turnaround_days": 14
+    },
+    {
+      "deposit_percent": 50,
+      "duration_min": 180,
+      "included_digitals": 30,
+      "included_prints": 0,
+      "name": "Corporate Headshots",
+      "price_cents": 90000,
+      "session_type": "corporate",
+      "turnaround_days": 7
+    },
+    {
+      "deposit_percent": 100,
+      "duration_min": 20,
+      "included_digitals": 5,
+      "included_prints": 0,
+      "name": "Mini Session",
+      "price_cents": 12000,
+      "session_type": "mini",
+      "turnaround_days": 5
+    }
+  ],
+  "packs": [
+    {
+      "client": "Emma Wilson",
+      "expires_in_days": 365,
+      "name": "Mini pack x4",
+      "price_cents": 40000,
+      "total_credits": 4
+    }
+  ],
+  "photographers": [
+    {
+      "commission_bps": 1000,
+      "email": "maya@example.com",
+      "insurance_expires_on_in_days": 240,
+      "license_expires_on_in_days": 400,
+      "name": "Maya Chen",
+      "phone": "555-0101",
+      "specialties": "weddings, families",
+      "work_days": "0,1,2,3,4,5,6",
+      "work_end": "20:00",
+      "work_start": "08:00"
+    },
+    {
+      "commission_bps": 800,
+      "email": "jonas@example.com",
+      "insurance_expires_on_in_days": 20,
+      "name": "Jonas Weber",
+      "phone": "555-0102",
+      "specialties": "corporate, commercial",
+      "work_days": "0,1,2,3,4,5",
+      "work_end": "19:00",
+      "work_start": "08:00"
+    },
+    {
+      "commission_bps": 0,
+      "email": "priya@example.com",
+      "name": "Priya Nair",
+      "phone": "555-0103",
+      "specialties": "newborn, maternity",
+      "work_days": "0,1,2,3,4",
+      "work_end": "17:00",
+      "work_start": "09:00"
+    }
+  ],
+  "settings": {
+    "business_name": "Northlight Photo Studio",
+    "currency": "USD",
+    "deposit_percent": "30",
+    "free_travel_km": "15",
+    "travel_fee_per_km_cents": "80",
+    "vat_bps": "0"
+  },
+  "spaces": [
+    {
+      "capacity": 12,
+      "name": "Studio A",
+      "space_type": "studio-room"
+    },
+    {
+      "capacity": 6,
+      "name": "Backdrop Bay",
+      "space_type": "backdrop-bay"
+    },
+    {
+      "capacity": 30,
+      "name": "Garden Terrace",
+      "space_type": "outdoor-area"
+    }
+  ],
+  "waitlist": [
+    {
+      "client": "Liam O'Brien",
+      "notes": "Wants the garden mini slot",
+      "package": "Family Session",
+      "photographer": "Maya Chen",
+      "preferred_in_days": 12,
+      "start": "16:00"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photodesk-pro"
+version = "1.0.0"
+description = "Local-first photography studio management: clients with a guarded lead pipeline and follow-ups, shoots with photographer/studio-space/gear conflict detection including buffer and travel time, packages and add-ons, contracts and model/minor/print releases gating the shoot, deposit and installment schedules, proofing galleries with extra-image charges, print and album orders with lab margins, equipment inventory with checkout, damage and maintenance tracking, second-shooter assignments and commission payroll, travel fees by distance, cancellation deposit-forfeiture tiers and no-show fees, delivery pipeline stage deadlines with overdue alerts, gift cards, session packs, expenses and profit, sequential VAT invoices, reports, CSV import/export and validated JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["photography", "studio", "booking", "proofing", "invoicing", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+photodesk = "photodesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
