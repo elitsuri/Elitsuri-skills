@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "barberdesk-pro"
+version = "1.0.0"
+description = "Local-first barbershop management: clients with style notes, allergies, minor/guardian rules and chemical consent + patch tests, barbers with license expiry, specialties, working hours and commission, chairs with sanitation blocking, conflict-safe scheduling with buffers, walk-in queue, recurring appointments, deposits with late-cancel/no-show fees, memberships and cut packs, retail inventory, VAT invoices, tips, gift cards, refunds, commission payroll and reports, CSV import/export and JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["barbershop", "barber", "appointments", "walk-ins", "memberships", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+barberdesk = "barberdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
