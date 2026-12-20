@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tailordesk-pro"
+version = "1.0.0"
+description = "Local-first tailoring and alterations studio management: clients with versioned measurement profiles, garment intake with tags that are never reused, a guarded alteration pipeline (intake to picked-up) with rush fees and an unpaid-pickup guard, conflict-safe fitting scheduling, price list by alteration type, deposits and balances, sequential VAT invoices, fabric/notions inventory with consumption and low-stock alerts, tailor assignments with piece-rate payroll, promised-date and overdue alerts, damage claims, unclaimed-item storage fees and disposal, expenses, reports, CSV import/export and validated JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["tailoring", "alterations", "measurements", "fittings", "inventory", "invoicing", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+tailordesk = "tailordesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
