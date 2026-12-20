@@ -1,0 +1,386 @@
+{
+  "appointments": [
+    {
+      "customer_id": 4,
+      "duration_min": 30,
+      "end_at": "2026-12-20T10:30:00",
+      "exam_type_id": 1,
+      "id": 1,
+      "notes": "",
+      "optometrist_id": 1,
+      "price_agorot": 15000,
+      "room_id": 1,
+      "start_at": "2026-12-20T10:00:00",
+      "status": "booked"
+    },
+    {
+      "customer_id": 1,
+      "duration_min": 30,
+      "end_at": "2026-12-21T11:30:00",
+      "exam_type_id": 1,
+      "id": 2,
+      "notes": "",
+      "optometrist_id": 1,
+      "price_agorot": 15000,
+      "room_id": 1,
+      "start_at": "2026-12-21T11:00:00",
+      "status": "booked"
+    }
+  ],
+  "customers": [
+    {
+      "active": 1,
+      "address": "",
+      "birth_year": 1985,
+      "email": "",
+      "id": 1,
+      "name": "Demo Customer One",
+      "notes": "",
+      "phone": "050-0000001"
+    },
+    {
+      "active": 1,
+      "address": "",
+      "birth_year": 1972,
+      "email": "",
+      "id": 2,
+      "name": "Demo Customer Two",
+      "notes": "",
+      "phone": "050-0000002"
+    },
+    {
+      "active": 1,
+      "address": "",
+      "birth_year": 1998,
+      "email": "",
+      "id": 3,
+      "name": "Demo Customer Three",
+      "notes": "",
+      "phone": "050-0000003"
+    },
+    {
+      "active": 1,
+      "address": "",
+      "birth_year": 1960,
+      "email": "",
+      "id": 4,
+      "name": "Demo Customer Four",
+      "notes": "",
+      "phone": "050-0000004"
+    }
+  ],
+  "exam_types": [
+    {
+      "active": 1,
+      "duration_min": 30,
+      "id": 1,
+      "name": "Full eye exam",
+      "price_agorot": 15000,
+      "requires_room": 1
+    }
+  ],
+  "frames": [
+    {
+      "active": 1,
+      "brand": "DemoBrand",
+      "color": "Gold",
+      "cost_agorot": 21000,
+      "id": 1,
+      "model": "Aviator Classic",
+      "price_agorot": 54900,
+      "reorder_level": 1,
+      "size": "58-14",
+      "sku": "DB-AV-58",
+      "stock_qty": 3,
+      "supplier_id": null
+    },
+    {
+      "active": 1,
+      "brand": "DemoBrand",
+      "color": "Tortoise",
+      "cost_agorot": 16000,
+      "id": 2,
+      "model": "Round Retro",
+      "price_agorot": 42900,
+      "reorder_level": 1,
+      "size": "49-21",
+      "sku": "DB-RR-49",
+      "stock_qty": 1,
+      "supplier_id": null
+    },
+    {
+      "active": 1,
+      "brand": "NorthPeak",
+      "color": "Black",
+      "cost_agorot": 26000,
+      "id": 3,
+      "model": "Sport Wrap",
+      "price_agorot": 64900,
+      "reorder_level": 1,
+      "size": "62-15",
+      "sku": "NP-SW-62",
+      "stock_qty": 0,
+      "supplier_id": null
+    }
+  ],
+  "lab_orders": [
+    {
+      "cost_agorot": 12000,
+      "expected_on": "2026-12-25",
+      "id": 1,
+      "notes": "",
+      "order_id": 1,
+      "received_on": "2026-12-20",
+      "reference": "DEMO-LAB-1",
+      "sent_on": "2026-12-20",
+      "status": "received",
+      "supplier_id": 1
+    },
+    {
+      "cost_agorot": 52000,
+      "expected_on": "2026-12-28",
+      "id": 2,
+      "notes": "",
+      "order_id": 2,
+      "received_on": null,
+      "reference": "DEMO-LAB-2",
+      "sent_on": null,
+      "status": "pending",
+      "supplier_id": 1
+    }
+  ],
+  "lenses": [
+    {
+      "active": 1,
+      "coatings": "Anti-reflective, scratch resistant",
+      "cost_agorot": 12000,
+      "id": 1,
+      "lens_type": "single",
+      "name": "Demo Single Vision 1.60 AR",
+      "price_agorot": 39900,
+      "refractive_index": "1.60",
+      "supplier_id": 1
+    },
+    {
+      "active": 1,
+      "coatings": "Anti-reflective, blue-light filter",
+      "cost_agorot": 52000,
+      "id": 2,
+      "lens_type": "progressive",
+      "name": "Demo Progressive 1.67 Premium",
+      "price_agorot": 129900,
+      "refractive_index": "1.67",
+      "supplier_id": 1
+    }
+  ],
+  "note": "Fictional demo data only, mirroring the built-in demo seed (optidesk demo). Every person, phone number, license number and figure is invented. Amounts are integer agorot, gross (18% VAT included) unless vat_inclusive is 0. Optical powers are integer quarter-diopter units (r_sph_q -10 means -2.50 D); pd_tenths is tenths of a millimetre. Demo appointments are booked for today and the next working day at seed time, so dates in a freshly seeded database differ from any static copy.",
+  "optometrists": [
+    {
+      "active": 1,
+      "id": 1,
+      "license_no": "DEMO-OPT-1",
+      "name": "Demo Optometrist",
+      "specialties": "Refraction, contact lenses",
+      "working_hours": "{\"0\": \"09:00-19:00\", \"1\": \"09:00-19:00\", \"2\": \"09:00-19:00\", \"3\": \"09:00-19:00\", \"4\": \"09:00-13:00\", \"6\": \"09:00-19:00\"}"
+    }
+  ],
+  "orders": [
+    {
+      "customer_id": 1,
+      "delivered_on": "2026-12-20",
+      "discount_agorot": 0,
+      "due_on": null,
+      "extras_agorot": 4900,
+      "frame_id": 1,
+      "frame_price_agorot": 54900,
+      "gross_agorot": 139600,
+      "id": 1,
+      "lens_id": 1,
+      "lens_price_agorot": 39900,
+      "lens_qty": 2,
+      "net_agorot": 118305,
+      "notes": "",
+      "paid_agorot": 139600,
+      "prescription_id": 1,
+      "promised_on": "2026-12-27",
+      "status": "delivered",
+      "vat_agorot": 21295,
+      "vat_inclusive": 1
+    },
+    {
+      "customer_id": 2,
+      "delivered_on": null,
+      "discount_agorot": 10000,
+      "due_on": "2026-12-30",
+      "extras_agorot": 0,
+      "frame_id": 2,
+      "frame_price_agorot": 42900,
+      "gross_agorot": 292700,
+      "id": 2,
+      "lens_id": 2,
+      "lens_price_agorot": 129900,
+      "lens_qty": 2,
+      "net_agorot": 248051,
+      "notes": "",
+      "paid_agorot": 80000,
+      "prescription_id": 2,
+      "promised_on": "2026-12-30",
+      "status": "sent_to_lab",
+      "vat_agorot": 44649,
+      "vat_inclusive": 1
+    },
+    {
+      "customer_id": 3,
+      "delivered_on": null,
+      "discount_agorot": 0,
+      "due_on": null,
+      "extras_agorot": 0,
+      "frame_id": 3,
+      "frame_price_agorot": 64900,
+      "gross_agorot": 144700,
+      "id": 3,
+      "lens_id": 1,
+      "lens_price_agorot": 39900,
+      "lens_qty": 2,
+      "net_agorot": 122627,
+      "notes": "",
+      "paid_agorot": 0,
+      "prescription_id": 3,
+      "promised_on": "2027-01-01",
+      "status": "draft",
+      "vat_agorot": 22073,
+      "vat_inclusive": 1
+    }
+  ],
+  "payments": [
+    {
+      "amount_agorot": 50000,
+      "id": 1,
+      "kind": "deposit",
+      "method": "card",
+      "note": "Deposit",
+      "order_id": 1
+    },
+    {
+      "amount_agorot": 89600,
+      "id": 2,
+      "kind": "payment",
+      "method": "card",
+      "note": "",
+      "order_id": 1
+    },
+    {
+      "amount_agorot": 80000,
+      "id": 3,
+      "kind": "deposit",
+      "method": "cash",
+      "note": "Deposit",
+      "order_id": 2
+    }
+  ],
+  "prescriptions": [
+    {
+      "customer_id": 1,
+      "expires_on": "2028-11-20",
+      "id": 1,
+      "issued_on": "2026-11-20",
+      "l_add_q": 0,
+      "l_axis": 175,
+      "l_cyl_q": -2,
+      "l_sph_q": -11,
+      "notes": "",
+      "pd_tenths": 635,
+      "prescriber": "Demo Optometrist",
+      "r_add_q": 0,
+      "r_axis": 180,
+      "r_cyl_q": -3,
+      "r_sph_q": -10
+    },
+    {
+      "customer_id": 2,
+      "expires_on": "2027-01-19",
+      "id": 2,
+      "issued_on": "2025-01-19",
+      "l_add_q": 8,
+      "l_axis": null,
+      "l_cyl_q": 0,
+      "l_sph_q": 6,
+      "notes": "",
+      "pd_tenths": 640,
+      "prescriber": "Demo Optometrist",
+      "r_add_q": 8,
+      "r_axis": null,
+      "r_cyl_q": 0,
+      "r_sph_q": 5
+    },
+    {
+      "customer_id": 3,
+      "expires_on": "2028-09-21",
+      "id": 3,
+      "issued_on": "2026-09-21",
+      "l_add_q": 0,
+      "l_axis": 170,
+      "l_cyl_q": -4,
+      "l_sph_q": -19,
+      "notes": "",
+      "pd_tenths": 610,
+      "prescriber": "External clinic (demo)",
+      "r_add_q": 0,
+      "r_axis": 10,
+      "r_cyl_q": -5,
+      "r_sph_q": -20
+    }
+  ],
+  "rooms": [
+    {
+      "active": 1,
+      "equipment": "Phoropter, slit lamp",
+      "id": 1,
+      "name": "Exam Room 1"
+    }
+  ],
+  "suppliers": [
+    {
+      "active": 1,
+      "contact_name": "",
+      "email": "",
+      "id": 1,
+      "kind": "lab",
+      "name": "Demo Lens Lab",
+      "notes": "",
+      "phone": "03-0000000"
+    },
+    {
+      "active": 1,
+      "contact_name": "",
+      "email": "",
+      "id": 2,
+      "kind": "frames",
+      "name": "Demo Frame Co",
+      "notes": "",
+      "phone": "03-0000001"
+    }
+  ],
+  "waitlist": [
+    {
+      "customer_id": 3,
+      "exam_type_id": 1,
+      "id": 1,
+      "notes": "",
+      "optometrist_id": 1,
+      "preferred_date": "2026-12-21",
+      "status": "waiting"
+    }
+  ],
+  "warranties": [
+    {
+      "frame_expires_on": "2027-12-20",
+      "frame_months": 12,
+      "id": 1,
+      "lens_expires_on": "2028-12-20",
+      "lens_months": 24,
+      "order_id": 1,
+      "starts_on": "2026-12-20"
+    }
+  ]
+}

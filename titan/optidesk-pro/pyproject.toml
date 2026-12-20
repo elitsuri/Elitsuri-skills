@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optidesk-pro"
+version = "1.0.0"
+description = "Local-first optical store management: customers, eye prescriptions with strict optical validation and recalls, frame inventory with audited stock movements, lens catalog, orders with lab tracking, deposits and exact 18% VAT, warranties and claims, conflict-safe eye-exam appointments, waitlist and owner reports. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["optician", "optical", "prescriptions", "inventory", "orders", "appointments", "billing", "sqlite", "local-first"]
+dependencies = []
+
+[project.scripts]
+optidesk = "optidesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
