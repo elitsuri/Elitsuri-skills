@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keydesk-pro"
+version = "1.0.0"
+description = "Local-first locksmith / key-cutting shop management: customers with credit limits, eight kinds of jobs (key cutting by duplication or code, emergency callouts with ID verification before entry, lock installation, rekeying, master-key systems with a key-control registry, safe opening/servicing, automotive transponder programming with VIN records, lock repair) each with a guarded pipeline and QC rework loop, restricted blanks and restricted key-code records with logged reveal, rush and after-hours surcharges, travel fees, deposits, blank/cylinder/hardware inventory with logged stock moves, retail sales with returns, staff licensing/insurance expiry warnings, hourly/piece/commission payroll with rate snapshots, gift cards and store credit with exactly-once ledger, damage claims with aggregate liability caps, unclaimed-items storage fees and disposal policy, sequential VAT invoices, end-of-day reconciliation, reports, CSV import/export and validated JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["locksmith", "key-cutting", "master-key", "local-first"]
+dependencies = []
+
+[project.scripts]
+keydesk = "keydesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
