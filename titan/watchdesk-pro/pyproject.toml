@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "watchdesk-pro"
+version = "1.0.0"
+description = "Local-first watch and clock repair shop management: customers with credit limits, intake tickets with claim numbers, a watch/clock registry (brand, caliber, serial, condition and photo notes, fragile/high-value acknowledgment, insurance value), a guarded received-to-pickup pipeline with estimate-approval gate and timing/water-resistance QC, service catalog (overhaul, battery, crystal, crown, strap, regulation, water-resistance test), rush surcharges, capped discounts, deposits, parts inventory with stock moves, retail sales with exact returns, bench assignments and hourly/piece/commission payroll, gift cards with exactly-once ledger, damage/loss claims with aggregate liability cap, unclaimed-items storage fees, sequential VAT invoices, repair warranties, service history by serial, reports, CSV import/export and validated JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["watch-repair", "clock-repair", "watchmaker", "local-first"]
+dependencies = []
+
+[project.scripts]
+watchdesk = "watchdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
