@@ -1,0 +1,8 @@
+{
+  "basis": {"currency": "USD", "months": 12, "scope": "One room-booking workspace, ten seats, required export, all-in tax basis"},
+  "quotes": [
+    {"vendor": "Birch", "scope_matches": true, "currency_matches": true, "terms_verified": true, "line_items": [{"label": "setup", "kind": "charge", "amount": "120.00"}, {"label": "12 months", "kind": "charge", "amount": "480.00"}, {"label": "tax", "kind": "charge", "amount": "60.00"}, {"label": "one-time credit", "kind": "credit", "amount": "20.00"}], "gaps": []},
+    {"vendor": "Linden", "scope_matches": true, "currency_matches": true, "terms_verified": true, "line_items": [{"label": "12 months", "kind": "charge", "amount": "570.00"}, {"label": "tax", "kind": "charge", "amount": null}], "gaps": []},
+    {"vendor": "Pine", "scope_matches": false, "currency_matches": true, "terms_verified": true, "line_items": [{"label": "all-in 12 months", "kind": "charge", "amount": "490.00"}], "gaps": ["Required export unavailable"]}
+  ]
+}
