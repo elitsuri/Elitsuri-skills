@@ -1,0 +1,13 @@
+{
+  "deadline": "Friday 16:00 local team time",
+  "ordering_verified": true,
+  "exclusive_buckets_verified": true,
+  "buckets": [
+    {"id": "builder-early-week", "total_minutes": 720, "booked_minutes": 240, "reserve_minutes": 60},
+    {"id": "reviewer-late-week", "total_minutes": 360, "booked_minutes": 60, "reserve_minutes": 60}
+  ],
+  "work": [
+    {"id": "implementation", "bucket": "builder-early-week", "base_minutes": 360, "high_minutes": 420},
+    {"id": "acceptance", "bucket": "reviewer-late-week", "base_minutes": 180, "high_minutes": 300}
+  ]
+}
