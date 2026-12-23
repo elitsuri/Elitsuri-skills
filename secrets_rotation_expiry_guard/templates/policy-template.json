@@ -1,0 +1,50 @@
+{
+  "max_rotation_days": {
+    "low": 365,
+    "medium": 180,
+    "high": 90,
+    "critical": 30
+  },
+  "expiry_warn_days": {
+    "low": 7,
+    "medium": 14,
+    "high": 30,
+    "critical": 30
+  },
+  "unused_revoke_days": {
+    "low": 180,
+    "medium": 90,
+    "high": 60,
+    "critical": 30
+  },
+  "max_consumers": {
+    "low": 25,
+    "medium": 10,
+    "high": 5,
+    "critical": 3
+  },
+  "max_overlap_days": {
+    "low": 30,
+    "medium": 14,
+    "high": 7,
+    "critical": 3
+  },
+  "max_human_session_hours": {
+    "low": 24,
+    "medium": 12,
+    "high": 8,
+    "critical": 4
+  },
+  "due_soon_warn_days": 14,
+  "never_used_grace_days": 30,
+  "max_active_versions": 2,
+  "break_glass_test_interval_days": 90,
+  "max_export_age_hours": 72,
+  "future_tolerance_minutes": 5,
+  "min_usage_evidence_rate": 0.9,
+  "min_consumer_evidence_rate": 0.9,
+  "min_fingerprint_evidence_rate": 0.9,
+  "waiver_max_days": 90,
+  "small_inventory_warn_below": 2,
+  "waivers": []
+}

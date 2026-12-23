@@ -1,0 +1,365 @@
+{
+  "generated_at": "2026-12-20T10:00:00Z",
+  "source_system": "vault-inventory-exporter",
+  "services": [
+    {
+      "service_id": "billing-api",
+      "environment": "prod"
+    },
+    {
+      "service_id": "checkout-web",
+      "environment": "prod"
+    },
+    {
+      "service_id": "staging-worker",
+      "environment": "staging"
+    },
+    {
+      "service_id": "ci-runner",
+      "environment": "dev"
+    }
+  ],
+  "secrets": [
+    {
+      "secret_id": "payments-api-key",
+      "fingerprint_ref": "sha256:7061796d656e74732d6170692d6b6579",
+      "kind": "api_key",
+      "sensitivity": "critical",
+      "environment": "prod",
+      "status": "active",
+      "owner": "platform team",
+      "created_at": "2025-01-10T09:00:00Z",
+      "last_rotated_at": "2026-08-01T09:00:00Z",
+      "rotation_interval_days": 30,
+      "declared_next_rotation_due": "2027-06-01",
+      "expires_at": "2026-12-01",
+      "revoked_at": null,
+      "usage": {
+        "last_used_at": "2026-12-20T08:00:00Z",
+        "use_count_30d": 420
+      },
+      "consumers": [
+        {
+          "service_id": "billing-api",
+          "access_level": "admin",
+          "principal_type": "machine"
+        },
+        {
+          "service_id": "checkout-web",
+          "access_level": "admin",
+          "principal_type": "machine"
+        },
+        {
+          "service_id": "staging-worker",
+          "access_level": "write",
+          "principal_type": "machine"
+        },
+        {
+          "service_id": "ci-runner",
+          "access_level": "write",
+          "principal_type": "machine"
+        }
+      ],
+      "scopes": [
+        "payment",
+        "admin"
+      ],
+      "principal_type": "machine",
+      "human_access": null,
+      "storage_class": "env_file",
+      "encrypted_at_rest": true,
+      "access_logging": false,
+      "rotation_mode": "manual",
+      "rotation_evidence": {
+        "verified": false,
+        "old_version_revoked": false,
+        "overlap_window_days": 30
+      },
+      "active_version_count": 3,
+      "break_glass": null
+    },
+    {
+      "secret_id": "shared-key-prod",
+      "fingerprint_ref": "sha256:abababababababababababababababab",
+      "kind": "api_key",
+      "sensitivity": "high",
+      "environment": "prod",
+      "status": "active",
+      "owner": "Dana Levi",
+      "created_at": "2026-09-01T09:00:00Z",
+      "last_rotated_at": "2026-12-01T09:00:00Z",
+      "rotation_interval_days": 60,
+      "declared_next_rotation_due": "2027-01-30",
+      "expires_at": "2027-06-01",
+      "revoked_at": null,
+      "usage": {
+        "last_used_at": "2026-12-20T08:00:00Z",
+        "use_count_30d": 420
+      },
+      "consumers": [
+        {
+          "service_id": "billing-api",
+          "access_level": "write",
+          "principal_type": "machine"
+        }
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "principal_type": "machine",
+      "human_access": null,
+      "storage_class": "vault",
+      "encrypted_at_rest": true,
+      "access_logging": true,
+      "rotation_mode": "auto",
+      "rotation_evidence": {
+        "verified": true,
+        "old_version_revoked": true,
+        "overlap_window_days": 3
+      },
+      "active_version_count": 1,
+      "break_glass": null
+    },
+    {
+      "secret_id": "shared-key-staging",
+      "fingerprint_ref": "sha256:abababababababababababababababab",
+      "kind": "api_key",
+      "sensitivity": "high",
+      "environment": "staging",
+      "status": "active",
+      "owner": "Dana Levi",
+      "created_at": "2026-09-01T09:00:00Z",
+      "last_rotated_at": "2026-12-01T09:00:00Z",
+      "rotation_interval_days": 60,
+      "declared_next_rotation_due": "2027-01-30",
+      "expires_at": "2027-06-01",
+      "revoked_at": null,
+      "usage": {
+        "last_used_at": "2026-12-20T08:00:00Z",
+        "use_count_30d": 420
+      },
+      "consumers": [
+        {
+          "service_id": "staging-worker",
+          "access_level": "write",
+          "principal_type": "machine"
+        }
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "principal_type": "machine",
+      "human_access": null,
+      "storage_class": "vault",
+      "encrypted_at_rest": true,
+      "access_logging": true,
+      "rotation_mode": "auto",
+      "rotation_evidence": {
+        "verified": true,
+        "old_version_revoked": true,
+        "overlap_window_days": 3
+      },
+      "active_version_count": 1,
+      "break_glass": null
+    },
+    {
+      "secret_id": "legacy-admin-password",
+      "fingerprint_ref": "sha256:6c65676163792d61646d696e2d706173",
+      "kind": "password",
+      "sensitivity": "critical",
+      "environment": "prod",
+      "status": "active",
+      "owner": "admin",
+      "created_at": "2025-06-01T09:00:00Z",
+      "last_rotated_at": null,
+      "rotation_interval_days": 365,
+      "declared_next_rotation_due": null,
+      "expires_at": null,
+      "revoked_at": null,
+      "usage": {
+        "last_used_at": null,
+        "use_count_30d": 0
+      },
+      "consumers": [
+        {
+          "service_id": "billing-api",
+          "access_level": "write",
+          "principal_type": "machine"
+        }
+      ],
+      "scopes": [
+        "admin",
+        "root"
+      ],
+      "principal_type": "human",
+      "human_access": {
+        "mfa_enabled": false,
+        "approval_required": false,
+        "max_session_hours": 72
+      },
+      "storage_class": "repo",
+      "encrypted_at_rest": false,
+      "access_logging": true,
+      "rotation_mode": "none",
+      "rotation_evidence": null,
+      "active_version_count": 1,
+      "break_glass": null
+    },
+    {
+      "secret_id": "break-glass-root",
+      "fingerprint_ref": "sha256:627265616b2d676c6173732d726f6f74",
+      "kind": "password",
+      "sensitivity": "critical",
+      "environment": "prod",
+      "status": "active",
+      "owner": "Dana Levi",
+      "created_at": "2026-09-01T09:00:00Z",
+      "last_rotated_at": "2026-12-10T09:00:00Z",
+      "rotation_interval_days": 30,
+      "declared_next_rotation_due": "2027-01-09",
+      "expires_at": "2027-06-01",
+      "revoked_at": null,
+      "usage": null,
+      "consumers": [],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "principal_type": "human",
+      "human_access": {
+        "mfa_enabled": true,
+        "approval_required": true,
+        "max_session_hours": 2
+      },
+      "storage_class": "vault",
+      "encrypted_at_rest": true,
+      "access_logging": true,
+      "rotation_mode": "auto",
+      "rotation_evidence": {
+        "verified": true,
+        "old_version_revoked": true,
+        "overlap_window_days": 3
+      },
+      "active_version_count": 1,
+      "break_glass": {
+        "sealed": false,
+        "alarm_enabled": false,
+        "approval_required": false,
+        "last_tested_at": null
+      }
+    },
+    {
+      "secret_id": "tls-old-cert",
+      "fingerprint_ref": "sha256:746c732d6f6c642d63657274746c732d",
+      "kind": "certificate",
+      "sensitivity": "high",
+      "environment": "prod",
+      "status": "active",
+      "owner": "Maya Rosen",
+      "created_at": "2026-09-01T09:00:00Z",
+      "last_rotated_at": "2026-12-01T09:00:00Z",
+      "rotation_interval_days": 60,
+      "declared_next_rotation_due": "2027-01-30",
+      "expires_at": "2026-11-01",
+      "revoked_at": null,
+      "usage": {
+        "last_used_at": "2026-12-20T08:00:00Z",
+        "use_count_30d": 420
+      },
+      "consumers": [
+        {
+          "service_id": "ghost-service",
+          "access_level": "read",
+          "principal_type": "machine"
+        }
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "principal_type": "machine",
+      "human_access": null,
+      "storage_class": "vault",
+      "encrypted_at_rest": true,
+      "access_logging": true,
+      "rotation_mode": "auto",
+      "rotation_evidence": {
+        "verified": true,
+        "old_version_revoked": true,
+        "overlap_window_days": 3
+      },
+      "active_version_count": 1,
+      "break_glass": null
+    },
+    {
+      "secret_id": "revoked-leaked",
+      "fingerprint_ref": "sha256:7265766f6b65642d6c65616b65647265",
+      "kind": "api_key",
+      "sensitivity": "high",
+      "environment": "prod",
+      "status": "revoked",
+      "owner": "Dana Levi",
+      "created_at": "2026-09-01T09:00:00Z",
+      "last_rotated_at": "2026-12-01T09:00:00Z",
+      "rotation_interval_days": 60,
+      "declared_next_rotation_due": "2027-01-30",
+      "expires_at": "2027-06-01",
+      "revoked_at": "2026-11-01T09:00:00Z",
+      "usage": {
+        "last_used_at": "2026-12-15T09:00:00Z",
+        "use_count_30d": 9
+      },
+      "consumers": [
+        {
+          "service_id": "billing-api",
+          "access_level": "write",
+          "principal_type": "machine"
+        }
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "principal_type": "machine",
+      "human_access": null,
+      "storage_class": "vault",
+      "encrypted_at_rest": true,
+      "access_logging": true,
+      "rotation_mode": "auto",
+      "rotation_evidence": {
+        "verified": true,
+        "old_version_revoked": true,
+        "overlap_window_days": 3
+      },
+      "active_version_count": 1,
+      "break_glass": null,
+      "secret_value": "REDACTED-EXAMPLE-NOT-A-REAL-SECRET"
+    }
+  ],
+  "declared_summary": {
+    "total_secrets": 7,
+    "active_secrets": 6,
+    "overdue_count": 0,
+    "expired_count": 0,
+    "by_tier": {
+      "critical": 1
+    }
+  },
+  "policy": {
+    "max_rotation_days": {
+      "critical": 365
+    },
+    "waivers": [
+      {
+        "rule": "rotation-overdue",
+        "secret_id": "payments-api-key",
+        "approver": "Platform Team",
+        "reason": "ok",
+        "approved_at": "2026-12-01T09:00:00Z",
+        "expires_at": "2027-12-01T09:00:00Z"
+      }
+    ]
+  }
+}

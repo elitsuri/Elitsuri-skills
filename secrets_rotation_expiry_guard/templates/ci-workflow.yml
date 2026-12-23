@@ -1,0 +1,20 @@
+name: secrets-rotation-expiry
+on: [pull_request, schedule]
+jobs:
+  secrets-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gate secrets inventory export (metadata only)
+        run: |
+          python3 scripts/secrets_guard.py check inventory/export.json \
+            --policy inventory/policy.json \
+            --format json
+# Pin actions to full commit SHAs before production use (tags are
+# mutable): replace actions/checkout@v4 and actions/setup-python@v5
+# with actions/<name>@<full-sha>  # vX.Y.Z, and let Dependabot bump them.
+# The export must contain metadata only — a secret value anywhere in it
+# fails the gate as an integrity finding and is never printed.

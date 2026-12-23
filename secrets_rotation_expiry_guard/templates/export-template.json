@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-20T10:00:00Z",
+  "source_system": "replace-with-your-exporter-name",
+  "services": [
+    {
+      "service_id": "billing-api",
+      "environment": "prod"
+    },
+    {
+      "service_id": "staging-worker",
+      "environment": "staging"
+    }
+  ],
+  "secrets": [
+    {
+      "secret_id": "payments-api-key",
+      "fingerprint_ref": "sha256:7061796d656e74732d6170692d6b6579",
+      "kind": "api_key",
+      "sensitivity": "critical",
+      "environment": "prod",
+      "status": "active",
+      "owner": "Dana Levi",
+      "created_at": "2026-09-01T09:00:00Z",
+      "last_rotated_at": "2026-12-10T09:00:00Z",
+      "rotation_interval_days": 30,
+      "declared_next_rotation_due": "2027-01-09",
+      "expires_at": "2027-06-01",
+      "revoked_at": null,
+      "usage": {
+        "last_used_at": "2026-12-20T08:00:00Z",
+        "use_count_30d": 420
+      },
+      "consumers": [
+        {
+          "service_id": "billing-api",
+          "access_level": "write",
+          "principal_type": "machine"
+        }
+      ],
+      "scopes": [
+        "payment"
+      ],
+      "principal_type": "machine",
+      "human_access": null,
+      "storage_class": "vault",
+      "encrypted_at_rest": true,
+      "access_logging": true,
+      "rotation_mode": "auto",
+      "rotation_evidence": {
+        "verified": true,
+        "old_version_revoked": true,
+        "overlap_window_days": 3
+      },
+      "active_version_count": 1,
+      "break_glass": null
+    },
+    {
+      "secret_id": "staging-api-key",
+      "fingerprint_ref": "sha256:73746167696e672d6170692d6b657973",
+      "kind": "api_key",
+      "sensitivity": "medium",
+      "environment": "staging",
+      "status": "active",
+      "owner": "Dana Levi",
+      "created_at": "2026-09-01T09:00:00Z",
+      "last_rotated_at": "2026-11-20T09:00:00Z",
+      "rotation_interval_days": 90,
+      "declared_next_rotation_due": "2027-02-18",
+      "expires_at": "2027-06-01",
+      "revoked_at": null,
+      "usage": {
+        "last_used_at": "2026-12-20T08:00:00Z",
+        "use_count_30d": 420
+      },
+      "consumers": [
+        {
+          "service_id": "staging-worker",
+          "access_level": "write",
+          "principal_type": "machine"
+        }
+      ],
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "principal_type": "machine",
+      "human_access": null,
+      "storage_class": "vault",
+      "encrypted_at_rest": true,
+      "access_logging": true,
+      "rotation_mode": "auto",
+      "rotation_evidence": {
+        "verified": true,
+        "old_version_revoked": true,
+        "overlap_window_days": 3
+      },
+      "active_version_count": 1,
+      "break_glass": null
+    }
+  ],
+  "declared_summary": {
+    "total_secrets": 2,
+    "active_secrets": 2,
+    "overdue_count": 0,
+    "expired_count": 0,
+    "by_tier": {
+      "low": 0,
+      "medium": 1,
+      "high": 0,
+      "critical": 1
+    },
+    "by_environment": {
+      "prod": 1,
+      "staging": 1,
+      "dev": 0,
+      "test": 0,
+      "shared": 0
+    }
+  },
+  "policy": {
+    "waivers": []
+  }
+}
