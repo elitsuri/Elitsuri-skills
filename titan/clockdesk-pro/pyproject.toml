@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clockdesk-pro"
+version = "1.0.0"
+description = "Local-first antique clock restoration studio management: customers with credit limits, a clock registry (longcase, wall, mantel, carriage, cuckoo and tower clocks with maker, circa year, movement, serial markings, provenance, declared value, condition report and photo references), eight kinds of restoration jobs (full overhaul, movement service, case and dial restoration, pendulum/weight work, strike-train repair, appraisal, house calls) each with a guarded pipeline, estimate-approval and deposit gates, a regulation/testing log (beat error, amplitude, rate deviation) that must pass before a clock is ready, parts inventory with logged stock moves, retail sales of restored clocks and parts with discounted-share returns, staff bench assignments, shifts and hourly/piece/commission payroll with rate snapshots, appraisals with valuation history, gift cards and store credit with exactly-once ledger, damage claims with aggregate liability caps, unclaimed-clock storage fees and disposal policy, sequential VAT invoices, reports, CSV import/export and validated JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["clock-restoration", "horology", "antique-clocks", "local-first"]
+dependencies = []
+
+[project.scripts]
+clockdesk = "clockdesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
