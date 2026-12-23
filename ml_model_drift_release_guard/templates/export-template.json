@@ -1,0 +1,419 @@
+{
+  "generated_at": "2026-12-20T10:00:00Z",
+  "environment": "prod",
+  "model": {
+    "model_id": "churn-model",
+    "version": "2.3.0",
+    "artifact_hash": "sha256:aaa111",
+    "training_data_snapshot_id": "snap-2026-12-01",
+    "code_commit": "abc1234",
+    "author": "Alice Author",
+    "trained_at": "2026-12-10T00:00:00Z"
+  },
+  "baseline_model": {
+    "model_id": "churn-model",
+    "version": "2.2.0"
+  },
+  "reference_window": {
+    "start": "2026-11-01T00:00:00Z",
+    "end": "2026-12-01T00:00:00Z",
+    "row_count": 10000
+  },
+  "current_window": {
+    "start": "2026-12-01T00:00:00Z",
+    "end": "2026-12-20T00:00:00Z",
+    "row_count": 8000
+  },
+  "evaluation_window": {
+    "start": "2026-12-05T00:00:00Z",
+    "end": "2026-12-19T00:00:00Z",
+    "row_count": 2000
+  },
+  "features": [
+    {
+      "feature_id": "age_years",
+      "type": "numeric",
+      "reference_type": "numeric",
+      "current_type": "numeric",
+      "in_reference": true,
+      "in_current": true,
+      "reference_bins": {
+        "bin_edges": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100
+        ],
+        "counts": [
+          200,
+          300,
+          300,
+          150,
+          50
+        ]
+      },
+      "current_bins": {
+        "bin_edges": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100
+        ],
+        "counts": [
+          190,
+          310,
+          295,
+          155,
+          50
+        ]
+      },
+      "reference_missing_rate": 0.01,
+      "current_missing_rate": 0.012,
+      "training_mean": 45,
+      "serving_mean": 45.5,
+      "training_std": 10.0,
+      "serving_std": 10.2,
+      "out_of_range_rate": 0.002,
+      "unseen_category_rate": 0.001,
+      "freshness_hours": 2,
+      "importance": 0.2,
+      "univariate_auc": 0.7,
+      "correlation": 0.3,
+      "available_at_prediction": true,
+      "availability_delay_hours": 0,
+      "is_id_like": false,
+      "declared_psi": 0.001089
+    },
+    {
+      "feature_id": "monthly_income",
+      "type": "numeric",
+      "reference_type": "numeric",
+      "current_type": "numeric",
+      "in_reference": true,
+      "in_current": true,
+      "reference_bins": {
+        "bin_edges": [
+          0,
+          1000,
+          2000,
+          3000,
+          4000,
+          5000
+        ],
+        "counts": [
+          100,
+          250,
+          350,
+          200,
+          100
+        ]
+      },
+      "current_bins": {
+        "bin_edges": [
+          0,
+          1000,
+          2000,
+          3000,
+          4000,
+          5000
+        ],
+        "counts": [
+          105,
+          245,
+          345,
+          205,
+          100
+        ]
+      },
+      "reference_missing_rate": 0.01,
+      "current_missing_rate": 0.012,
+      "training_mean": 2500,
+      "serving_mean": 2500.5,
+      "training_std": 10.0,
+      "serving_std": 10.2,
+      "out_of_range_rate": 0.002,
+      "unseen_category_rate": 0.001,
+      "freshness_hours": 2,
+      "importance": 0.2,
+      "univariate_auc": 0.7,
+      "correlation": 0.3,
+      "available_at_prediction": true,
+      "availability_delay_hours": 0,
+      "is_id_like": false,
+      "declared_psi": 0.00054
+    },
+    {
+      "feature_id": "channel",
+      "type": "categorical",
+      "reference_type": "categorical",
+      "current_type": "categorical",
+      "in_reference": true,
+      "in_current": true,
+      "categories": [
+        {
+          "category": "web",
+          "reference_count": 500,
+          "current_count": 490
+        },
+        {
+          "category": "mobile",
+          "reference_count": 300,
+          "current_count": 310
+        },
+        {
+          "category": "store",
+          "reference_count": 200,
+          "current_count": 200
+        }
+      ],
+      "reference_missing_rate": 0.005,
+      "current_missing_rate": 0.006,
+      "out_of_range_rate": 0.0,
+      "unseen_category_rate": 0.001,
+      "freshness_hours": 1,
+      "importance": 0.15,
+      "univariate_auc": 0.65,
+      "correlation": 0.2,
+      "available_at_prediction": true,
+      "availability_delay_hours": 0,
+      "is_id_like": false,
+      "declared_psi": 0.00053
+    },
+    {
+      "feature_id": "tenure_months",
+      "type": "numeric",
+      "reference_type": "numeric",
+      "current_type": "numeric",
+      "in_reference": true,
+      "in_current": true,
+      "reference_bins": {
+        "bin_edges": [
+          0,
+          12,
+          24,
+          36,
+          60
+        ],
+        "counts": [
+          250,
+          250,
+          250,
+          250
+        ]
+      },
+      "current_bins": {
+        "bin_edges": [
+          0,
+          12,
+          24,
+          36,
+          60
+        ],
+        "counts": [
+          245,
+          255,
+          248,
+          252
+        ]
+      },
+      "reference_missing_rate": 0.01,
+      "current_missing_rate": 0.012,
+      "training_mean": 30,
+      "serving_mean": 30.5,
+      "training_std": 10.0,
+      "serving_std": 10.2,
+      "out_of_range_rate": 0.002,
+      "unseen_category_rate": 0.001,
+      "freshness_hours": 2,
+      "importance": 0.2,
+      "univariate_auc": 0.7,
+      "correlation": 0.3,
+      "available_at_prediction": true,
+      "availability_delay_hours": 0,
+      "is_id_like": false,
+      "declared_psi": 0.000232
+    }
+  ],
+  "score_distribution": {
+    "reference_bins": {
+      "bin_edges": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "counts": [
+        300,
+        300,
+        200,
+        120,
+        80
+      ]
+    },
+    "current_bins": {
+      "bin_edges": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "counts": [
+        295,
+        305,
+        198,
+        122,
+        80
+      ]
+    },
+    "reference_mean": 0.32,
+    "current_mean": 0.325,
+    "reference_positive_rate": 0.3,
+    "current_positive_rate": 0.31,
+    "reference_quantiles": {
+      "p50": 0.28,
+      "p90": 0.72,
+      "p99": 0.95
+    },
+    "current_quantiles": {
+      "p50": 0.29,
+      "p90": 0.73,
+      "p99": 0.95
+    }
+  },
+  "performance": {
+    "confusion": {
+      "tp": 800,
+      "fp": 100,
+      "tn": 900,
+      "fn": 200
+    },
+    "baseline_confusion": {
+      "tp": 780,
+      "fp": 120,
+      "tn": 880,
+      "fn": 220
+    },
+    "calibration_bins": [
+      {
+        "count": 500,
+        "mean_predicted": 0.1,
+        "observed_rate": 0.11
+      },
+      {
+        "count": 500,
+        "mean_predicted": 0.3,
+        "observed_rate": 0.29
+      },
+      {
+        "count": 500,
+        "mean_predicted": 0.6,
+        "observed_rate": 0.61
+      },
+      {
+        "count": 500,
+        "mean_predicted": 0.9,
+        "observed_rate": 0.89
+      }
+    ],
+    "calibration_slope": 1.02,
+    "calibration_intercept": 0.01,
+    "segments": [
+      {
+        "segment_id": "segment-a",
+        "confusion": {
+          "tp": 400,
+          "fp": 50,
+          "tn": 450,
+          "fn": 100
+        },
+        "row_count": 1000
+      },
+      {
+        "segment_id": "segment-b",
+        "confusion": {
+          "tp": 400,
+          "fp": 50,
+          "tn": 450,
+          "fn": 100
+        },
+        "row_count": 1000
+      }
+    ]
+  },
+  "data_quality": {
+    "train_rows": 10000,
+    "test_rows": 2000,
+    "eval_rows": 2000,
+    "missing_label_rate": 0.01,
+    "label_maturity_rate": 0.99,
+    "label_delay_hours": 24,
+    "evaluation_age_hours": 72,
+    "reference_positive_label_rate": 0.5,
+    "current_positive_label_rate": 0.51,
+    "train_test_overlap_count": 0,
+    "duplicate_rows_across_splits": 0,
+    "preprocessing_fit_on_full_data": false,
+    "training_end": "2026-11-30T00:00:00Z",
+    "test_start": "2026-12-01T00:00:00Z"
+  },
+  "skew": {
+    "training_schema_hash": "schema-v9",
+    "serving_schema_hash": "schema-v9"
+  },
+  "release": {
+    "canary": {
+      "share": 0.05,
+      "duration_hours": 24,
+      "error_rate": 0.005,
+      "baseline_error_rate": 0.004,
+      "latency_p95_ms": 120,
+      "baseline_latency_p95_ms": 115,
+      "row_count": 400
+    },
+    "rollback_plan_present": true,
+    "rollback_tested": true,
+    "reproducibility": {
+      "seed_pinned": true,
+      "environment_pinned": true,
+      "rerun_metric_delta": 0.001
+    },
+    "approval": {
+      "approver": "Bob Reviewer",
+      "approved_at": "2026-12-19T00:00:00Z",
+      "expires_at": "2027-01-19T00:00:00Z"
+    },
+    "monitoring": {
+      "owner": "Carol Owner",
+      "on_call": "Dave Oncall",
+      "drift_alert_psi_threshold": 0.2,
+      "performance_alert_configured": true,
+      "alert_channel_present": true,
+      "monitored_feature_ids": [
+        "age_years",
+        "monthly_income",
+        "channel",
+        "tenure_months"
+      ]
+    }
+  },
+  "declared_summary": {
+    "feature_count": 4,
+    "drifted_feature_count": 0,
+    "worst_psi": 0.001089,
+    "accuracy": 0.85,
+    "precision": 0.888889,
+    "recall": 0.8,
+    "f1": 0.842105,
+    "current_positive_rate": 0.31,
+    "ece": 0.01,
+    "segment_count": 2
+  }
+}
