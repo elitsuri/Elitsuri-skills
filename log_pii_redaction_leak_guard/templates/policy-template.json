@@ -1,0 +1,17 @@
+{
+  "max_export_age_hours": 72,
+  "future_tolerance_minutes": 60,
+  "min_sampling_fraction": 0.05,
+  "sampling_below_floor_action": "warn",
+  "small_sample_warn_below": 30,
+  "max_pii_retention_days": 90,
+  "max_mask_visible_chars": 4,
+  "max_geo_decimals": 2,
+  "undeclared_field_action": "fail",
+  "entropy_min_length": 20,
+  "entropy_min_bits_per_char": 4.0,
+  "waiver_max_days": 90,
+  "declared_tolerance": 1e-06,
+  "waivers": [],
+  "allowlist": []
+}

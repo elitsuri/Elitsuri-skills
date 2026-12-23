@@ -1,0 +1,607 @@
+{
+  "generated_at": "2026-12-20T12:00:00Z",
+  "origin": "log-exporter",
+  "sampling": {
+    "sampling_rate": 1.0,
+    "total_events_in_window": 40,
+    "sampled_events": 40
+  },
+  "events": [
+    {
+      "id": "evt-0000",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "f7dd940e9ddf45ac9f0beedf742e8cc24710a352ec66470e1cc44b46eb0b001f"
+      }
+    },
+    {
+      "id": "evt-0001",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "e6a33985b99bc4ce905635622c29815a247c95f6264e7712097ae47a2a564a07"
+      }
+    },
+    {
+      "id": "evt-0002",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "e34b7918b3c629394dd65c2115044e3f16933e78b2faa4e4c27a0a9f541773c2"
+      }
+    },
+    {
+      "id": "evt-0003",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "2cfa76ee5483dff3a5c400a09190849dd984fd7255a66e74277e8ae816acf863"
+      }
+    },
+    {
+      "id": "evt-0004",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "b48a3077185c74591a82d0a5c32665b97b623d394b2000de4d4d08a8689fd297"
+      }
+    },
+    {
+      "id": "evt-0005",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "1b0488462d2df7e8687b6f99a62787db0a49d25bed5a0513bd6ed4f4766da707"
+      }
+    },
+    {
+      "id": "evt-0006",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "258d3bbdd2e760494fc1cc4eacc703212c4db8b5309a39ca8bf09b1315fee893"
+      }
+    },
+    {
+      "id": "evt-0007",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "77036b15090f6b65a41a2a3f864c73d7708073e35d2614c6a84aba28f250ccf8"
+      }
+    },
+    {
+      "id": "evt-0008",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "74118f8d0c6624351ad58efcbe245d0305f137fa3b2b65819f9b4da54e9ab1b5"
+      }
+    },
+    {
+      "id": "evt-0009",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "6fc143dbe0459e95c111ca6d0afff9727e8f8dacfecbedd1c620bf8082ac9b79"
+      }
+    },
+    {
+      "id": "evt-0010",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "fd70ccdfc8dc9a8dc0a8d47cee3b83ba634b0b23c6b5c2af85045e85945df56d"
+      }
+    },
+    {
+      "id": "evt-0011",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "989532c23a6738636335658ebe01b37fe1dc078f1b378ca850e18d4d787efdc2"
+      }
+    },
+    {
+      "id": "evt-0012",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "0b1b92b0076c443cab212607808b5f74920f650a62898ab3cf3a91dccb4318a1"
+      }
+    },
+    {
+      "id": "evt-0013",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "dd94638599b8588b63619fe595e8c35e8c25729e9e1c37df4c5ab0214a5c4bc5"
+      }
+    },
+    {
+      "id": "evt-0014",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "58ee7e2e3b5e13349b12287ae5aa8f275f33085bc57921121835adf3a4d2df60"
+      }
+    },
+    {
+      "id": "evt-0015",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "ff5e65c9e068c97e04bdde37c303e7219ce5c7c089237ce65a1f62295e37f5fb"
+      }
+    },
+    {
+      "id": "evt-0016",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "9d3b072b25373bb87e5112c77b55c23b7c96f0acf225dca7d3bb7b0b28daf422"
+      }
+    },
+    {
+      "id": "evt-0017",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "2feb902be62e6f6eadbb529785fc6f008bfd1a4247d51f7a62dc3f22cc98dc90"
+      }
+    },
+    {
+      "id": "evt-0018",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "4ed1611e1d247febcc95a1a89117d5921a405a978f2ba57ef2d533329ed13546"
+      }
+    },
+    {
+      "id": "evt-0019",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "5b2b5f92da329b1107b5cc2b4b29c8ddf1699c664ef18102f9c16c107ebf8dc6"
+      }
+    },
+    {
+      "id": "evt-0020",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "16f9754883e523149d412debfabcb45221627eeb9f94d120998408935faab94e"
+      }
+    },
+    {
+      "id": "evt-0021",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "ae3428fca0f208fc93f16e0bbea78c0963e35fb91038c79c5ed49530b441288d"
+      }
+    },
+    {
+      "id": "evt-0022",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "3df1dd21233241f9b97051f91d45375d806e5e94fe7b1e522ef80a5604385799"
+      }
+    },
+    {
+      "id": "evt-0023",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "9592107c95f754278705744c534e6eab71cd5074156315f801882e2e13a21d59"
+      }
+    },
+    {
+      "id": "evt-0024",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "c96a45822c97d6e0a70f91d217794fa0f2c4b4d4eafd97c75df93b0b75f226e7"
+      }
+    },
+    {
+      "id": "evt-0025",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "69c999a91140767e95a497aa8a3e3dd23a09051f19ec5676ea47b760c4698172"
+      }
+    },
+    {
+      "id": "evt-0026",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "0b67e8f0beb242ba45292fc866a8546292fefae328b58f5542b2449f02993cd8"
+      }
+    },
+    {
+      "id": "evt-0027",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "08953ef5221854aee5cda1a858b85a8f5532a96043bd6772c52825a9be302eea"
+      }
+    },
+    {
+      "id": "evt-0028",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "9796565ae04a5c604ed1100b7904b33135ce0bff3238333bf42ee94d98fd3736"
+      }
+    },
+    {
+      "id": "evt-0029",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "caacfe67c5a67b29cf130f57a054493e7ed7434a3b4113743918ed001bb0da72"
+      }
+    },
+    {
+      "id": "evt-0030",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "40dd966329b9a357ed066134b6b82af8152e22df22cf8a4749be540ceb9df68a"
+      }
+    },
+    {
+      "id": "evt-0031",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "36b026d676bd12709cfc99fcc6bb0e4754cb2f044298d6a2264609854acef74f"
+      }
+    },
+    {
+      "id": "evt-0032",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "3f2ed9b37ad06b800b03b8aad6fafe97ef91c60a4032598db90acf761c061c9f"
+      }
+    },
+    {
+      "id": "evt-0033",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "5d90aadb419cf583a3bcb25a1cf1be5a3a0a1a7bd13838370c4fe66072bf1190"
+      }
+    },
+    {
+      "id": "evt-0034",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "788dc139b00ad4868446514485c6488c9621be9a667f0f7520bf1b6b30893389"
+      }
+    },
+    {
+      "id": "evt-0035",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "a5a61ddd59170a3cdbf2a65ea242a012c38a128f8c34938bfd3e3f64ee80f0de"
+      }
+    },
+    {
+      "id": "evt-0036",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "analytics-vendor",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "3c3cdcf6983e02597047fbaf88f68a586f8016b6573485296c13f9f9b651b9b5"
+      }
+    },
+    {
+      "id": "evt-0037",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "67667ea5541884e15005a9a32194068918a7be4fe84ab7fbd5a81993d64b78fc"
+      }
+    },
+    {
+      "id": "evt-0038",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "a2a5c5bc76cd9369ac8d1321055e0679c3cc87f534a211319bda8c2d0663649e"
+      }
+    },
+    {
+      "id": "evt-0039",
+      "timestamp": "2026-12-20T12:00:00Z",
+      "sink_id": "app-logs",
+      "message": "request completed",
+      "fields": {
+        "service": "checkout-api",
+        "level": "info",
+        "status_code": 200,
+        "duration_ms": 42,
+        "user_id_hash": "6bd564b5fe032223ec6417bcbc71d0a530b1e4f147af1a2e19e6027a988a1c55"
+      }
+    }
+  ],
+  "sinks": [
+    {
+      "id": "app-logs",
+      "kind": "internal",
+      "retention_days": 30,
+      "region": "eu-west-1",
+      "encryption_at_rest": true,
+      "access_controls": [
+        "iam-role:log-readers",
+        "mfa-required"
+      ],
+      "dpa_declared": false,
+      "consent_basis": null,
+      "receives_pii": true
+    },
+    {
+      "id": "analytics-vendor",
+      "kind": "third_party",
+      "retention_days": 60,
+      "region": "eu-central-1",
+      "encryption_at_rest": true,
+      "access_controls": [
+        "sso-group:analytics",
+        "mfa-required"
+      ],
+      "dpa_declared": true,
+      "consent_basis": "legitimate-interest-assessment-2026",
+      "receives_pii": true
+    }
+  ],
+  "field_policies": [
+    {
+      "field": "service",
+      "classification": "public",
+      "allowed_in_logs": true,
+      "redaction_method": "none"
+    },
+    {
+      "field": "level",
+      "classification": "public",
+      "allowed_in_logs": true,
+      "redaction_method": "none"
+    },
+    {
+      "field": "status_code",
+      "classification": "internal",
+      "allowed_in_logs": true,
+      "redaction_method": "none"
+    },
+    {
+      "field": "duration_ms",
+      "classification": "internal",
+      "allowed_in_logs": true,
+      "redaction_method": "none"
+    },
+    {
+      "field": "user_id_hash",
+      "classification": "pii",
+      "allowed_in_logs": true,
+      "redaction_method": "hash",
+      "hash_salted": true,
+      "hash_keyed": false,
+      "mask_visible_chars": null
+    }
+  ],
+  "declared_summary": {
+    "total_leaks": 0,
+    "secret_leaks": 0,
+    "pii_leaks": 0,
+    "events_with_leaks": 0,
+    "redaction_coverage": 1.0
+  },
+  "policy": {
+    "waivers": [],
+    "allowlist": []
+  }
+}
