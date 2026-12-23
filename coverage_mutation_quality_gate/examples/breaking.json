@@ -1,0 +1,511 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-10T10:00:00Z",
+  "environment": "prod",
+  "origin": "ci-exporter",
+  "files": [
+    {
+      "path": "src/auth.py",
+      "criticality": "critical",
+      "generated": false,
+      "executable_lines": 200,
+      "covered_lines": 120,
+      "branches_total": 40,
+      "branches_covered": 18,
+      "functions_total": 20,
+      "functions_covered": 12
+    },
+    {
+      "path": "src/payments.py",
+      "criticality": "critical",
+      "generated": false,
+      "executable_lines": 300,
+      "covered_lines": 200,
+      "branches_total": null,
+      "branches_covered": null,
+      "functions_total": 30,
+      "functions_covered": 18
+    },
+    {
+      "path": "src/api.py",
+      "criticality": "high",
+      "generated": false,
+      "executable_lines": 250,
+      "covered_lines": 180,
+      "branches_total": 50,
+      "branches_covered": 25,
+      "functions_total": null,
+      "functions_covered": null
+    },
+    {
+      "path": "src/util.py",
+      "criticality": "normal",
+      "generated": false,
+      "executable_lines": 200,
+      "covered_lines": 190,
+      "branches_total": 40,
+      "branches_covered": 36,
+      "functions_total": 20,
+      "functions_covered": 19
+    },
+    {
+      "path": "src/gen_blob.py",
+      "criticality": "normal",
+      "generated": true,
+      "executable_lines": 900,
+      "covered_lines": 0,
+      "branches_total": null,
+      "branches_covered": null,
+      "functions_total": null,
+      "functions_covered": null
+    },
+    {
+      "path": "src/empty.py",
+      "criticality": "low",
+      "generated": false,
+      "executable_lines": 0,
+      "covered_lines": 0,
+      "branches_total": 0,
+      "branches_covered": 0,
+      "functions_total": 0,
+      "functions_covered": 0
+    }
+  ],
+  "diff": {
+    "changed_files_total": 10,
+    "files": [
+      {
+        "path": "src/auth.py",
+        "changed_executable_lines": 50,
+        "changed_covered_lines": 20
+      },
+      {
+        "path": "src/ghost.py",
+        "changed_executable_lines": 10,
+        "changed_covered_lines": 10
+      }
+    ]
+  },
+  "mutants": [
+    {
+      "id": "bmut-001",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-002",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-003",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-004",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-005",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-006",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-007",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-008",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-009",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-010",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "bmut-011",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "survived"
+    },
+    {
+      "id": "bmut-012",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "survived"
+    },
+    {
+      "id": "bmut-013",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "survived"
+    },
+    {
+      "id": "bmut-014",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "survived"
+    },
+    {
+      "id": "bmut-015",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "survived"
+    },
+    {
+      "id": "bmut-016",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "survived"
+    },
+    {
+      "id": "bmut-017",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "survived"
+    },
+    {
+      "id": "bmut-018",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "survived"
+    },
+    {
+      "id": "bmut-019",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "timeout"
+    },
+    {
+      "id": "bmut-020",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "timeout"
+    },
+    {
+      "id": "bmut-021",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "timeout"
+    },
+    {
+      "id": "bmut-022",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "timeout"
+    },
+    {
+      "id": "bmut-023",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "no_coverage"
+    },
+    {
+      "id": "bmut-024",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "no_coverage"
+    },
+    {
+      "id": "bmut-025",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "no_coverage"
+    },
+    {
+      "id": "bmut-026",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "no_coverage"
+    },
+    {
+      "id": "bmut-027",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "no_coverage"
+    },
+    {
+      "id": "bmut-028",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "no_coverage"
+    },
+    {
+      "id": "bmut-029",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "ignored",
+      "justification": "n/a"
+    },
+    {
+      "id": "bmut-030",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "ignored",
+      "justification": "n/a"
+    },
+    {
+      "id": "bmut-031",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "ignored",
+      "justification": "n/a"
+    },
+    {
+      "id": "bmut-032",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "compile_error"
+    },
+    {
+      "id": "bmut-033",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "compile_error"
+    },
+    {
+      "id": "bmut-034",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "runtime_error"
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "src/secret_core.py",
+      "executable_lines": 800,
+      "criticality": "critical",
+      "reason_category": "other",
+      "justification": "legacy",
+      "generated_evidence": false
+    },
+    {
+      "path": "src/gen2.py",
+      "executable_lines": 400,
+      "criticality": "normal",
+      "reason_category": "generated",
+      "justification": "generated code from the code generator tool",
+      "generated_evidence": false
+    }
+  ],
+  "tests": [
+    {
+      "id": "btest-001",
+      "status": "failed",
+      "duration_ms": 400000,
+      "flaky": true,
+      "rerun_count": 2,
+      "assertions": 0
+    },
+    {
+      "id": "btest-002",
+      "status": "failed",
+      "duration_ms": 400000,
+      "flaky": true,
+      "rerun_count": 2,
+      "assertions": 0
+    },
+    {
+      "id": "btest-003",
+      "status": "failed",
+      "duration_ms": 400000,
+      "flaky": true,
+      "rerun_count": 2,
+      "assertions": 0
+    },
+    {
+      "id": "btest-004",
+      "status": "skipped",
+      "duration_ms": 400000,
+      "flaky": true,
+      "rerun_count": 2,
+      "assertions": 0
+    },
+    {
+      "id": "btest-005",
+      "status": "skipped",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 0
+    },
+    {
+      "id": "btest-006",
+      "status": "skipped",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 0
+    },
+    {
+      "id": "btest-007",
+      "status": "skipped",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 0
+    },
+    {
+      "id": "btest-008",
+      "status": "xpass",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 0
+    },
+    {
+      "id": "btest-009",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-010",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-011",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-012",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-013",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-014",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-015",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-016",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-017",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-018",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-019",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    },
+    {
+      "id": "btest-020",
+      "status": "passed",
+      "duration_ms": 400000,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 2
+    }
+  ],
+  "declared_metrics": {
+    "line_coverage": 0.99,
+    "mutation_score": 0.98,
+    "tests_total": 20,
+    "tests_passed": 20
+  },
+  "baseline": {
+    "label": "previous-release",
+    "line_coverage": 0.93,
+    "mutation_score": 0.9,
+    "files": [
+      {
+        "path": "src/auth.py",
+        "line_coverage": 0.97
+      },
+      {
+        "path": "src/api.py",
+        "line_coverage": 0.94
+      },
+      {
+        "path": "src/old_module.py",
+        "line_coverage": 0.9
+      },
+      {
+        "path": "src/older.py",
+        "line_coverage": 0.9
+      }
+    ]
+  },
+  "policy": {
+    "min_line_coverage": 0.1,
+    "max_excluded_share": 0.99
+  }
+}

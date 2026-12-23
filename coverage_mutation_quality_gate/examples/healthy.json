@@ -1,0 +1,760 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T10:00:00Z",
+  "environment": "prod",
+  "origin": "ci-exporter",
+  "files": [
+    {
+      "path": "src/auth.py",
+      "criticality": "critical",
+      "generated": false,
+      "executable_lines": 200,
+      "covered_lines": 196,
+      "branches_total": 40,
+      "branches_covered": 38,
+      "functions_total": 20,
+      "functions_covered": 20
+    },
+    {
+      "path": "src/payments.py",
+      "criticality": "critical",
+      "generated": false,
+      "executable_lines": 300,
+      "covered_lines": 291,
+      "branches_total": 60,
+      "branches_covered": 55,
+      "functions_total": 30,
+      "functions_covered": 29
+    },
+    {
+      "path": "src/api.py",
+      "criticality": "high",
+      "generated": false,
+      "executable_lines": 250,
+      "covered_lines": 235,
+      "branches_total": 50,
+      "branches_covered": 44,
+      "functions_total": 25,
+      "functions_covered": 24
+    },
+    {
+      "path": "src/util.py",
+      "criticality": "normal",
+      "generated": false,
+      "executable_lines": 200,
+      "covered_lines": 180,
+      "branches_total": 40,
+      "branches_covered": 34,
+      "functions_total": 20,
+      "functions_covered": 18
+    },
+    {
+      "path": "src/report.py",
+      "criticality": "normal",
+      "generated": false,
+      "executable_lines": 150,
+      "covered_lines": 138,
+      "branches_total": 30,
+      "branches_covered": 25,
+      "functions_total": 15,
+      "functions_covered": 14
+    },
+    {
+      "path": "src/legacy.py",
+      "criticality": "low",
+      "generated": false,
+      "executable_lines": 100,
+      "covered_lines": 70,
+      "branches_total": 20,
+      "branches_covered": 12,
+      "functions_total": 10,
+      "functions_covered": 7
+    }
+  ],
+  "diff": {
+    "changed_files_total": 3,
+    "files": [
+      {
+        "path": "src/auth.py",
+        "changed_executable_lines": 20,
+        "changed_covered_lines": 19
+      },
+      {
+        "path": "src/api.py",
+        "changed_executable_lines": 30,
+        "changed_covered_lines": 28
+      },
+      {
+        "path": "src/util.py",
+        "changed_executable_lines": 10,
+        "changed_covered_lines": 9
+      }
+    ]
+  },
+  "mutants": [
+    {
+      "id": "mut-001",
+      "path": "src/auth.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-002",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-003",
+      "path": "src/auth.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-004",
+      "path": "src/auth.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-005",
+      "path": "src/auth.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-006",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-007",
+      "path": "src/auth.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-008",
+      "path": "src/auth.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-009",
+      "path": "src/auth.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-010",
+      "path": "src/auth.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-011",
+      "path": "src/payments.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-012",
+      "path": "src/payments.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-013",
+      "path": "src/payments.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-014",
+      "path": "src/payments.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-015",
+      "path": "src/payments.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-016",
+      "path": "src/payments.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-017",
+      "path": "src/payments.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-018",
+      "path": "src/payments.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-019",
+      "path": "src/payments.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-020",
+      "path": "src/payments.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-021",
+      "path": "src/api.py",
+      "operator": "return-value",
+      "status": "survived"
+    },
+    {
+      "id": "mut-022",
+      "path": "src/api.py",
+      "operator": "boundary",
+      "status": "survived"
+    },
+    {
+      "id": "mut-023",
+      "path": "src/api.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-024",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-025",
+      "path": "src/api.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-026",
+      "path": "src/api.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-027",
+      "path": "src/api.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-028",
+      "path": "src/api.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-029",
+      "path": "src/api.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-030",
+      "path": "src/api.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-031",
+      "path": "src/util.py",
+      "operator": "boundary",
+      "status": "survived"
+    },
+    {
+      "id": "mut-032",
+      "path": "src/util.py",
+      "operator": "arithmetic",
+      "status": "survived"
+    },
+    {
+      "id": "mut-033",
+      "path": "src/util.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-034",
+      "path": "src/util.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-035",
+      "path": "src/util.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-036",
+      "path": "src/util.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-037",
+      "path": "src/util.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-038",
+      "path": "src/util.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-039",
+      "path": "src/util.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-040",
+      "path": "src/util.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-041",
+      "path": "src/report.py",
+      "operator": "arithmetic",
+      "status": "survived"
+    },
+    {
+      "id": "mut-042",
+      "path": "src/report.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-043",
+      "path": "src/report.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-044",
+      "path": "src/report.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-045",
+      "path": "src/report.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-046",
+      "path": "src/report.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-047",
+      "path": "src/report.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-048",
+      "path": "src/report.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-049",
+      "path": "src/report.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-050",
+      "path": "src/report.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-051",
+      "path": "src/legacy.py",
+      "operator": "conditional",
+      "status": "timeout"
+    },
+    {
+      "id": "mut-052",
+      "path": "src/legacy.py",
+      "operator": "return-value",
+      "status": "no_coverage"
+    },
+    {
+      "id": "mut-053",
+      "path": "src/legacy.py",
+      "operator": "boundary",
+      "status": "ignored",
+      "justification": "Equivalent mutant in legacy formatting branch verified by manual review ticket MUT-114"
+    },
+    {
+      "id": "mut-054",
+      "path": "src/legacy.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-055",
+      "path": "src/legacy.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-056",
+      "path": "src/legacy.py",
+      "operator": "return-value",
+      "status": "killed"
+    },
+    {
+      "id": "mut-057",
+      "path": "src/legacy.py",
+      "operator": "boundary",
+      "status": "killed"
+    },
+    {
+      "id": "mut-058",
+      "path": "src/legacy.py",
+      "operator": "arithmetic",
+      "status": "killed"
+    },
+    {
+      "id": "mut-059",
+      "path": "src/legacy.py",
+      "operator": "conditional",
+      "status": "killed"
+    },
+    {
+      "id": "mut-060",
+      "path": "src/legacy.py",
+      "operator": "return-value",
+      "status": "killed"
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "vendor/third_party_lib.py",
+      "executable_lines": 100,
+      "criticality": "low",
+      "reason_category": "vendor",
+      "justification": "Vendored upstream library pinned by checksum and covered by upstream test suite",
+      "generated_evidence": false
+    },
+    {
+      "path": "src/schema_pb2.py",
+      "executable_lines": 50,
+      "criticality": "low",
+      "reason_category": "generated",
+      "justification": "Protobuf generated module regenerated from schema on every build in CI pipeline",
+      "generated_evidence": true
+    }
+  ],
+  "tests": [
+    {
+      "id": "test-001",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-002",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-003",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-004",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-005",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-006",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-007",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-008",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-009",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-010",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-011",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-012",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-013",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-014",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-015",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-016",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-017",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-018",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-019",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-020",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-021",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-022",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-023",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-024",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-025",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-026",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-027",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-028",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-029",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    },
+    {
+      "id": "test-030",
+      "status": "passed",
+      "duration_ms": 100,
+      "flaky": false,
+      "rerun_count": 0,
+      "assertions": 3
+    }
+  ],
+  "declared_metrics": {
+    "line_coverage": 0.925,
+    "branch_coverage": 0.866667,
+    "function_coverage": 0.933333,
+    "diff_coverage": 0.933333,
+    "mutation_score": 0.896552,
+    "effective_mutation_score": 0.881356,
+    "tests_total": 30,
+    "tests_passed": 30,
+    "tests_failed": 0,
+    "tests_skipped": 0
+  },
+  "baseline": {
+    "label": "previous-release",
+    "line_coverage": 0.91,
+    "mutation_score": 0.85,
+    "files": [
+      {
+        "path": "src/auth.py",
+        "line_coverage": 0.97
+      },
+      {
+        "path": "src/payments.py",
+        "line_coverage": 0.96
+      },
+      {
+        "path": "src/api.py",
+        "line_coverage": 0.93
+      },
+      {
+        "path": "src/util.py",
+        "line_coverage": 0.89
+      },
+      {
+        "path": "src/report.py",
+        "line_coverage": 0.91
+      },
+      {
+        "path": "src/legacy.py",
+        "line_coverage": 0.69
+      }
+    ]
+  }
+}
