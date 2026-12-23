@@ -1,0 +1,421 @@
+{
+  "generated_at": "2026-12-20T10:00:00Z",
+  "source_system": "edge-config-exporter",
+  "environment": "prod",
+  "endpoints": [
+    {
+      "endpoint_id": "login",
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "sensitivity": "auth",
+      "auth_required": false,
+      "owner": "Dana Levi",
+      "records_per_response": 1,
+      "contains_pii": false,
+      "expensive": false
+    },
+    {
+      "endpoint_id": "password-reset",
+      "method": "POST",
+      "path": "/v1/auth/password-reset",
+      "sensitivity": "password_reset",
+      "auth_required": false,
+      "owner": "Dana Levi",
+      "records_per_response": 1,
+      "contains_pii": false,
+      "expensive": false
+    },
+    {
+      "endpoint_id": "otp-verify",
+      "method": "POST",
+      "path": "/v1/auth/otp/verify",
+      "sensitivity": "otp",
+      "auth_required": false,
+      "owner": "Dana Levi",
+      "records_per_response": 1,
+      "contains_pii": false,
+      "expensive": false
+    },
+    {
+      "endpoint_id": "payments",
+      "method": "POST",
+      "path": "/v1/payments",
+      "sensitivity": "payment",
+      "auth_required": true,
+      "owner": "Noam Cohen",
+      "records_per_response": 1,
+      "contains_pii": false,
+      "expensive": true
+    },
+    {
+      "endpoint_id": "admin-users",
+      "method": "GET",
+      "path": "/v1/admin/users",
+      "sensitivity": "admin",
+      "auth_required": true,
+      "owner": "Noam Cohen",
+      "records_per_response": 50,
+      "contains_pii": true,
+      "expensive": false
+    },
+    {
+      "endpoint_id": "search",
+      "method": "GET",
+      "path": "/v1/search",
+      "sensitivity": "search",
+      "auth_required": false,
+      "owner": "Maya Rosen",
+      "records_per_response": 20,
+      "contains_pii": false,
+      "expensive": true
+    },
+    {
+      "endpoint_id": "export-customers",
+      "method": "GET",
+      "path": "/v1/exports/customers",
+      "sensitivity": "export",
+      "auth_required": true,
+      "owner": "Maya Rosen",
+      "records_per_response": 100,
+      "contains_pii": true,
+      "expensive": true
+    },
+    {
+      "endpoint_id": "profile",
+      "method": "GET",
+      "path": "/v1/profile",
+      "sensitivity": "read",
+      "auth_required": true,
+      "owner": "Maya Rosen",
+      "records_per_response": 1,
+      "contains_pii": true,
+      "expensive": false
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "login-account",
+      "endpoint_id": "login",
+      "algorithm": "sliding_window",
+      "limit": 5,
+      "window_seconds": 900,
+      "burst_limit": 5,
+      "keying": "account",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "login-account-daily",
+      "endpoint_id": "login",
+      "algorithm": "sliding_window",
+      "limit": 50,
+      "window_seconds": 86400,
+      "burst_limit": 50,
+      "keying": "account",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "login-ip",
+      "endpoint_id": "login",
+      "algorithm": "sliding_window",
+      "limit": 20,
+      "window_seconds": 900,
+      "burst_limit": 20,
+      "keying": "ip",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "login-ip-daily",
+      "endpoint_id": "login",
+      "algorithm": "sliding_window",
+      "limit": 500,
+      "window_seconds": 86400,
+      "burst_limit": 500,
+      "keying": "ip",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "reset-account",
+      "endpoint_id": "password-reset",
+      "algorithm": "sliding_window",
+      "limit": 3,
+      "window_seconds": 3600,
+      "burst_limit": 3,
+      "keying": "account",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "reset-account-daily",
+      "endpoint_id": "password-reset",
+      "algorithm": "sliding_window",
+      "limit": 5,
+      "window_seconds": 86400,
+      "burst_limit": 5,
+      "keying": "account",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "reset-ip",
+      "endpoint_id": "password-reset",
+      "algorithm": "sliding_window",
+      "limit": 10,
+      "window_seconds": 3600,
+      "burst_limit": 10,
+      "keying": "ip",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "reset-ip-daily",
+      "endpoint_id": "password-reset",
+      "algorithm": "sliding_window",
+      "limit": 50,
+      "window_seconds": 86400,
+      "burst_limit": 50,
+      "keying": "ip",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "otp-account",
+      "endpoint_id": "otp-verify",
+      "algorithm": "sliding_window",
+      "limit": 5,
+      "window_seconds": 3600,
+      "burst_limit": 5,
+      "keying": "account",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "otp-account-daily",
+      "endpoint_id": "otp-verify",
+      "algorithm": "sliding_window",
+      "limit": 20,
+      "window_seconds": 86400,
+      "burst_limit": 20,
+      "keying": "account",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "otp-ip",
+      "endpoint_id": "otp-verify",
+      "algorithm": "sliding_window",
+      "limit": 20,
+      "window_seconds": 3600,
+      "burst_limit": 20,
+      "keying": "ip",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "payments-user",
+      "endpoint_id": "payments",
+      "algorithm": "token_bucket",
+      "limit": 30,
+      "window_seconds": 60,
+      "burst_limit": 45,
+      "keying": "user",
+      "cost_weight": 5,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "admin-user",
+      "endpoint_id": "admin-users",
+      "algorithm": "sliding_window",
+      "limit": 30,
+      "window_seconds": 60,
+      "burst_limit": 30,
+      "keying": "user",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "search-ip",
+      "endpoint_id": "search",
+      "algorithm": "token_bucket",
+      "limit": 60,
+      "window_seconds": 60,
+      "burst_limit": 90,
+      "keying": "ip",
+      "cost_weight": 2,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "search-free-tier",
+      "endpoint_id": "search",
+      "algorithm": "token_bucket",
+      "limit": 30,
+      "window_seconds": 60,
+      "burst_limit": 45,
+      "keying": "ip",
+      "cost_weight": 2,
+      "mode": "enforce",
+      "tier_id": "free"
+    },
+    {
+      "rule_id": "export-user",
+      "endpoint_id": "export-customers",
+      "algorithm": "sliding_window",
+      "limit": 2,
+      "window_seconds": 3600,
+      "burst_limit": 2,
+      "keying": "user",
+      "cost_weight": 10,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "profile-user",
+      "endpoint_id": "profile",
+      "algorithm": "token_bucket",
+      "limit": 120,
+      "window_seconds": 60,
+      "burst_limit": 180,
+      "keying": "user",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    }
+  ],
+  "counter_store": {
+    "mode": "shared_redis",
+    "replica_count": 6,
+    "atomic": true,
+    "ttl_seconds": 90000,
+    "fail_mode": "fail_closed",
+    "consistency": "strong"
+  },
+  "identity": {
+    "ip_source": "trusted_proxy_chain",
+    "trusted_proxy_count": 2,
+    "trusted_proxies_configured": true,
+    "header_name": "X-Forwarded-For",
+    "ipv6_prefix_bits": 64,
+    "shared_ip_considered": true
+  },
+  "auth_controls": {
+    "lockout_enabled": true,
+    "lockout_threshold": 10,
+    "lockout_minutes": 30,
+    "progressive_backoff": true,
+    "captcha_after_failures": 3,
+    "mfa_step_up": true,
+    "credential_stuffing_defense": true,
+    "breached_password_screening": true,
+    "enumeration_safe_responses": true,
+    "password_reset_token_expiry_minutes": 30,
+    "otp_digits": 6,
+    "otp_expiry_minutes": 10,
+    "otp_max_attempts": 5,
+    "otp_resend_cooldown_seconds": 60,
+    "account_recovery_rate_limited": true,
+    "otp_resend_invalidates_previous": true
+  },
+  "response_behavior": {
+    "status_code": 429,
+    "retry_after_header": true,
+    "retry_after_seconds": 60,
+    "ratelimit_headers": true,
+    "headers_on_success": true,
+    "error_body_detail": "minimal"
+  },
+  "quota_tiers": [
+    {
+      "tier_id": "free",
+      "name": "free",
+      "rank": 1,
+      "requests_per_day": 10000,
+      "cost_units_per_day": 20000
+    },
+    {
+      "tier_id": "pro",
+      "name": "pro",
+      "rank": 2,
+      "requests_per_day": 100000,
+      "cost_units_per_day": 500000
+    },
+    {
+      "tier_id": "enterprise",
+      "name": "enterprise",
+      "rank": 3,
+      "requests_per_day": 1000000,
+      "cost_units_per_day": 5000000
+    }
+  ],
+  "global_limits": {
+    "requests_per_second": 5000,
+    "cost_units_per_second": 20000
+  },
+  "allowlist": [
+    {
+      "entry_id": "billing-worker",
+      "identity_type": "service",
+      "identity_ref": "svc-billing-worker",
+      "scope_endpoint_ids": [
+        "payments"
+      ],
+      "owner": "Noam Cohen",
+      "approved_by": "Dana Levi",
+      "expires_at": "2027-01-15T00:00:00Z",
+      "bypass_auth": false,
+      "reason": "Billing worker retries payment webhooks in bursts during provider incidents; scoped to payments only and reviewed monthly."
+    }
+  ],
+  "bot_defense": {
+    "challenge_enabled": true,
+    "challenge_type": "managed_challenge",
+    "fingerprinting_enabled": true,
+    "bot_score_threshold": 0.8,
+    "verified_bot_handling": "rate_limited"
+  },
+  "observability": {
+    "metrics_enabled": true,
+    "alert_on_429_spike": true,
+    "alert_threshold_429_per_minute": 100,
+    "dashboard": true,
+    "owner": "Noam Cohen",
+    "runbook_url": "https://runbooks.example.invalid/rate-limit-abuse",
+    "log_retention_days": 90
+  },
+  "enforcement_evidence": {
+    "last_tested_at": "2026-12-15T09:00:00Z",
+    "test_type": "load",
+    "observed_429_30d": 1234,
+    "declared_enforced": true,
+    "last_incident_review_at": "2026-12-01T09:00:00Z"
+  },
+  "declared_summary": {
+    "total_endpoints": 8,
+    "total_rules": 17,
+    "enforced_rules": 17,
+    "shadow_rules": 0,
+    "sensitive_endpoints": 6,
+    "endpoints_without_enforced_rules": 0,
+    "allowlist_entries": 1,
+    "quota_tiers": 3
+  },
+  "policy": {
+    "waivers": []
+  }
+}

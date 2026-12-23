@@ -1,0 +1,349 @@
+{
+  "generated_at": "2026-12-20T10:00:00Z",
+  "source_system": "legacy-gateway-export",
+  "environment": "prod",
+  "endpoints": [
+    {
+      "endpoint_id": "login",
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "sensitivity": "auth",
+      "auth_required": false,
+      "owner": "ops team",
+      "records_per_response": 1,
+      "contains_pii": false,
+      "expensive": false
+    },
+    {
+      "endpoint_id": "password-reset",
+      "method": "POST",
+      "path": "/v1/auth/password-reset",
+      "sensitivity": "password_reset",
+      "auth_required": false,
+      "owner": "admin",
+      "records_per_response": 1,
+      "contains_pii": false,
+      "expensive": false
+    },
+    {
+      "endpoint_id": "otp-verify",
+      "method": "POST",
+      "path": "/v1/auth/otp/verify",
+      "sensitivity": "otp",
+      "auth_required": false,
+      "owner": "support",
+      "records_per_response": 1,
+      "contains_pii": false,
+      "expensive": false
+    },
+    {
+      "endpoint_id": "payments",
+      "method": "POST",
+      "path": "/v1/payments",
+      "sensitivity": "payment",
+      "auth_required": false,
+      "owner": "team",
+      "records_per_response": 1,
+      "contains_pii": false,
+      "expensive": true
+    },
+    {
+      "endpoint_id": "admin-users",
+      "method": "GET",
+      "path": "/v1/admin/users",
+      "sensitivity": "admin",
+      "auth_required": false,
+      "owner": "oncall",
+      "records_per_response": 500,
+      "contains_pii": true,
+      "expensive": false
+    },
+    {
+      "endpoint_id": "search",
+      "method": "GET",
+      "path": "/v1/search",
+      "sensitivity": "search",
+      "auth_required": false,
+      "owner": "Maya Rosen",
+      "records_per_response": 100,
+      "contains_pii": false,
+      "expensive": true
+    },
+    {
+      "endpoint_id": "export-customers",
+      "method": "GET",
+      "path": "/v1/exports/customers",
+      "sensitivity": "export",
+      "auth_required": true,
+      "owner": "Maya Rosen",
+      "records_per_response": 1000,
+      "contains_pii": true,
+      "expensive": true
+    },
+    {
+      "endpoint_id": "profile",
+      "method": "GET",
+      "path": "/v1/profile",
+      "sensitivity": "read",
+      "auth_required": true,
+      "owner": "Maya Rosen",
+      "records_per_response": 1,
+      "contains_pii": true,
+      "expensive": false
+    },
+    {
+      "endpoint_id": "login",
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "sensitivity": "auth",
+      "auth_required": false,
+      "owner": "Dana Levi",
+      "records_per_response": 1,
+      "contains_pii": false,
+      "expensive": false
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "login-ip-only",
+      "endpoint_id": "login",
+      "algorithm": "fixed_window",
+      "limit": 10000,
+      "window_seconds": 60,
+      "burst_limit": 100000,
+      "keying": "ip",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "reset-global",
+      "endpoint_id": "password-reset",
+      "algorithm": "fixed_window",
+      "limit": 1000,
+      "window_seconds": 60,
+      "burst_limit": null,
+      "keying": "global",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "otp-pair",
+      "endpoint_id": "otp-verify",
+      "algorithm": "fixed_window",
+      "limit": 100,
+      "window_seconds": 60,
+      "burst_limit": null,
+      "keying": "ip_and_account",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "payments-shadow",
+      "endpoint_id": "payments",
+      "algorithm": "token_bucket",
+      "limit": 1000,
+      "window_seconds": 60,
+      "burst_limit": null,
+      "keying": "user",
+      "cost_weight": 1,
+      "mode": "shadow",
+      "tier_id": null
+    },
+    {
+      "rule_id": "search-ip",
+      "endpoint_id": "search",
+      "algorithm": "fixed_window",
+      "limit": 600,
+      "window_seconds": 60,
+      "burst_limit": null,
+      "keying": "ip",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "export-user",
+      "endpoint_id": "export-customers",
+      "algorithm": "fixed_window",
+      "limit": 100,
+      "window_seconds": 60,
+      "burst_limit": null,
+      "keying": "user",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "profile-ip",
+      "endpoint_id": "profile",
+      "algorithm": "fixed_window",
+      "limit": 1000,
+      "window_seconds": 60,
+      "burst_limit": null,
+      "keying": "ip",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    },
+    {
+      "rule_id": "ghost-rule",
+      "endpoint_id": "no-such-endpoint",
+      "algorithm": "sliding_window",
+      "limit": 10,
+      "window_seconds": 60,
+      "burst_limit": 10,
+      "keying": "ip",
+      "cost_weight": 1,
+      "mode": "enforce",
+      "tier_id": null
+    }
+  ],
+  "counter_store": {
+    "mode": "per_instance_local",
+    "replica_count": 8,
+    "atomic": false,
+    "ttl_seconds": 30,
+    "fail_mode": "fail_open",
+    "consistency": "none"
+  },
+  "identity": {
+    "ip_source": "x_forwarded_for_untrusted",
+    "trusted_proxy_count": 0,
+    "trusted_proxies_configured": false,
+    "header_name": "X-Forwarded-For",
+    "ipv6_prefix_bits": 128,
+    "shared_ip_considered": false
+  },
+  "auth_controls": {
+    "lockout_enabled": false,
+    "lockout_threshold": null,
+    "lockout_minutes": null,
+    "progressive_backoff": false,
+    "captcha_after_failures": null,
+    "mfa_step_up": false,
+    "credential_stuffing_defense": false,
+    "breached_password_screening": false,
+    "enumeration_safe_responses": false,
+    "password_reset_token_expiry_minutes": 10080,
+    "otp_digits": 4,
+    "otp_expiry_minutes": 60,
+    "otp_max_attempts": 50,
+    "otp_resend_cooldown_seconds": 0,
+    "account_recovery_rate_limited": false
+  },
+  "response_behavior": {
+    "status_code": 200,
+    "retry_after_header": false,
+    "retry_after_seconds": null,
+    "ratelimit_headers": false,
+    "headers_on_success": false,
+    "error_body_detail": "stack_trace"
+  },
+  "quota_tiers": [
+    {
+      "tier_id": "free",
+      "name": "free",
+      "rank": 1,
+      "requests_per_day": null,
+      "cost_units_per_day": null
+    },
+    {
+      "tier_id": "pro",
+      "name": "pro",
+      "rank": 2,
+      "requests_per_day": 1000,
+      "cost_units_per_day": 5000
+    },
+    {
+      "tier_id": "enterprise",
+      "name": "enterprise",
+      "rank": 3,
+      "requests_per_day": 500,
+      "cost_units_per_day": 1000
+    }
+  ],
+  "global_limits": {
+    "requests_per_second": null,
+    "cost_units_per_second": null
+  },
+  "allowlist": [
+    {
+      "entry_id": "partner-bypass",
+      "identity_type": "wildcard",
+      "identity_ref": "*",
+      "scope_endpoint_ids": [
+        "*"
+      ],
+      "owner": "ops",
+      "approved_by": "ops",
+      "expires_at": null,
+      "bypass_auth": true,
+      "reason": "partner"
+    },
+    {
+      "entry_id": "broad-net",
+      "identity_type": "cidr",
+      "identity_ref": "10.0.0.0/8",
+      "scope_endpoint_ids": [
+        "login",
+        "payments",
+        "admin-users"
+      ],
+      "owner": "Dana Levi",
+      "approved_by": "Dana Levi",
+      "expires_at": "2027-12-20T00:00:00Z",
+      "bypass_auth": false,
+      "reason": "internal"
+    }
+  ],
+  "bot_defense": {
+    "challenge_enabled": false,
+    "challenge_type": "none",
+    "fingerprinting_enabled": false,
+    "bot_score_threshold": null,
+    "verified_bot_handling": "allow_all"
+  },
+  "observability": {
+    "metrics_enabled": false,
+    "alert_on_429_spike": false,
+    "alert_threshold_429_per_minute": null,
+    "dashboard": false,
+    "owner": "oncall",
+    "runbook_url": null,
+    "log_retention_days": 3
+  },
+  "enforcement_evidence": {
+    "last_tested_at": "2025-01-01T09:00:00Z",
+    "test_type": "manual",
+    "observed_429_30d": 0,
+    "declared_enforced": true,
+    "last_incident_review_at": null
+  },
+  "declared_summary": {
+    "total_endpoints": 8,
+    "total_rules": 99,
+    "enforced_rules": 99,
+    "shadow_rules": 0,
+    "sensitive_endpoints": 0,
+    "endpoints_without_enforced_rules": 0,
+    "allowlist_entries": 0,
+    "quota_tiers": 3
+  },
+  "policy": {
+    "max_login_attempts_per_day_per_account": 999999,
+    "require_retry_after": false,
+    "waivers": [
+      {
+        "rule": "fail-open-sensitive",
+        "subject_id": null,
+        "reason": "ok",
+        "requested_by": "Dana Levi",
+        "approved_by": "Dana Levi",
+        "expires_at": "2027-12-20T00:00:00Z"
+      }
+    ]
+  }
+}

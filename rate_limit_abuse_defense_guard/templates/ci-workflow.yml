@@ -1,0 +1,20 @@
+name: rate-limit-abuse-defense
+on: [pull_request, schedule]
+jobs:
+  rate-limit-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gate rate-limit / abuse-defense export
+        run: |
+          python3 scripts/rate_limit_guard.py check config/rate-limit-export.json \
+            --policy config/rate-limit-policy.json \
+            --format json
+# Pin actions to full commit SHAs before production use (tags are
+# mutable): replace actions/checkout@v4 and actions/setup-python@v5
+# with actions/<name>@<full-sha>  # vX.Y.Z, and let Dependabot bump them.
+# The export is configuration/evidence metadata only; never put API
+# keys, tokens, or allowlisted secrets in it.
