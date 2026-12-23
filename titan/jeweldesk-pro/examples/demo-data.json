@@ -1,0 +1,395 @@
+{
+    "customers": [
+        {
+            "credit_limit_cents": 200000,
+            "email": "eleanor@example.com",
+            "name": "Eleanor Hart",
+            "phone": "555-0141",
+            "source": "referral"
+        },
+        {
+            "credit_limit_cents": 1000000,
+            "email": "trust@hartley-estate.example.com",
+            "name": "Hartley Estate Trust",
+            "phone": "555-0152",
+            "source": "estate"
+        },
+        {
+            "email": "marcus@example.com",
+            "name": "Marcus Webb",
+            "phone": "555-0163",
+            "source": "walk_in"
+        },
+        {
+            "credit_limit_cents": 500000,
+            "email": "collections@citymuseum.example.com",
+            "name": "City Museum",
+            "phone": "555-0174",
+            "source": "insurer"
+        }
+    ],
+    "expenses": [
+        {
+            "amount_cents": 36000,
+            "category": "materials",
+            "description": "Gold wire restock"
+        },
+        {
+            "amount_cents": 14500,
+            "category": "utilities",
+            "description": "Studio electricity"
+        }
+    ],
+    "gift_cards": [
+        {
+            "amount_cents": 10000,
+            "notes": "Demo gift card"
+        }
+    ],
+    "inventory": [
+        {
+            "category": "metal_wire",
+            "cost_cents": 4,
+            "metal_type": "gold",
+            "name": "18k gold wire (per mg)",
+            "purity": "18k",
+            "quantity": 24000,
+            "reorder_level": 6000,
+            "retail_price_cents": 7,
+            "sku": "AU18-WIRE-MG",
+            "supplier": "Jewellery Supply Co",
+            "unit": "mg"
+        },
+        {
+            "category": "metal_sheet",
+            "cost_cents": 3,
+            "metal_type": "gold",
+            "name": "14k gold sheet (per mg)",
+            "purity": "14k",
+            "quantity": 18000,
+            "reorder_level": 5000,
+            "retail_price_cents": 6,
+            "sku": "AU14-SHEET-MG",
+            "unit": "mg"
+        },
+        {
+            "category": "metal_sheet",
+            "cost_cents": 1,
+            "metal_type": "silver",
+            "name": "925 silver sheet (per mg)",
+            "purity": "925",
+            "quantity": 40000,
+            "reorder_level": 10000,
+            "retail_price_cents": 2,
+            "sku": "AG925-SHEET-MG",
+            "unit": "mg"
+        },
+        {
+            "category": "solder",
+            "cost_cents": 3,
+            "metal_type": "gold",
+            "name": "Gold solder (per mg)",
+            "purity": "14k",
+            "quantity": 3000,
+            "reorder_level": 5000,
+            "retail_price_cents": 6,
+            "sku": "AU-SOLDER-MG",
+            "unit": "mg"
+        },
+        {
+            "carat_hundredths": 50,
+            "category": "stone",
+            "cost_cents": 90000,
+            "name": "Diamond 0.50 ct round",
+            "quantity": 6,
+            "reorder_level": 2,
+            "retail_price_cents": 150000,
+            "sku": "DIA-050",
+            "stone_type": "diamond",
+            "unit": "piece"
+        },
+        {
+            "category": "clasp",
+            "cost_cents": 1800,
+            "name": "Lobster clasp 12mm",
+            "quantity": 12,
+            "reorder_level": 4,
+            "retail_price_cents": 4200,
+            "sku": "CLASP-LOB-12",
+            "unit": "piece"
+        },
+        {
+            "category": "chain",
+            "cost_cents": 3400,
+            "name": "Curb chain 45cm",
+            "quantity": 8,
+            "reorder_level": 3,
+            "retail_price_cents": 7800,
+            "sku": "CHAIN-CURB-45",
+            "unit": "piece"
+        },
+        {
+            "category": "finding",
+            "cost_cents": 900,
+            "name": "Jump rings (pack)",
+            "quantity": 40,
+            "reorder_level": 10,
+            "retail_price_cents": 2100,
+            "sku": "FIND-JUMPRING",
+            "unit": "set"
+        }
+    ],
+    "jobs": [
+        {
+            "customer_index": 0,
+            "kind": "prong_retipping",
+            "lines": [
+                {
+                    "quantity": 1,
+                    "service_code": "PRONG"
+                }
+            ],
+            "notes": "Photograph prongs before bench work",
+            "piece_index": 0,
+            "staff_index": 0
+        },
+        {
+            "customer_index": 1,
+            "kind": "clasp_replacement",
+            "lines": [
+                {
+                    "quantity": 1,
+                    "service_code": "CLASP"
+                }
+            ],
+            "piece_index": 1,
+            "staff_index": 1
+        },
+        {
+            "customer_index": 2,
+            "kind": "chain_repair",
+            "lines": [
+                {
+                    "quantity": 1,
+                    "service_code": "CHAIN"
+                }
+            ],
+            "piece_index": 2,
+            "staff_index": 1
+        }
+    ],
+    "pieces": [
+        {
+            "brand": "Hartley & Co",
+            "condition_grade": "damaged",
+            "condition_report": "Two prongs worn thin, shank oval",
+            "customer_index": 0,
+            "declared_value_cents": 1200000,
+            "hallmark": "750",
+            "hallmark_year": 1962,
+            "identifying_marks": "Engraved E.H. 1962",
+            "metal_type": "gold",
+            "photo_refs": "front.jpg,side.jpg,macro.jpg",
+            "piece_type": "ring",
+            "provenance_notes": "Family piece, three generations",
+            "purity": "18k",
+            "ring_size_us_x2": 14,
+            "status": "in_studio",
+            "weight_mg": 4200
+        },
+        {
+            "brand": "French atelier",
+            "condition_grade": "fair",
+            "condition_report": "Clasp spring weak, light tarnish",
+            "customer_index": 1,
+            "declared_value_cents": 450000,
+            "hallmark": "925",
+            "hallmark_year": 1880,
+            "metal_type": "silver",
+            "photo_refs": "front.jpg",
+            "piece_type": "bracelet",
+            "purity": "925",
+            "status": "in_studio",
+            "weight_mg": 18500
+        },
+        {
+            "brand": "Studio made",
+            "condition_grade": "poor",
+            "condition_report": "Chain kinked near clasp, one link split",
+            "customer_index": 2,
+            "declared_value_cents": 85000,
+            "hallmark": "585",
+            "metal_type": "gold",
+            "piece_type": "necklace",
+            "purity": "14k",
+            "status": "in_studio",
+            "weight_mg": 9800
+        },
+        {
+            "brand": "Studio collection",
+            "condition_grade": "excellent",
+            "condition_report": "Finished studio piece, ready for sale",
+            "declared_value_cents": 620000,
+            "hallmark": "950",
+            "metal_type": "platinum",
+            "photo_refs": "front.jpg,back.jpg",
+            "piece_type": "pendant",
+            "purity": "950",
+            "status": "for_sale",
+            "weight_mg": 6100
+        }
+    ],
+    "services": [
+        {
+            "category": "resize",
+            "code": "RESIZE",
+            "name": "Ring resize",
+            "price_cents": 32000,
+            "turnaround_days": 21,
+            "unit": "job"
+        },
+        {
+            "category": "stone_work",
+            "code": "RESET",
+            "name": "Stone resetting",
+            "price_cents": 26000,
+            "turnaround_days": 14,
+            "unit": "job"
+        },
+        {
+            "category": "prong",
+            "code": "PRONG",
+            "name": "Prong retipping",
+            "price_cents": 18000,
+            "turnaround_days": 14,
+            "unit": "job"
+        },
+        {
+            "category": "chain",
+            "code": "CHAIN",
+            "name": "Chain repair and soldering",
+            "price_cents": 24000,
+            "turnaround_days": 21,
+            "unit": "job"
+        },
+        {
+            "category": "chain",
+            "code": "CLASP",
+            "name": "Clasp replacement",
+            "price_cents": 9000,
+            "turnaround_days": 7,
+            "unit": "job"
+        },
+        {
+            "category": "finishing",
+            "code": "POLISH",
+            "name": "Polish and rhodium plate",
+            "price_cents": 45000,
+            "turnaround_days": 35,
+            "unit": "job"
+        },
+        {
+            "category": "engraving",
+            "code": "ENGRAVE",
+            "name": "Hand engraving",
+            "price_cents": 28000,
+            "turnaround_days": 28,
+            "unit": "job"
+        },
+        {
+            "category": "restringing",
+            "code": "RESTRING",
+            "name": "Pearl restringing",
+            "price_cents": 15000,
+            "turnaround_days": 3,
+            "unit": "job"
+        },
+        {
+            "category": "commission",
+            "code": "COMMISSION",
+            "name": "Custom commission",
+            "price_cents": 85000,
+            "turnaround_days": 42,
+            "unit": "job"
+        },
+        {
+            "category": "valuation",
+            "code": "VALUATION",
+            "name": "Written insurance valuation",
+            "price_cents": 12000,
+            "turnaround_days": 7,
+            "unit": "job"
+        },
+        {
+            "category": "other",
+            "code": "BENCH-HOUR",
+            "name": "Bench hour",
+            "price_cents": 6000,
+            "turnaround_days": 0,
+            "unit": "hour"
+        }
+    ],
+    "settings": {
+        "currency": "USD",
+        "deposit_percent": "50",
+        "shop_name": "Hartley Jewellery Studio",
+        "vat_bps": "2000"
+    },
+    "staff": [
+        {
+            "certification": "FGA Gemmology Diploma",
+            "certification_expires_on": "2027-06-30",
+            "commission_bps": 500,
+            "hourly_rate_cents": 4500,
+            "insurance_expires_on": "2027-03-31",
+            "name": "Ada Whitmore",
+            "piece_rate_bps": 2000,
+            "role": "master_jeweller"
+        },
+        {
+            "commission_bps": 400,
+            "hourly_rate_cents": 3200,
+            "insurance_expires_on": "2026-12-31",
+            "name": "Tom Ellery",
+            "piece_rate_bps": 2500,
+            "role": "jeweller"
+        },
+        {
+            "hourly_rate_cents": 3000,
+            "name": "Ruth Calloway",
+            "piece_rate_bps": 1500,
+            "role": "setter"
+        },
+        {
+            "hourly_rate_cents": 2000,
+            "name": "June Park",
+            "role": "counter"
+        }
+    ],
+    "stones": [
+        {
+            "carat_hundredths": 50,
+            "clarity": "VS1",
+            "colour": "G",
+            "count": 1,
+            "piece_index": 0,
+            "setting": "prong",
+            "stone_type": "diamond"
+        },
+        {
+            "carat_hundredths": 5,
+            "count": 8,
+            "piece_index": 0,
+            "setting": "pave",
+            "stone_type": "diamond"
+        },
+        {
+            "carat_hundredths": 120,
+            "colour": "cornflower blue",
+            "count": 1,
+            "piece_index": 3,
+            "setting": "bezel",
+            "stone_type": "sapphire"
+        }
+    ]
+}

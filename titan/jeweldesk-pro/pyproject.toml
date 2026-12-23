@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jeweldesk-pro"
+version = "1.0.0"
+description = "Local-first jewellery repair studio management: customers with credit limits, a piece registry (rings, necklaces, bracelets, earrings and pendants with brand, hallmark, metal and purity, weight in milligrams, ring size, identifying marks, provenance, declared value, condition report, photo references and stone records), eleven kinds of repair jobs (ring resize, stone replacement/resetting, prong retipping, chain repair, clasp replacement, polishing/rhodium plating, engraving, restringing, custom commission, valuation) each with a guarded pipeline, estimate-approval and deposit gates, a QC gate (weight variance, finish score, stone-count variance, sizing) that must pass in the current epoch before a piece is ready, exact ring-size conversion and integer metal/stone pricing, materials inventory by milligram and piece with logged stock moves, retail sales with discounted-share returns, staff bench assignments, shifts and hourly/piece/commission payroll with rate snapshots, valuations, gift cards and store credit with exactly-once ledger, damage claims with aggregate liability caps, unclaimed-piece storage fees and disposal policy, sequential VAT invoices, reports grouped by currency, CSV import/export and validated JSON backup with cross-table reconciliation. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["jewellery-repair", "jeweller", "ring-sizing", "local-first"]
+dependencies = []
+
+[project.scripts]
+jeweldesk = "jeweldesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
