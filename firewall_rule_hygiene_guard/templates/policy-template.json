@@ -1,0 +1,16 @@
+{
+  "max_export_age_days": 7,
+  "future_tolerance_hours": 1,
+  "unused_rule_days": 90,
+  "unused_grace_days": 30,
+  "disabled_lingering_days": 90,
+  "temporary_max_days": 90,
+  "expiry_warn_days": 7,
+  "min_prefix_v4": 8,
+  "min_prefix_v6": 16,
+  "max_port_span": 1024,
+  "waiver_max_days": 180,
+  "extra_sensitive_ports": [],
+  "extra_allowed_egress_ports": [],
+  "dns_resolver_cidrs": []
+}

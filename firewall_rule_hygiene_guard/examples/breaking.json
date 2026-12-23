@@ -1,0 +1,472 @@
+{
+  "generated_at": "2026-12-20T10:00:00+00:00",
+  "policy": {
+    "min_prefix_v4": 0,
+    "unused_rule_days": 9999,
+    "extra_allowed_egress_ports": [
+      22
+    ],
+    "dns_resolver_cidrs": [
+      "0.0.0.0/0"
+    ],
+    "bogus_field": 1
+  },
+  "rules": [
+    {
+      "id": "ssh-public",
+      "name": "ssh from anywhere",
+      "direction": "ingress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "0.0.0.0/0"
+      ],
+      "destination_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "port_ranges": [
+        {
+          "from": 22,
+          "to": 22
+        }
+      ],
+      "priority": 10,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "web-v6-only",
+      "name": "public web v6",
+      "direction": "ingress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "::/0"
+      ],
+      "destination_cidrs": [
+        "fd00:1::/64"
+      ],
+      "port_ranges": [
+        {
+          "from": 443,
+          "to": 443
+        }
+      ],
+      "priority": 30,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "temp-expired",
+      "name": "expired vendor access",
+      "direction": "ingress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "45.33.20.0/24"
+      ],
+      "destination_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "port_ranges": [
+        {
+          "from": 8080,
+          "to": 8080
+        }
+      ],
+      "priority": 60,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": "2026-12-01T00:00:00+00:00",
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": true
+    },
+    {
+      "id": "unused-old",
+      "name": "forgotten app rule",
+      "direction": "ingress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "10.9.0.0/16"
+      ],
+      "destination_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "port_ranges": [
+        {
+          "from": 8443,
+          "to": 8443
+        }
+      ],
+      "priority": 70,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2025-06-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": null,
+      "hit_count": 0,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "disabled-old",
+      "name": "disabled legacy rule",
+      "direction": "ingress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "10.8.0.0/16"
+      ],
+      "destination_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "port_ranges": [
+        {
+          "from": 8443,
+          "to": 8443
+        }
+      ],
+      "priority": 80,
+      "enabled": false,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2025-01-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2025-02-01T00:00:00+00:00",
+      "hit_count": 5,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "overlap-allow",
+      "name": "overlap allow",
+      "direction": "ingress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "10.20.0.0/16"
+      ],
+      "destination_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "port_ranges": [
+        {
+          "from": 8000,
+          "to": 8100
+        }
+      ],
+      "priority": 90,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "overlap-deny",
+      "name": "overlap deny",
+      "direction": "ingress",
+      "action": "deny",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "10.20.128.0/17"
+      ],
+      "destination_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "port_ranges": [
+        {
+          "from": 8050,
+          "to": 8200
+        }
+      ],
+      "priority": 95,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "any-any",
+      "name": "allow everything",
+      "direction": "ingress",
+      "action": "allow",
+      "protocol": "any",
+      "source_cidrs": [
+        "0.0.0.0/0"
+      ],
+      "destination_cidrs": [
+        "0.0.0.0/0"
+      ],
+      "port_ranges": null,
+      "priority": 100,
+      "enabled": true,
+      "logging": false,
+      "owner": null,
+      "justification": null,
+      "ticket_ref": null,
+      "created_at": "2025-01-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": null,
+      "hit_count": 0,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "bad-cidr",
+      "name": "host bits set",
+      "direction": "ingress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "10.1.2.3/24"
+      ],
+      "destination_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "port_ranges": [
+        {
+          "from": 443,
+          "to": 443
+        }
+      ],
+      "priority": 110,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "deny-db",
+      "name": "deny db direct",
+      "direction": "ingress",
+      "action": "deny",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "10.0.0.0/8"
+      ],
+      "destination_cidrs": [
+        "10.3.0.0/16"
+      ],
+      "port_ranges": [
+        {
+          "from": 5432,
+          "to": 5432
+        }
+      ],
+      "priority": 200,
+      "enabled": true,
+      "logging": false,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "dup-egress-a",
+      "name": "dup egress a",
+      "direction": "egress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "destination_cidrs": [
+        "45.33.10.0/24"
+      ],
+      "port_ranges": [
+        {
+          "from": 9000,
+          "to": 9000
+        }
+      ],
+      "priority": 10,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "dup-egress-b",
+      "name": "dup egress b",
+      "direction": "egress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "destination_cidrs": [
+        "45.33.10.0/24"
+      ],
+      "port_ranges": [
+        {
+          "from": 9000,
+          "to": 9000
+        }
+      ],
+      "priority": 10,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "dns-broad",
+      "name": "dns anywhere",
+      "direction": "egress",
+      "action": "allow",
+      "protocol": "udp",
+      "source_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "destination_cidrs": [
+        "0.0.0.0/0"
+      ],
+      "port_ranges": [
+        {
+          "from": 53,
+          "to": 53
+        }
+      ],
+      "priority": 40,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    },
+    {
+      "id": "ssh-public",
+      "name": "duplicate id copy",
+      "direction": "ingress",
+      "action": "allow",
+      "protocol": "tcp",
+      "source_cidrs": [
+        "0.0.0.0/0"
+      ],
+      "destination_cidrs": [
+        "10.1.0.0/16"
+      ],
+      "port_ranges": [
+        {
+          "from": 22,
+          "to": 22
+        }
+      ],
+      "priority": 15,
+      "enabled": true,
+      "logging": true,
+      "owner": "netops",
+      "justification": "documented business need",
+      "ticket_ref": "NET-100",
+      "created_at": "2026-11-01T00:00:00+00:00",
+      "expires_at": null,
+      "last_hit_at": "2026-12-19T00:00:00+00:00",
+      "hit_count": 500,
+      "environment": "prod",
+      "temporary": false
+    }
+  ],
+  "declared_summary": {
+    "rule_count": 99,
+    "enabled_count": 99,
+    "disabled_count": 0,
+    "prod_allow_count": 1,
+    "any_any_allow_count": 0
+  },
+  "waivers": [
+    {
+      "rule": "any-any-allow",
+      "rule_id": "any-any",
+      "approver": "Sam Lee",
+      "requested_by": "Lee, Sam",
+      "reason": "ok",
+      "approved_at": "2026-12-01T00:00:00+00:00",
+      "expires_at": "2027-06-01T00:00:00+00:00"
+    },
+    {
+      "rule": "unused-rule",
+      "rule_id": "unused-old",
+      "approver": "Maria Chen",
+      "requested_by": "netops-lead",
+      "reason": "Seasonal batch job runs once a year; removal scheduled after the January run.",
+      "approved_at": "2026-12-01T00:00:00+00:00",
+      "expires_at": "2027-02-01T00:00:00+00:00"
+    }
+  ]
+}
