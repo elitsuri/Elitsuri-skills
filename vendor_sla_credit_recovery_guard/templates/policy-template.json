@@ -1,0 +1,18 @@
+{
+  "max_export_age_days": 7,
+  "future_tolerance_hours": 1,
+  "total_minutes_tolerance": 2,
+  "incident_union_tolerance_minutes": 2,
+  "declared_availability_tolerance_percent": 0.01,
+  "exclusion_share_warn_percent": 50,
+  "exclusion_share_fail_percent": 80,
+  "material_exclusion_minutes": 60,
+  "claim_warn_days": 14,
+  "claim_urgent_days": 3,
+  "stale_claim_days": 30,
+  "approved_uncredited_warn_days": 14,
+  "approved_uncredited_fail_days": 45,
+  "vendor_concentration_warn_percent": 60,
+  "renewal_buffer_days": 7,
+  "waiver_max_days": 180
+}
