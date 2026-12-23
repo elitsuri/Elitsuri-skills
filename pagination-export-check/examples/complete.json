@@ -1,0 +1,10 @@
+{
+  "stable_snapshot_verified": true,
+  "comparable_total_verified": true,
+  "expected_total": 3,
+  "pages": [
+    {"request": null, "next": "page-b", "ids": ["sample-01", "sample-02"]},
+    {"request": "page-b", "next": "page-c", "ids": []},
+    {"request": "page-c", "next": null, "ids": ["sample-03"]}
+  ]
+}
