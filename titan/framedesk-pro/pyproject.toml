@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "framedesk-pro"
+version = "1.0.0"
+description = "Local-first picture framing studio management: customers with credit limits, an artwork registry (dimensions in millimetres, medium, artist, declared value, condition, provenance, photo references), ten kinds of framing jobs (custom frame, reframe, mat only, glass replacement, mount only, frame repair, shadow box, canvas stretch, conservation mount, installation) each with a guarded pipeline, estimate-approval and deposit gates, exact integer-millimetre geometry (mat window and outer size, glass/backing cut size, mitred moulding pieces, kerf and waste), materials+labor price calculation, moulding/mat/glass/backing inventory stocked by millimetre and sheet with logged stock moves and cutting/waste records, a quality-check gate (diagonal square tolerance, corners, glass, mat, backing, hardware), payments/refunds, gift cards, sequential VAT invoices, retail sales, damage claims with frozen declared-value caps, unclaimed artwork storage fees and disposal, staff bench assignments, shifts and hourly/piece/commission payroll, reports, CSV import/export and validated JSON backup. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["picture-framing", "framing-studio", "local-first"]
+dependencies = []
+
+[project.scripts]
+framedesk = "framedesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,411 @@
+{
+  "artworks": [
+    {
+      "artist": "J. Linden",
+      "condition_grade": "good",
+      "condition_report": "Slight foxing at lower edge",
+      "customer_index": 0,
+      "declared_value_cents": 80000,
+      "height_mm": 300,
+      "medium": "watercolor",
+      "photo_refs": "front.jpg,detail.jpg",
+      "provenance_notes": "Family collection",
+      "status": "in_studio",
+      "title": "Harbour at Dusk",
+      "width_mm": 400,
+      "year_created": 1998
+    },
+    {
+      "artist": "",
+      "condition_grade": "excellent",
+      "customer_index": 1,
+      "declared_value_cents": 15000,
+      "height_mm": 420,
+      "medium": "photograph",
+      "photo_refs": "front.jpg",
+      "status": "in_studio",
+      "title": "Marathon Finish Photo",
+      "width_mm": 297,
+      "year_created": 2025
+    },
+    {
+      "artist": "R. Okafor",
+      "condition_grade": "excellent",
+      "condition_report": "Fresh varnish, handle by edges",
+      "customer_index": 2,
+      "declared_value_cents": 650000,
+      "depth_mm": 35,
+      "height_mm": 600,
+      "medium": "oil",
+      "photo_refs": "front.jpg,back.jpg",
+      "status": "in_studio",
+      "title": "Coastal Triptych, Panel 2",
+      "width_mm": 800,
+      "year_created": 2024
+    },
+    {
+      "artist": "F. Mercer",
+      "condition_grade": "excellent",
+      "declared_value_cents": 95000,
+      "height_mm": 400,
+      "medium": "acrylic",
+      "status": "for_sale",
+      "title": "Studio Still Life (framed)",
+      "width_mm": 500,
+      "year_created": 2023
+    }
+  ],
+  "customers": [
+    {
+      "credit_limit_cents": 200000,
+      "email": "eleanor@example.com",
+      "name": "Eleanor Hart",
+      "phone": "555-0141",
+      "source": "referral"
+    },
+    {
+      "email": "marcus@example.com",
+      "name": "Marcus Webb",
+      "phone": "555-0163",
+      "source": "walk_in"
+    },
+    {
+      "credit_limit_cents": 1000000,
+      "email": "shows@harbour-gallery.example.com",
+      "name": "Harbour Gallery",
+      "phone": "555-0174",
+      "source": "gallery"
+    },
+    {
+      "credit_limit_cents": 100000,
+      "email": "priya@example.com",
+      "name": "Priya Nair",
+      "phone": "555-0188",
+      "source": "online"
+    }
+  ],
+  "expenses": [
+    {
+      "amount_cents": 28800,
+      "category": "materials",
+      "description": "Mat board restock"
+    },
+    {
+      "amount_cents": 14500,
+      "category": "utilities",
+      "description": "Workshop electricity"
+    }
+  ],
+  "gift_cards": [
+    {
+      "amount_cents": 10000,
+      "notes": "Demo gift card"
+    }
+  ],
+  "inventory": [
+    {
+      "category": "moulding",
+      "cost_cents": 900,
+      "name": "Natural oak moulding 30mm",
+      "price_basis": "per_meter",
+      "profile_width_mm": 30,
+      "quantity": 60000,
+      "reorder_level": 8000,
+      "retail_price_cents": 1800,
+      "sku": "MOULD-OAK-30",
+      "supplier": "Timberline Supply",
+      "unit": "mm"
+    },
+    {
+      "category": "moulding",
+      "cost_cents": 700,
+      "name": "Matte black moulding 20mm",
+      "price_basis": "per_meter",
+      "profile_width_mm": 20,
+      "quantity": 45000,
+      "reorder_level": 8000,
+      "retail_price_cents": 1500,
+      "sku": "MOULD-BLK-20",
+      "supplier": "Timberline Supply",
+      "unit": "mm"
+    },
+    {
+      "category": "moulding",
+      "cost_cents": 2400,
+      "name": "Gilt scoop moulding 45mm",
+      "price_basis": "per_meter",
+      "profile_width_mm": 45,
+      "quantity": 18000,
+      "reorder_level": 5000,
+      "retail_price_cents": 4800,
+      "sku": "MOULD-GILT-45",
+      "supplier": "Heritage Profiles",
+      "unit": "mm"
+    },
+    {
+      "category": "mat_board",
+      "cost_cents": 1200,
+      "name": "Conservation white mat board",
+      "price_basis": "per_sqm",
+      "quantity": 24,
+      "reorder_level": 4,
+      "retail_price_cents": 3000,
+      "sheet_height_mm": 1200,
+      "sheet_width_mm": 815,
+      "sku": "MAT-WHITE",
+      "supplier": "PaperWorks",
+      "unit": "sheet"
+    },
+    {
+      "category": "mat_board",
+      "cost_cents": 1000,
+      "name": "Cream mat board",
+      "price_basis": "per_sqm",
+      "quantity": 18,
+      "reorder_level": 4,
+      "retail_price_cents": 2600,
+      "sheet_height_mm": 1200,
+      "sheet_width_mm": 815,
+      "sku": "MAT-CREAM",
+      "supplier": "PaperWorks",
+      "unit": "sheet"
+    },
+    {
+      "category": "glass",
+      "cost_cents": 1500,
+      "name": "Clear float glass 2mm",
+      "price_basis": "per_sqm",
+      "quantity": 16,
+      "reorder_level": 3,
+      "retail_price_cents": 4000,
+      "sheet_height_mm": 1400,
+      "sheet_width_mm": 1000,
+      "sku": "GLASS-CLEAR",
+      "supplier": "ClearView",
+      "unit": "sheet"
+    },
+    {
+      "category": "glass",
+      "cost_cents": 9000,
+      "name": "Museum anti-reflective glass",
+      "price_basis": "per_sqm",
+      "quantity": 6,
+      "reorder_level": 2,
+      "retail_price_cents": 18000,
+      "sheet_height_mm": 1400,
+      "sheet_width_mm": 1000,
+      "sku": "GLASS-MUSEUM",
+      "supplier": "ClearView",
+      "unit": "sheet"
+    },
+    {
+      "category": "backing",
+      "cost_cents": 400,
+      "name": "Foam-core backing board",
+      "price_basis": "per_sheet",
+      "quantity": 30,
+      "reorder_level": 5,
+      "retail_price_cents": 900,
+      "sheet_height_mm": 1400,
+      "sheet_width_mm": 1000,
+      "sku": "BACK-FOAM",
+      "supplier": "PaperWorks",
+      "unit": "sheet"
+    },
+    {
+      "category": "hardware",
+      "cost_cents": 180,
+      "name": "Hanging kit (wire, rings, bumpers)",
+      "price_basis": "per_piece",
+      "quantity": 120,
+      "reorder_level": 20,
+      "retail_price_cents": 650,
+      "sku": "HW-HANG-KIT",
+      "unit": "piece"
+    },
+    {
+      "category": "print",
+      "cost_cents": 2500,
+      "name": "Harbour print, ready to frame",
+      "price_basis": "per_piece",
+      "quantity": 8,
+      "reorder_level": 2,
+      "retail_price_cents": 7500,
+      "sku": "PRINT-HARBOUR",
+      "unit": "piece"
+    }
+  ],
+  "jobs": [
+    {
+      "artwork_index": 0,
+      "assigned_staff_index": 0,
+      "backing_sku": "BACK-FOAM",
+      "customer_index": 0,
+      "glass_sku": "GLASS-MUSEUM",
+      "glass_type": "museum",
+      "kind": "custom_frame",
+      "lines": [
+        {
+          "service_code": "CUSTOM-FRAME"
+        },
+        {
+          "service_code": "MOUNT"
+        }
+      ],
+      "mat_border_mm": 60,
+      "mat_sku": "MAT-WHITE",
+      "mat_type": "acid_free",
+      "moulding_sku": "MOULD-OAK-30",
+      "moulding_width_mm": 30
+    },
+    {
+      "artwork_index": 1,
+      "assigned_staff_index": 1,
+      "backing_sku": "BACK-FOAM",
+      "customer_index": 1,
+      "glass_sku": "GLASS-CLEAR",
+      "glass_type": "clear",
+      "kind": "custom_frame",
+      "lines": [
+        {
+          "service_code": "CUSTOM-FRAME"
+        }
+      ],
+      "mat_border_mm": 50,
+      "mat_sku": "MAT-CREAM",
+      "mat_type": "standard",
+      "moulding_sku": "MOULD-BLK-20",
+      "moulding_width_mm": 20
+    },
+    {
+      "artwork_index": 2,
+      "assigned_staff_index": 0,
+      "backing_sku": "BACK-FOAM",
+      "customer_index": 2,
+      "glass_sku": "GLASS-CLEAR",
+      "glass_type": "anti_reflective",
+      "kind": "shadow_box",
+      "lines": [
+        {
+          "quantity": 1,
+          "service_code": "DESIGN"
+        },
+        {
+          "service_code": "CUSTOM-FRAME"
+        },
+        {
+          "service_code": "GLAZING"
+        }
+      ],
+      "mat_border_mm": 0,
+      "mat_type": "none",
+      "moulding_sku": "MOULD-GILT-45",
+      "moulding_width_mm": 45,
+      "mount_type": "spacer"
+    }
+  ],
+  "services": [
+    {
+      "category": "design",
+      "code": "DESIGN",
+      "name": "Design consultation",
+      "price_cents": 6000,
+      "turnaround_days": 1,
+      "unit": "hour"
+    },
+    {
+      "category": "joining",
+      "code": "CUSTOM-FRAME",
+      "name": "Custom frame labor",
+      "price_cents": 12000,
+      "turnaround_days": 7,
+      "unit": "job"
+    },
+    {
+      "category": "cutting",
+      "code": "MAT-CUT",
+      "name": "Mat cutting",
+      "price_cents": 3500,
+      "turnaround_days": 3,
+      "unit": "job"
+    },
+    {
+      "category": "glazing",
+      "code": "GLAZING",
+      "name": "Glazing and fitting",
+      "price_cents": 4500,
+      "turnaround_days": 3,
+      "unit": "job"
+    },
+    {
+      "category": "mounting",
+      "code": "MOUNT",
+      "name": "Conservation mounting",
+      "price_cents": 7000,
+      "turnaround_days": 5,
+      "unit": "job"
+    },
+    {
+      "category": "stretching",
+      "code": "STRETCH",
+      "name": "Canvas stretching",
+      "price_cents": 9000,
+      "turnaround_days": 5,
+      "unit": "job"
+    },
+    {
+      "category": "repair",
+      "code": "REPAIR",
+      "name": "Frame repair",
+      "price_cents": 5500,
+      "turnaround_days": 4,
+      "unit": "hour"
+    },
+    {
+      "category": "installation",
+      "code": "INSTALL",
+      "name": "Home installation visit",
+      "price_cents": 8000,
+      "turnaround_days": 2,
+      "unit": "visit"
+    }
+  ],
+  "settings": {
+    "currency": "USD",
+    "deposit_percent": "50",
+    "shop_name": "Atelier Frame Studio",
+    "vat_bps": "2000"
+  },
+  "staff": [
+    {
+      "certification": "Guild Certified Framer",
+      "certification_expires_on": "2027-06-30",
+      "commission_bps": 200,
+      "email": "fay@example.com",
+      "hourly_rate_cents": 3500,
+      "name": "Fay Mercer",
+      "piece_rate_bps": 500,
+      "role": "master_framer"
+    },
+    {
+      "commission_bps": 100,
+      "hourly_rate_cents": 2600,
+      "name": "Tom Alvarez",
+      "piece_rate_bps": 400,
+      "role": "cutter"
+    },
+    {
+      "commission_bps": 300,
+      "hourly_rate_cents": 3000,
+      "name": "June Park",
+      "piece_rate_bps": 300,
+      "role": "designer"
+    },
+    {
+      "commission_bps": 250,
+      "hourly_rate_cents": 2200,
+      "name": "Sam Ortiz",
+      "role": "counter"
+    }
+  ]
+}
