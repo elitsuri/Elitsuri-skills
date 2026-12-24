@@ -1,0 +1,528 @@
+{
+  "generated_at": "2026-12-20T10:00:00+00:00",
+  "employees": [
+    {
+      "id": "emp-1",
+      "name": "Dana Levi",
+      "manager_name": "Maya Cohen",
+      "approval_level": 0,
+      "employment_start": "2024-01-01",
+      "employment_end": null,
+      "home_currency": "USD"
+    },
+    {
+      "id": "emp-2",
+      "name": "Maya Cohen",
+      "manager_name": null,
+      "approval_level": 2,
+      "employment_start": "2024-01-01",
+      "employment_end": null,
+      "home_currency": "USD"
+    },
+    {
+      "id": "emp-3",
+      "name": "Tom Bar",
+      "manager_name": "Maya Cohen",
+      "approval_level": 1,
+      "employment_start": "2024-01-01",
+      "employment_end": null,
+      "home_currency": "USD"
+    },
+    {
+      "id": "emp-4",
+      "name": "No Reports",
+      "manager_name": null,
+      "approval_level": 0,
+      "employment_start": "2024-01-01",
+      "employment_end": null,
+      "home_currency": "USD"
+    }
+  ],
+  "reports": [
+    {
+      "id": "rep-1",
+      "employee_id": "emp-1",
+      "status": "reimbursed",
+      "submitted_at": "2026-12-11T09:00:00+00:00",
+      "currency": "USD",
+      "declared_total_cents": 1,
+      "declared_category_totals": {
+        "meals": 4200,
+        "lodging": 18000,
+        "transport": 1500
+      },
+      "reimbursement": {
+        "paid_at": "2026-12-15T09:00:00+00:00",
+        "amount_cents": 23700,
+        "payment_ref": "pay-1001"
+      }
+    },
+    {
+      "id": "rep-2",
+      "employee_id": "emp-3",
+      "status": "approved",
+      "submitted_at": "2026-12-14T09:00:00+00:00",
+      "currency": "USD",
+      "declared_total_cents": 27500,
+      "declared_category_totals": {
+        "supplies": 9000,
+        "software": 12000,
+        "mileage": 6500
+      },
+      "reimbursement": {
+        "paid_at": null,
+        "amount_cents": null,
+        "payment_ref": null
+      }
+    },
+    {
+      "id": "rep-3",
+      "employee_id": "emp-2",
+      "status": "approved",
+      "submitted_at": "2026-12-14T10:00:00+00:00",
+      "currency": "USD",
+      "declared_total_cents": 23000,
+      "declared_category_totals": {
+        "conference": 20000,
+        "meals": 3000
+      },
+      "reimbursement": {
+        "paid_at": null,
+        "amount_cents": null,
+        "payment_ref": null
+      }
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp-1",
+      "report_id": "rep-1",
+      "date": "2026-12-09",
+      "category": "meals",
+      "merchant": "Bistro Verde",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-1",
+        "receipt_hash": "hash-rcpt-1",
+        "amount_cents": 4200,
+        "date": "2026-12-09",
+        "itemized": true
+      },
+      "attendees": [
+        "Client A"
+      ],
+      "business_purpose": "Client working lunch",
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-2",
+      "report_id": "rep-1",
+      "date": "2026-12-09",
+      "category": "lodging",
+      "merchant": "Hotel Central",
+      "amount_cents": 18000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-2",
+        "receipt_hash": "hash-rcpt-2",
+        "amount_cents": 18000,
+        "date": "2026-12-09",
+        "itemized": true
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-3",
+      "report_id": "rep-1",
+      "date": "2026-12-10",
+      "category": "transport",
+      "merchant": "City Taxi",
+      "amount_cents": 1500,
+      "currency": "USD",
+      "receipt": null,
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-4",
+      "report_id": "rep-2",
+      "date": "2026-12-10",
+      "category": "supplies",
+      "merchant": "Office Depot",
+      "amount_cents": 9000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-4",
+        "receipt_hash": "hash-rcpt-4",
+        "amount_cents": 9000,
+        "date": "2026-12-10",
+        "itemized": true
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-5",
+      "report_id": "rep-2",
+      "date": "2026-12-10",
+      "category": "software",
+      "merchant": "Cloud Tools Inc",
+      "amount_cents": 12000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-5",
+        "receipt_hash": "hash-rcpt-5",
+        "amount_cents": 12000,
+        "date": "2026-12-10",
+        "itemized": true
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-6",
+      "report_id": "rep-2",
+      "date": "2026-12-11",
+      "category": "mileage",
+      "merchant": "Personal Vehicle",
+      "amount_cents": 6500,
+      "currency": "USD",
+      "receipt": null,
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": {
+        "distance_km": 100,
+        "rate_cents_per_km": 65,
+        "commute": false,
+        "odometer_start_km": 1000,
+        "odometer_end_km": 1100
+      },
+      "description": null
+    },
+    {
+      "id": "exp-7",
+      "report_id": "rep-3",
+      "date": "2026-12-08",
+      "category": "conference",
+      "merchant": "TechConf",
+      "amount_cents": 20000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-7",
+        "receipt_hash": "hash-rcpt-7",
+        "amount_cents": 20000,
+        "date": "2026-12-08",
+        "itemized": true
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-8",
+      "report_id": "rep-3",
+      "date": "2026-12-08",
+      "category": "meals",
+      "merchant": "Bistro Verde",
+      "amount_cents": 3000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-8",
+        "receipt_hash": "hash-rcpt-8",
+        "amount_cents": 3000,
+        "date": "2026-12-08",
+        "itemized": true
+      },
+      "attendees": [
+        "Partner B"
+      ],
+      "business_purpose": "Partner meeting",
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-9",
+      "report_id": "rep-1",
+      "date": "2026-12-09",
+      "category": "meals",
+      "merchant": "Bistro Verde",
+      "amount_cents": 4200,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-1",
+        "receipt_hash": "hash-rcpt-1",
+        "amount_cents": 4200,
+        "date": "2026-12-09",
+        "itemized": true
+      },
+      "attendees": [
+        "Client A"
+      ],
+      "business_purpose": "Client working lunch",
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-10",
+      "report_id": "rep-2",
+      "date": "2026-12-12",
+      "category": "personal",
+      "merchant": "Spa Day",
+      "amount_cents": 8000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-10",
+        "receipt_hash": "hash-rcpt-10",
+        "amount_cents": 8000,
+        "date": "2026-12-12",
+        "itemized": true
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-11",
+      "report_id": "rep-2",
+      "date": "2026-12-12",
+      "category": "alcohol",
+      "merchant": "Wine Shop",
+      "amount_cents": 6000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-11",
+        "receipt_hash": "hash-rcpt-11",
+        "amount_cents": 6000,
+        "date": "2026-12-12",
+        "itemized": true
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-12",
+      "report_id": "rep-3",
+      "date": "2026-12-15",
+      "category": "supplies",
+      "merchant": "Gadget Store",
+      "amount_cents": 6000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-12",
+        "receipt_hash": "hash-rcpt-12",
+        "amount_cents": 6000,
+        "date": "2026-12-15",
+        "itemized": true
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-13",
+      "report_id": "rep-3",
+      "date": "2026-12-16",
+      "category": "supplies",
+      "merchant": "Gadget Store",
+      "amount_cents": 5500,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-13",
+        "receipt_hash": "hash-rcpt-13",
+        "amount_cents": 5500,
+        "date": "2026-12-16",
+        "itemized": true
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-14",
+      "report_id": "rep-3",
+      "date": "2026-12-17",
+      "category": "entertainment",
+      "merchant": "Arena Tickets",
+      "amount_cents": 9000,
+      "currency": "USD",
+      "receipt": null,
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-15",
+      "report_id": "rep-2",
+      "date": "2026-12-13",
+      "category": "meals",
+      "merchant": "Steak House",
+      "amount_cents": 15000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-15",
+        "receipt_hash": "hash-rcpt-15",
+        "amount_cents": 14000,
+        "date": "2026-11-01",
+        "itemized": false
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    },
+    {
+      "id": "exp-16",
+      "report_id": "rep-1",
+      "date": "2027-01-05",
+      "category": "travel",
+      "merchant": "Airline",
+      "amount_cents": 30000,
+      "currency": "USD",
+      "receipt": {
+        "receipt_id": "rcpt-16",
+        "receipt_hash": "hash-rcpt-16",
+        "amount_cents": 30000,
+        "date": "2027-01-05",
+        "itemized": true
+      },
+      "attendees": [],
+      "business_purpose": null,
+      "per_diem": null,
+      "mileage": null,
+      "description": null
+    }
+  ],
+  "approvals": [
+    {
+      "id": "appr-1",
+      "report_id": "rep-1",
+      "approver_name": "Maya Cohen",
+      "approver_employee_id": "emp-2",
+      "level": 2,
+      "decision": "approved",
+      "decided_at": "2026-12-12T09:00:00+00:00"
+    },
+    {
+      "id": "appr-2",
+      "report_id": "rep-2",
+      "approver_name": "Maya Cohen",
+      "approver_employee_id": "emp-2",
+      "level": 2,
+      "decision": "approved",
+      "decided_at": "2026-12-15T09:00:00+00:00"
+    },
+    {
+      "id": "appr-3",
+      "report_id": "rep-3",
+      "approver_name": "Tom Bar",
+      "approver_employee_id": "emp-3",
+      "level": 1,
+      "decision": "approved",
+      "decided_at": "2026-12-16T09:00:00+00:00"
+    },
+    {
+      "id": "appr-4",
+      "report_id": "rep-2",
+      "approver_name": "Tom Bar",
+      "approver_employee_id": "emp-3",
+      "level": 1,
+      "decision": "approved",
+      "decided_at": "2026-12-13T09:00:00+00:00"
+    }
+  ],
+  "holidays": [
+    {
+      "date": "2026-12-25",
+      "name": "Winter Holiday"
+    }
+  ],
+  "category_caps": [
+    {
+      "category": "meals",
+      "currency": "USD",
+      "daily_cap_cents": 10000,
+      "monthly_cap_cents": 30000
+    },
+    {
+      "category": "lodging",
+      "currency": "USD",
+      "daily_cap_cents": 25000,
+      "monthly_cap_cents": 100000
+    }
+  ],
+  "approval_tiers": [
+    {
+      "min_amount_cents": 0,
+      "required_level": 1
+    },
+    {
+      "min_amount_cents": 50000,
+      "required_level": 2
+    }
+  ],
+  "restricted_categories": [
+    "alcohol",
+    "entertainment"
+  ],
+  "declared_summary": {
+    "employee_count": 99,
+    "report_count": 3,
+    "expense_count": 16,
+    "total_cents_by_currency": {
+      "USD": 1
+    },
+    "reimbursed_cents_by_currency": {
+      "USD": 23700
+    }
+  },
+  "policy": {
+    "receipt_required_above_cents": 999999,
+    "bogus_field": 1
+  },
+  "waivers": [
+    {
+      "rule": "declared-total-mismatch",
+      "employee_id": null,
+      "report_id": "rep-1",
+      "expense_id": null,
+      "approver": "Maya Cohen",
+      "requested_by": "Maya Cohen",
+      "reason": "ok",
+      "expires_at": "2027-06-01T00:00:00+00:00",
+      "approved_at": "2026-12-19T00:00:00+00:00"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "max_export_age_days": 7,
+  "future_tolerance_hours": 1,
+  "receipt_required_above_cents": 2500,
+  "approval_required_above_cents": 10000,
+  "split_window_days": 3,
+  "near_duplicate_window_days": 7,
+  "late_submission_days": 30,
+  "stale_approved_days": 30,
+  "pending_approval_days": 14,
+  "entertainment_attendee_above_cents": 5000,
+  "itemized_meal_above_cents": 5000,
+  "per_diem_max_rate_cents": 15000,
+  "mileage_max_rate_cents_per_km": 100,
+  "receipt_amount_tolerance_cents": 0,
+  "receipt_date_tolerance_days": 7,
+  "round_amount_floor_cents": 10000,
+  "employee_concentration_warn_percent": 60,
+  "waiver_max_days": 180
+}
