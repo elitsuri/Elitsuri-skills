@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Orbital Forge — Merge Idle</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,Roboto,Arial;background:radial-gradient(1200px 700px at 50% -10%,#2b2a6b,#0b0e2a 60%);color:#fff;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:14px}
+h1{margin:4px 0;font-size:30px;letter-spacing:.5px}.sub{opacity:.8;margin-bottom:10px;text-align:center}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}.card{background:#ffffff1a;border:1px solid #ffffff2a;border-radius:14px;padding:8px 14px;text-align:center;min-width:96px}.card b{display:block;font-size:20px}.card span{font-size:12px;opacity:.8}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(92vw,420px);aspect-ratio:1;background:#ffffff14;padding:10px;border-radius:20px;touch-action:none}
+.tile{border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffffff12;font-size:clamp(24px,8vw,40px);transition:transform .12s}.tile small{font-size:11px;opacity:.9}.tile.pop{animation:pop .18s}@keyframes pop{50%{transform:scale(1.12)}}
+.t1{background:#334155}.t2{background:#475569}.t3{background:#7c3aed}.t4{background:#2563eb}.t5{background:#0891b2}.t6{background:#059669}.t7{background:#d97706}.t8{background:#dc2626}.t9{background:#db2777}.t10{background:linear-gradient(135deg,#111,#7c3aed)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}button{border:0;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;background:#f59e0b;color:#111;cursor:pointer}button.secondary{background:#ffffff22;color:#fff}button:disabled{opacity:.45}
+#banner{margin-top:14px;width:min(92vw,420px);height:50px;border:1px dashed #ffffff55;border-radius:10px;display:flex;align-items:center;justify-content:center;opacity:.7;font-size:13px}
+#msg{min-height:22px;margin-top:8px;text-align:center}
+</style></head><body>
+<h1>🪐 Orbital Forge</h1><div class="sub">Merge dust into stars. Your forge earns while you play — and while you're away.</div>
+<div class="stats">
+<div class="card"><b id="coins">0</b><span>Coins</span></div>
+<div class="card"><b id="score">0</b><span>Score</span></div>
+<div class="card"><b id="best">0</b><span>Best</span></div>
+<div class="card"><b id="idle">0/s</b><span>Forge income</span></div>
+</div>
+<div id="board" aria-label="game board"></div><div id="msg" role="status"></div>
+<div class="row">
+<button id="upgrade">Upgrade Forge</button>
+<button id="rewarded" class="secondary">🎁 Bonus x2 (ad)</button>
+<button id="new" class="secondary">New Game</button>
+<button id="sound" class="secondary">🔊 Sound</button>
+</div>
+<div id="banner">AdMob Banner placeholder — no ad unit configured</div>
+<script src="game-logic.js"></script>
+<script>
+const G=window.OrbitalForge, KEY='orbital-forge-save-v1';
+let state=G.deserialize(localStorage.getItem(KEY)||'')||G.newGame();
+let soundOn=true, audio=null;
+function beep(f){ if(!soundOn) return; try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); const o=audio.createOscillator(),g=audio.createGain(); o.frequency.value=f; g.gain.value=.06; o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);o.stop(audio.currentTime+.16);}catch(e){} }
+// Offline earnings (capped in logic)
+(function(){ const secs=(Date.now()-(state.lastSeen||Date.now()))/1000; const earn=G.offlineEarnings(state.board,state.forgeLevel,secs); if(earn>0){state.coins+=earn; setTimeout(()=>msg('Welcome back! Forge earned '+earn.toLocaleString()+' coins while away.'),300);} })();
+function msg(t){document.getElementById('msg').textContent=t;}
+function save(){state.lastSeen=Date.now();state.best=Math.max(state.best,state.score);localStorage.setItem(KEY,G.serialize(state));}
+function render(popIdx){
+ const b=document.getElementById('board'); b.innerHTML='';
+ state.board.forEach((t,i)=>{const d=document.createElement('div');d.className='tile'+(t?' t'+t:'')+(i===popIdx?' pop':'');d.innerHTML=t?G.ICONS[t]+'<small>'+G.NAMES[t]+'</small>':'';b.appendChild(d);});
+ coins.textContent=Math.floor(state.coins).toLocaleString(); score.textContent=state.score.toLocaleString();
+ best.textContent=Math.max(state.best,state.score).toLocaleString();
+ idle.textContent=G.idlePerSecond(state.board,state.forgeLevel).toLocaleString()+'/s';
+ upgrade.textContent='Upgrade Forge Lv.'+state.forgeLevel+' → '+(state.forgeLevel+1)+' ('+G.upgradeCost(state.forgeLevel).toLocaleString()+' 🪙)';
+ upgrade.disabled=state.coins<G.upgradeCost(state.forgeLevel);
+}
+function doMove(dir){
+ const r=G.move(state.board,dir); if(!r.moved) return;
+ state.board=r.board; state.score+=r.gained; state.coins+=r.gained; state.moves++;
+ const idx=G.spawn(state.board); beep(r.merges?520+80*r.merges:300);
+ if(!G.canMove(state.board)) msg('Board full — game over. Start a New Game or claim a bonus.');
+ else if(r.merges) msg('Merged! +'+r.gained+' coins');
+ save(); render(idx);
+ // Interstitial placeholder: every 60 moves in production build only (see MONETIZATION.md). No-op here.
+ if(state.moves%60===0 && window.AdMobBridge) window.AdMobBridge.showInterstitial();
+}
+document.addEventListener('keydown',e=>{const m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};if(m[e.key]){e.preventDefault();doMove(m[e.key]);}});
+let tx=0,ty=0; const boardEl=document.getElementById('board');
+boardEl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+boardEl.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;doMove(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));},{passive:true});
+upgrade.onclick=()=>{const c=G.upgradeCost(state.forgeLevel);if(state.coins<c)return;state.coins-=c;state.forgeLevel++;beep(880);msg('Forge upgraded to level '+state.forgeLevel);save();render();};
+rewarded.onclick=()=>{
+ // Rewarded placeholder: in production, grant ONLY in AdMob reward callback. Demo grants small bonus, clearly labeled.
+ if(window.AdMobBridge){ window.AdMobBridge.showRewarded(()=>{state.coins+=500;save();render();}); }
+ else { state.coins+=500; state.rewardedUsed++; msg('Demo bonus +500 (no ad configured yet)'); save(); render(); }
+};
+document.getElementById('new').onclick=()=>{if(confirm('Start a new game?')){const best=state.best;state=G.newGame();state.best=best;save();render();msg('New forge lit. Merge!');}};
+document.getElementById('sound').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'🔊 Sound':'🔇 Sound';};
+setInterval(()=>{state.coins+=G.idlePerSecond(state.board,state.forgeLevel);save();render();},1000);
+render();
+</script></body></html>

@@ -1,0 +1,22 @@
+const assert=require('assert'); const G=require('../www/game-logic.js');
+let n=0; function t(name,fn){fn();n++;console.log('ok',n,name);}
+t('slide merges pair',()=>{const r=G.slideLine([1,1,0,0]);assert.deepStrictEqual(r.line,[2,0,0,0]);assert.strictEqual(r.gained,40);});
+t('slide no triple chain',()=>{assert.deepStrictEqual(G.slideLine([1,1,1,0]).line,[2,1,0,0]);});
+t('slide gaps',()=>{assert.deepStrictEqual(G.slideLine([0,2,0,2]).line,[3,0,0,0]);});
+t('max tier no merge',()=>{assert.deepStrictEqual(G.slideLine([10,10,0,0]).line,[10,10,0,0]);});
+t('move left',()=>{const b=[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0];const r=G.move(b,'left');assert.strictEqual(r.board[0],2);assert.strictEqual(r.moved,true);});
+t('move right',()=>{const b=[1,1,0,0,...Array(12).fill(0)];assert.strictEqual(G.move(b,'right').board[3],2);});
+t('move up',()=>{const b=Array(16).fill(0);b[0]=1;b[4]=1;assert.strictEqual(G.move(b,'up').board[0],2);});
+t('move down',()=>{const b=Array(16).fill(0);b[0]=1;b[4]=1;assert.strictEqual(G.move(b,'down').board[12],2);});
+t('no-op move',()=>{const b=[1,2,3,4,...Array(12).fill(0)];assert.strictEqual(G.move(b,'left').moved,false);});
+t('canMove full stuck',()=>{assert.strictEqual(G.canMove([1,2,1,2,2,1,2,1,1,2,1,2,2,1,2,1]),false);});
+t('canMove full pair',()=>{assert.strictEqual(G.canMove([1,1,3,4,5,6,7,8,9,10,9,8,7,6,5,4]),true);});
+t('spawn fills empty only',()=>{const b=Array(16).fill(1);b[5]=0;assert.strictEqual(G.spawn(b,()=>0,1),5);assert.strictEqual(G.spawn(Array(16).fill(1)),-1);});
+t('idle scales with tier+level',()=>{assert.ok(G.idlePerSecond([5,...Array(15).fill(0)],1)>G.idlePerSecond([1,...Array(15).fill(0)],1));assert.ok(G.idlePerSecond([5,...Array(15).fill(0)],3)>G.idlePerSecond([5,...Array(15).fill(0)],1));});
+t('upgrade cost grows',()=>{assert.ok(G.upgradeCost(5)>G.upgradeCost(1));});
+t('offline capped 8h at 50%',()=>{const b=[1,...Array(15).fill(0)];assert.strictEqual(G.offlineEarnings(b,1,999999),G.offlineEarnings(b,1,8*3600));});
+t('new game two tiles',()=>{const s=G.newGame(()=>0.5);assert.strictEqual(s.board.filter(Boolean).length,2);});
+t('serialize roundtrip',()=>{const s=G.newGame(()=>0.1);assert.deepStrictEqual(G.deserialize(G.serialize(s)).board,s.board);});
+t('deserialize rejects garbage',()=>{assert.strictEqual(G.deserialize('nope'),null);assert.strictEqual(G.deserialize('{"board":[1]}'),null);assert.strictEqual(G.deserialize(JSON.stringify({board:Array(16).fill(99)})),null);});
+t('random play 500 moves invariants',()=>{let s=G.newGame();let seed=42;const rng=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};const dirs=['left','right','up','down'];let moves=0;for(let i=0;i<500&&G.canMove(s.board);i++){const r=G.move(s.board,dirs[i%4]);if(r.moved){s.board=r.board;G.spawn(s.board,rng);moves++;}assert.strictEqual(s.board.length,16);assert.ok(s.board.every(v=>v>=0&&v<=10));}assert.ok(moves>20,'moves='+moves);console.log('  random moves applied:',moves,'highest tier:',G.highestTier(s.board));});
+console.log(`\n${n}/${n} tests passed`);
