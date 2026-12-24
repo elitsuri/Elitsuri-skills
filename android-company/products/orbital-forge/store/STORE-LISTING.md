@@ -11,5 +11,5 @@ Upgrade the forge, chase higher tiers, beat your best score.
 - Offline earnings, upgrades, best-score chase
 - No account needed. Progress saved on your device.
 Category: Puzzle. Tags: merge, idle, casual, space.
-Screenshots: TODO from device/emulator build (not faked).
-Icon: store/icon.svg (512x512 export needed for Play).
+Screenshots: store/screenshots/phone-01-main.png (1080x1920), phone-02-tall.png (1080x2400) — real browser renders.
+Icon: store/icon-512.png (512x512) + icon.svg source.

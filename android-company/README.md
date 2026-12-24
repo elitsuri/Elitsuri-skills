@@ -7,19 +7,30 @@ Truth rule: no invented downloads, revenue, agents, or progress. A product is
 ## Products
 | # | Product | Genre | Status |
 |---|---------|-------|--------|
-| 1 | Orbital Forge | Merge + idle | Playable HTML5/Capacitor-ready, 19/19 logic tests pass, NOT published |
+| 1 | Orbital Forge | Merge + idle | APK + AAB built (target API 36), 19/19 tests, NOT published |
 | 2 | Daily Logic + Focus | Daily puzzle + utility | Planned next |
 | 3 | Stackline | One-thumb arcade stacker | Planned, experiment only |
 
-## Reality check (2026-12-24)
-- This machine has NO Java, Android SDK, Gradle, Kotlin, or Flutter.
-  Therefore no APK/AAB was built here. The game runs in any browser and is
-  Capacitor-ready (see products/orbital-forge/BUILD-ANDROID.md).
+## Reality check (2026-12-24, updated)
+- Free toolchain installed in `toolchain/` (not in Git): Temurin JDK 17,
+  Android SDK platform 34+36, build-tools 34+36, Gradle 8.7, bundletool.
+  sdkmanager could not use the machine proxy, so SDK packages were fetched
+  directly; Gradle daemon communication is blocked on this machine, so the
+  build uses aapt2+javac+d8+apksigner+bundletool via
+  `products/orbital-forge/build-android.sh`.
+- Built and verified: `products/orbital-forge/release/orbital-forge-debug.apk`
+  (apksigner verify OK) and `release/orbital-forge.aab` (bundletool validate
+  OK), package com.orbitalforge.game, version 1.0, minSdk 24, targetSdk 36.
+  Both are signed with a debug key only — Play upload needs Eli's own
+  release/upload key (Play App Signing) before submission.
+- Store assets ready: icon-512.png, screenshots 1080x1920 + 1080x2400
+  (real browser renders of the game), privacy-policy.html ready to host.
 - No Google Play developer account is known/paid. Publishing requires Eli's
-  explicit approval and Google's one-time developer fee.
+  explicit approval and Google's one-time US$25 developer fee, identity
+  verification, and (personal accounts) 12 closed testers for 14 days.
 - No AdMob account/units configured. Ad code is placeholder-only, no keys.
 - Revenue so far: 0. Downloads: 0. Published apps: 0.
 
 ## Layout
 - company/ — market research, roadmap, dashboard
-- products/orbital-forge/ — game, tests, store materials, build guide
+- products/orbital-forge/ — game, android-app, build script, release, store
