@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ניצוץ: שומרי הערפילית</title>
+<style>
+:root{
+  --bg1:#070418;--bg2:#160a3d;--neb1:#6d28d9;--neb2:#0ea5e9;--neb3:#db2777;
+  --ink:#f5f0ff;--muted:#b9aede;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);
+  --gold:#ffd166;--good:#34d399;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+}
+body[data-theme="teal"]{--bg1:#02181c;--bg2:#06333a;--neb1:#0d9488;--neb2:#22d3ee;--neb3:#34d399}
+body[data-theme="ember"]{--bg1:#1a0505;--bg2:#3d0a06;--neb1:#ea580c;--neb2:#f59e0b;--neb3:#dc2626}
+body[data-theme="aurora"]{--bg1:#03140f;--bg2:#0a2e3d;--neb1:#10b981;--neb2:#38bdf8;--neb3:#a78bfa}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(90% 55% at 85% -5%, color-mix(in srgb,var(--neb1) 55%,transparent), transparent 60%),
+    radial-gradient(80% 50% at 5% 15%, color-mix(in srgb,var(--neb2) 38%,transparent), transparent 60%),
+    radial-gradient(70% 45% at 55% 105%, color-mix(in srgb,var(--neb3) 34%,transparent), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg1) 70%);
+}
+#stars{position:fixed;inset:0;pointer-events:none}
+#app{position:relative;height:100%;max-width:520px;margin:0 auto;
+  padding:calc(10px + var(--sat)) 16px calc(12px + var(--sab));display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;min-height:0;overflow-y:auto;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:flex}
+h1{margin:0;font-size:clamp(38px,11vw,56px);letter-spacing:.5px;line-height:1.05;
+  background:linear-gradient(90deg,#fff,var(--gold),#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,209,102,.35))}
+h2{margin:4px 0 12px;font-size:24px}
+.sub{color:var(--muted);margin:6px 0 0;font-size:16px;line-height:1.5}
+.hero{text-align:center;padding:6vh 0 2vh}
+.heroStar{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 35% 32%,#fff 0 8%,#ffe9a8 22%,#ffb347 48%,#f97316 72%,rgba(249,115,22,0) 78%);
+  box-shadow:0 0 60px 18px rgba(255,170,60,.45),0 0 140px 50px rgba(219,39,119,.25);
+  animation:pulseStar 3.2s ease-in-out infinite}
+.heroStar::after{content:"";position:absolute;inset:-26px;border-radius:50%;
+  border:2px solid rgba(255,209,102,.35);transform:rotateX(68deg) rotateZ(-18deg)}
+@keyframes pulseStar{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.topbar{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
+.topbar .title{font-size:20px;font-weight:700;flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px}
+.dustDot{width:14px;height:14px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 35% 35%,#fff,#ffe9a8 45%,#f59e0b);box-shadow:0 0 10px rgba(255,200,80,.9)}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:18px;padding:15px 18px;font-size:18px;font-weight:700;font-family:inherit;
+  width:100%;margin:7px 0;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:right;
+  transition:transform .08s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:2px}
+.btn .grow{flex:1}
+.btn.primary{background:linear-gradient(135deg,#f59e0b,#db2777);border:none;color:#fff;
+  box-shadow:0 10px 30px rgba(219,39,119,.4);justify-content:center;font-size:21px;padding:17px}
+.btn:disabled{opacity:.45}
+.iconBtn{width:46px;height:46px;flex:none;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;font-family:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:8px 0}
+.mapGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:16px}
+.lvl{aspect-ratio:1;border-radius:22px;border:1px solid var(--line);cursor:pointer;font-family:inherit;color:var(--ink);
+  background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px}
+.lvl .num{font-size:30px;font-weight:800}
+.lvl .nm{font-size:12px;color:var(--muted);text-align:center;line-height:1.25}
+.lvl .st{color:var(--gold);font-size:15px;letter-spacing:2px;min-height:18px}
+.lvl.locked{opacity:.38;filter:grayscale(.7)}
+.lvl.done{border-color:rgba(255,209,102,.55);box-shadow:inset 0 0 24px rgba(255,209,102,.12)}
+/* ---- game ---- */
+.hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:2px 0 10px}
+.hud .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 6px;text-align:center}
+.hud .lab{font-size:12px;color:var(--muted)}
+.hud .val{font-size:20px;font-weight:800;line-height:1.15}
+.energyWrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:12px}
+.energyWrap .lab{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:7px}
+.energyBar{height:14px;border-radius:999px;background:rgba(0,0,0,.4);overflow:hidden}
+#energyFill{height:100%;width:0;border-radius:999px;transition:width .35s ease;
+  background:linear-gradient(90deg,#38bdf8,#a78bfa,#ffd166);box-shadow:0 0 16px rgba(255,209,102,.7)}
+.energyWrap.full{border-color:var(--gold);box-shadow:0 0 24px rgba(255,209,102,.35)}
+#boardWrap{position:relative;width:min(100%,52vh);margin:0 auto;flex:none}
+#board{position:relative;width:100%;aspect-ratio:1/1;border-radius:26px;padding:10px;
+  background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+  border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 40px rgba(109,40,217,.25);
+  touch-action:none;user-select:none}
+#cells{position:absolute;inset:10px;display:grid;grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(4,1fr);gap:10px}
+.cell{border-radius:18px;background:rgba(10,4,40,.55);box-shadow:inset 0 2px 10px rgba(0,0,0,.55)}
+.cell.blocked{background:
+  radial-gradient(circle at 50% 45%,rgba(148,163,184,.5),rgba(51,65,85,.85) 65%);
+  box-shadow:inset 0 0 0 2px rgba(148,163,184,.35),inset 0 6px 14px rgba(255,255,255,.15)}
+#tiles{position:absolute;inset:10px}
+.tile{position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:center;
+  transition:transform .17s ease;will-change:transform;z-index:2}
+.tile .orb{width:100%;height:100%;border-radius:50%;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+.tile .orb::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.35) 18%,transparent 42%)}
+.tile .orb::after{content:"";position:absolute;inset:-7%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,var(--glow) 0%,transparent 68%);opacity:.75}
+.tile .v{font-size:clamp(17px,5.4vw,26px);font-weight:900;line-height:1}
+.tile .n{font-size:clamp(8.5px,2.5vw,11px);opacity:.92;margin-top:2px;padding:0 2px;text-align:center}
+.tile.spawn .orb{animation:spawnIn .28s ease}
+.tile.merged .orb{animation:mergePop .34s ease}
+.tile.pulsePick .orb{outline:3px solid var(--gold);outline-offset:2px;animation:pickGlow .8s ease-in-out infinite alternate}
+@keyframes spawnIn{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes mergePop{0%{transform:scale(.72)}45%{transform:scale(1.24)}100%{transform:scale(1)}}
+@keyframes pickGlow{from{filter:brightness(1)}to{filter:brightness(1.45)}}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:5}
+#gameMsg{min-height:26px;text-align:center;color:var(--gold);font-weight:700;margin:12px 0 2px;font-size:16.5px}
+.gameBtns{display:flex;gap:10px;margin-top:8px}
+.gameBtns .btn{justify-content:center;font-size:16.5px;padding:13px 8px}
+/* collection / settings / missions */
+.collGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:16px}
+.coll{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 6px}
+.coll .orbC{width:58px;height:58px;margin:0 auto 8px;border-radius:50%;position:relative}
+.coll .orbC::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.3) 18%,transparent 42%)}
+.coll.locked{opacity:.4;filter:grayscale(.85)}
+.coll .cn{font-weight:700;font-size:14.5px}
+.coll .cv{color:var(--muted);font-size:12.5px}
+.themeRow{display:flex;align-items:center;gap:12px}
+.swatch{width:46px;height:46px;border-radius:14px;flex:none;border:1px solid var(--line)}
+.miniBtn{appearance:none;border:none;border-radius:12px;padding:10px 16px;font-family:inherit;
+  font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,#f59e0b,#db2777);color:#fff}
+.miniBtn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.miniBtn:disabled{opacity:.45}
+.progress{height:10px;border-radius:999px;background:rgba(0,0,0,.4);overflow:hidden;margin-top:8px}
+.progress>div{height:100%;background:linear-gradient(90deg,#34d399,#38bdf8);border-radius:999px;transition:width .3s}
+.row{display:flex;align-items:center;gap:12px}
+.row .grow{flex:1}
+input[type=range]{width:150px;accent-color:#db2777;height:32px}
+.switch{position:relative;width:56px;height:32px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;margin:0;position:absolute;cursor:pointer;z-index:2}
+.switch .track{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.18);transition:.2s}
+.switch .track::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;
+  border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked + .track{background:linear-gradient(135deg,#f59e0b,#db2777)}
+.switch input:checked + .track::after{transform:translateX(-24px)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(3,0,18,.72);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:22px;z-index:50}
+.modal.open{display:flex}
+.modal .sheet{width:100%;max-width:420px;background:linear-gradient(170deg,#241055,#12062e);
+  border:1px solid var(--line);border-radius:28px;padding:26px 22px;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);animation:sheetIn .3s ease}
+@keyframes sheetIn{from{transform:translateY(26px) scale(.96);opacity:0}}
+.bigStars{font-size:44px;letter-spacing:8px;color:var(--gold);text-shadow:0 0 24px rgba(255,209,102,.8);margin:8px 0}
+.bigStars .off{color:rgba(255,255,255,.22);text-shadow:none}
+.tutHand{font-size:15px;color:var(--muted);line-height:1.6}
+body.demo #energyFill{transition:none}
+.footer{color:var(--muted);font-size:12.5px;text-align:center;padding:10px 0 2px}
+</style>
+</head>
+<body data-theme="violet">
+<canvas id="stars"></canvas>
+<div id="app">
+
+  <!-- בית -->
+  <section class="screen active" id="scr-home">
+    <div class="hero">
+      <div class="heroStar"></div>
+      <h1>ניצוץ</h1>
+      <p class="sub">שומרי הערפילית<br>מזגו כוכבים, מלאו את מד האור, והחזירו את האור לערפילית.</p>
+    </div>
+    <div class="row" style="justify-content:center;margin:14px 0 6px">
+      <span class="pill"><span class="dustDot"></span><span id="homeDust">0</span> אבק־כוכבים</span>
+      <span class="pill" id="homeBest">הכוכב הגדול: —</span>
+    </div>
+    <button class="btn primary" id="btnContinue">המשך משחק</button>
+    <button class="btn" data-go="scr-levels"><span class="grow">בחירת שלב<small id="homeLevelHint"></small></span></button>
+    <button class="btn" id="btnDaily"><span class="grow">אתגר יומי<small id="dailyHint"></small></span></button>
+    <button class="btn" data-go="scr-missions"><span class="grow">משימות יומיות<small>תגמולי אבק־כוכבים</small></span></button>
+    <button class="btn" data-go="scr-collection"><span class="grow">אוסף הכוכבים<small>כל הכוכבים שגיליתם והערפיליות</small></span></button>
+    <button class="btn" data-go="scr-settings"><span class="grow">הגדרות<small>מוזיקה, אפקטים, רטט</small></span></button>
+    <div class="footer">משחק מקורי · עובד בלי רשת · ההתקדמות נשמרת במכשיר</div>
+  </section>
+
+  <!-- מפת שלבים -->
+  <section class="screen" id="scr-levels">
+    <div class="topbar"><button class="iconBtn" data-go="scr-home" aria-label="חזרה">‹</button>
+      <div class="title">מפת הערפילית</div>
+      <span class="pill"><span class="dustDot"></span><span class="dustVal">0</span></span></div>
+    <div class="mapGrid" id="levelGrid"></div>
+  </section>
+
+  <!-- משחק -->
+  <section class="screen" id="scr-game">
+    <div class="topbar"><button class="iconBtn" id="btnPause" aria-label="השהיה">❚❚</button>
+      <div class="title" id="gameTitle">שלב</div>
+      <span class="pill"><span class="dustDot"></span><span class="dustVal">0</span></span></div>
+    <div class="hud">
+      <div class="box"><div class="lab">יעד</div><div class="val" id="hudTarget">—</div></div>
+      <div class="box"><div class="lab">מהלכים נותרו</div><div class="val" id="hudMoves">—</div></div>
+      <div class="box"><div class="lab">ניקוד</div><div class="val" id="hudScore">0</div></div>
+    </div>
+    <div class="energyWrap" id="energyWrap">
+      <div class="lab"><span>אנרגיית אור</span><span id="energyLab">מזגו כוכבים כדי למלא</span></div>
+      <div class="energyBar"><div id="energyFill"></div></div>
+    </div>
+    <div id="boardWrap"><div id="board">
+      <div id="cells"></div><div id="tiles"></div><canvas id="fx"></canvas>
+    </div></div>
+    <div id="gameMsg"></div>
+    <div class="gameBtns">
+      <button class="btn" id="btnRestart">התחלה מחדש</button>
+      <button class="btn" id="btnHome2">בית</button>
+    </div>
+  </section>
+
+  <!-- משימות -->
+  <section class="screen" id="scr-missions">
+    <div class="topbar"><button class="iconBtn" data-go="scr-home" aria-label="חזרה">‹</button>
+      <div class="title">משימות יומיות</div>
+      <span class="pill"><span class="dustDot"></span><span class="dustVal">0</span></span></div>
+    <div id="missionList"></div>
+  </section>
+
+  <!-- אוסף -->
+  <section class="screen" id="scr-collection">
+    <div class="topbar"><button class="iconBtn" data-go="scr-home" aria-label="חזרה">‹</button>
+      <div class="title">אוסף הכוכבים</div>
+      <span class="pill"><span class="dustDot"></span><span class="dustVal">0</span></span></div>
+    <div class="collGrid" id="collGrid"></div>
+    <h2>ערפיליות</h2>
+    <div id="themeList"></div>
+  </section>
+
+  <!-- הגדרות -->
+  <section class="screen" id="scr-settings">
+    <div class="topbar"><button class="iconBtn" data-go="scr-home" aria-label="חזרה">‹</button>
+      <div class="title">הגדרות</div></div>
+    <div class="card row"><div class="grow"><b>מוזיקת רקע</b><div class="sub" style="margin:0">מנגינה מקורית עדינה</div></div>
+      <input type="range" id="setMusic" min="0" max="100" aria-label="עוצמת מוזיקה"></div>
+    <div class="card row"><div class="grow"><b>אפקטי קול</b><div class="sub" style="margin:0">החלקה, מיזוג, הצלחה</div></div>
+      <input type="range" id="setSfx" min="0" max="100" aria-label="עוצמת אפקטים"></div>
+    <div class="card row"><div class="grow"><b>רטט</b><div class="sub" style="margin:0">רטט קצר במיזוג ובהצלחה</div></div>
+      <label class="switch"><input type="checkbox" id="setVib"><span class="track"></span></label></div>
+    <button class="btn" id="btnTutorial"><span class="grow">הדרכה מחדש<small>איך משחקים, בשלושה צעדים</small></span></button>
+    <button class="btn" id="btnReset"><span class="grow">איפוס התקדמות<small>מוחק שלבים, אבק־כוכבים ואוסף</small></span></button>
+    <div class="footer">ניצוץ: שומרי הערפילית · גרסה 1.0</div>
+  </section>
+</div>
+
+<!-- תוצאה -->
+<div class="modal" id="modalResult"><div class="sheet">
+  <h2 id="resTitle">כל הכבוד</h2>
+  <div class="bigStars" id="resStars"></div>
+  <p class="sub" id="resText"></p>
+  <button class="btn primary" id="resNext">השלב הבא</button>
+  <button class="btn" id="resRetry"><span class="grow" style="text-align:center">שחקו שוב</span></button>
+  <button class="btn" id="resHome"><span class="grow" style="text-align:center">בית</span></button>
+</div></div>
+
+<!-- השהיה -->
+<div class="modal" id="modalPause"><div class="sheet">
+  <h2>המשחק מושהה</h2>
+  <p class="sub">האור מחכה לכם. ההתקדמות נשמרה.</p>
+  <button class="btn primary" id="pauseResume">המשך</button>
+  <button class="btn" id="pauseRestart"><span class="grow" style="text-align:center">התחלה מחדש</span></button>
+  <button class="btn" id="pauseHome"><span class="grow" style="text-align:center">בית</span></button>
+</div></div>
+
+<!-- הדרכה -->
+<div class="modal" id="modalTutorial"><div class="sheet">
+  <div class="heroStar" style="width:72px;height:72px"></div>
+  <h2 id="tutTitle">ברוכים הבאים, שומרי הערפילית</h2>
+  <p class="tutHand" id="tutText"></p>
+  <button class="btn primary" id="tutNext">הבא</button>
+  <button class="btn" id="tutSkip"><span class="grow" style="text-align:center">דלגו</span></button>
+</div></div>
+
+<script src="game-logic.js"></script>
+<script>
+'use strict';
+const L = window.NitzotzLogic;
+const $ = id => document.getElementById(id);
+const SAVE_KEY = 'nitzotz.save';
+let save = L.readSave(localStorage, SAVE_KEY);
+const persist = () => L.writeSave(localStorage, SAVE_KEY, save);
+const todayStr = () => { const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+
+/* ---------- starfield ---------- */
+(function starfield(){
+  const cv = $('stars'), ctx = cv.getContext('2d'); let stars = [];
+  function size(){ cv.width = innerWidth; cv.height = innerHeight;
+    stars = Array.from({length: Math.min(190, innerWidth/3)}, () => ({
+      x: Math.random()*cv.width, y: Math.random()*cv.height,
+      r: Math.random()*1.5+.4, p: Math.random()*Math.PI*2, s: .4+Math.random()*1.1 })); }
+  size(); addEventListener('resize', size);
+  (function loop(t){ ctx.clearRect(0,0,cv.width,cv.height);
+    for (const s of stars){ const a = .35 + .6*Math.abs(Math.sin(t/1400*s.s + s.p));
+      ctx.globalAlpha = a; ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1; requestAnimationFrame(loop); })(0);
+})();
+
+/* ---------- audio: original ambient pad + effects ---------- */
+const AudioSys = (() => {
+  let ctx = null, musicGain = null, sfxGain = null, musicTimer = null, chordStep = 0;
+  function ensure(){
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return false; }
+    musicGain = ctx.createGain(); musicGain.gain.value = save.settings.music * .16;
+    musicGain.connect(ctx.destination);
+    sfxGain = ctx.createGain(); sfxGain.gain.value = save.settings.sfx * .5;
+    sfxGain.connect(ctx.destination);
+    startMusic(); return true;
+  }
+  const CHORDS = [[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66],[164.81,196,246.94]];
+  function pad(freqs){
+    freqs.forEach(f => { const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, ctx.currentTime);
+      g.gain.linearRampToValueAtTime(.33, ctx.currentTime + 1.6);
+      g.gain.linearRampToValueAtTime(0, ctx.currentTime + 4.4);
+      o.connect(g); g.connect(musicGain); o.start(); o.stop(ctx.currentTime + 4.6); });
+    const sparkle = ctx.createOscillator(), sg = ctx.createGain();
+    sparkle.type = 'triangle';
+    sparkle.frequency.value = freqs[2] * 2;
+    sg.gain.setValueAtTime(0, ctx.currentTime + 1.2);
+    sg.gain.linearRampToValueAtTime(.05, ctx.currentTime + 1.7);
+    sg.gain.linearRampToValueAtTime(0, ctx.currentTime + 3.4);
+    sparkle.connect(sg); sg.connect(musicGain);
+    sparkle.start(ctx.currentTime + 1.2); sparkle.stop(ctx.currentTime + 3.6);
+  }
+  function startMusic(){
+    if (musicTimer) return;
+    pad(CHORDS[0]);
+    musicTimer = setInterval(() => { chordStep = (chordStep+1) % CHORDS.length; pad(CHORDS[chordStep]); }, 4200);
+  }
+  function tone(freq, dur, type, vol, delay){
+    if (!ensure()) return;
+    const t = ctx.currentTime + (delay || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol || .5, t + .015);
+    g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g); g.connect(sfxGain); o.start(t); o.stop(t + dur + .05);
+  }
+  return {
+    unlock: ensure,
+    applyVolumes(){ if (!ctx) return;
+      musicGain.gain.value = save.settings.music * .16;
+      sfxGain.gain.value = save.settings.sfx * .5; },
+    slide(){ tone(320, .12, 'sine', .18); },
+    merge(tier){ const base = 440 * Math.pow(1.059, Math.min(tier,10));
+      tone(base, .3, 'triangle', .5); tone(base*1.5, .38, 'sine', .35, .05); },
+    pulse(){ [523,659,784,1046].forEach((f,i) => tone(f, .4, 'sine', .4, i*.07)); },
+    win(){ [523,659,784,1046,1318].forEach((f,i) => tone(f, .55, 'triangle', .5, i*.11)); },
+    lose(){ [392,330,262].forEach((f,i) => tone(f, .5, 'sine', .4, i*.16)); },
+    click(){ tone(660, .08, 'sine', .22); },
+  };
+})();
+const vibrate = ms => { if (save.settings.vibration && navigator.vibrate) navigator.vibrate(ms); };
+addEventListener('pointerdown', () => AudioSys.unlock(), { once:false });
+
+/* ---------- navigation ---------- */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  if (id === 'scr-home') renderHome();
+  if (id === 'scr-levels') renderLevels();
+  if (id === 'scr-missions') renderMissions();
+  if (id === 'scr-collection') renderCollection();
+  if (id === 'scr-game') requestAnimationFrame(layoutBoard);
+}
+document.querySelectorAll('[data-go]').forEach(b =>
+  b.addEventListener('click', () => { AudioSys.click(); show(b.dataset.go); }));
+const openModal = id => $(id).classList.add('open');
+const closeModal = id => $(id).classList.remove('open');
+
+/* ---------- tile colours: original glowing orbs, no emoji ---------- */
+const TIER_STYLE = [
+  null,
+  ['#7dd3fc','#0369a1','rgba(56,189,248,.55)'],
+  ['#6ee7b7','#047857','rgba(52,211,153,.55)'],
+  ['#fde68a','#d97706','rgba(251,191,36,.6)'],
+  ['#fca5a5','#dc2626','rgba(248,113,113,.6)'],
+  ['#c4b5fd','#7c3aed','rgba(167,139,250,.65)'],
+  ['#fdba74','#ea580c','rgba(251,146,60,.7)'],
+  ['#a5f3fc','#0891b2','rgba(34,211,238,.65)'],
+  ['#fde047','#ca8a04','rgba(250,204,21,.75)'],
+  ['#f0abfc','#a21caf','rgba(232,121,249,.7)'],
+  ['#fff7ed','#f97316','rgba(255,170,60,.85)'],
+  ['#ffffff','#db2777','rgba(255,209,102,.95)'],
+];
+const orbBg = t => { const s = TIER_STYLE[t];
+  return 'radial-gradient(circle at 38% 34%, ' + s[0] + ' 0%, ' + s[1] + ' 78%)'; };
+
+function refreshDust(){
+  document.querySelectorAll('.dustVal').forEach(e => e.textContent = save.stardust);
+  $('homeDust').textContent = save.stardust;
+}
+function renderHome(){
+  refreshDust();
+  document.body.dataset.theme = save.theme;
+  $('homeBest').textContent = save.bestTier > 0
+    ? 'הכוכב הגדול: ' + L.TIER_NAMES[save.bestTier] : 'הכוכב הגדול: —';
+  const cur = save.current;
+  $('btnContinue').textContent = cur ? 'המשך: ' + cur.levelName : 'שחקו בשלב ' + save.unlockedLevel;
+  $('homeLevelHint').textContent = 'פתוח עד שלב ' + save.unlockedLevel + ' מתוך ' + L.LEVELS.length;
+  const dl = L.dailyLevel(todayStr());
+  $('dailyHint').textContent = save.dailyDone[todayStr()]
+    ? 'הושלם היום · חזרו מחר לאתגר חדש'
+    : 'יעד ' + L.TIER_NAMES[dl.target] + ' · ' + dl.moves + ' מהלכים · פרס ' + dl.reward + ' אבק־כוכבים';
+}
+function renderLevels(){
+  refreshDust();
+  $('levelGrid').innerHTML = L.LEVELS.map(lv => {
+    const locked = lv.id > save.unlockedLevel;
+    const st = save.stars[lv.id] || 0;
+    return '<button class="lvl' + (locked ? ' locked' : '') + (st ? ' done' : '') +
+      '" data-level="' + lv.id + '"' + (locked ? ' disabled' : '') + '>' +
+      '<span class="num">' + (lv.id) + '</span>' +
+      '<span class="nm">' + lv.name + '<br>יעד: ' + L.TIER_NAMES[lv.target] + '</span>' +
+      '<span class="st">' + '★'.repeat(st) + '☆'.repeat(3 - st) + '</span></button>';
+  }).join('');
+  $('levelGrid').querySelectorAll('[data-level]').forEach(b =>
+    b.addEventListener('click', () => startLevel(L.levelById(+b.dataset.level))));
+}
+
+/* ---------- missions ---------- */
+function ensureMissions(){
+  if (save.missions.date !== todayStr())
+    save.missions = { date: todayStr(), progress: {}, claimed: [] };
+}
+function bumpMission(metric, amount, isMax){
+  ensureMissions();
+  const p = save.missions.progress;
+  p[metric] = isMax ? Math.max(p[metric] || 0, amount) : (p[metric] || 0) + amount;
+}
+function renderMissions(){
+  refreshDust(); ensureMissions();
+  $('missionList').innerHTML = L.MISSIONS.map(m => {
+    const prog = Math.min(save.missions.progress[m.metric] || 0, m.goal);
+    const claimed = save.missions.claimed.includes(m.id);
+    const ready = prog >= m.goal && !claimed;
+    return '<div class="card"><div class="row"><div class="grow"><b>' + m.name + '</b>' +
+      '<div class="sub" style="margin:0">' + prog + ' / ' + m.goal + ' · פרס ' + m.reward + ' אבק־כוכבים</div></div>' +
+      '<button class="miniBtn' + (claimed ? ' ghost' : '') + '" data-mission="' + m.id + '"' +
+      (ready ? '' : ' disabled') + '>' + (claimed ? 'נאסף' : 'אספו') + '</button></div>' +
+      '<div class="progress"><div style="width:' + Math.round(prog / m.goal * 100) + '%"></div></div></div>';
+  }).join('');
+  $('missionList').querySelectorAll('[data-mission]').forEach(b =>
+    b.addEventListener('click', () => {
+      const m = L.MISSIONS.find(x => x.id === b.dataset.mission);
+      if (!m || save.missions.claimed.includes(m.id)) return;
+      save.missions.claimed.push(m.id); save.stardust += m.reward;
+      persist(); AudioSys.win(); vibrate(40); renderMissions();
+    }));
+}
+
+/* ---------- collection & themes ---------- */
+const THEME_SWATCH = { violet:'linear-gradient(135deg,#6d28d9,#db2777)',
+  teal:'linear-gradient(135deg,#0d9488,#22d3ee)', ember:'linear-gradient(135deg,#ea580c,#dc2626)',
+  aurora:'linear-gradient(135deg,#10b981,#38bdf8)' };
+function renderCollection(){
+  refreshDust();
+  let html = '';
+  for (let t = 1; t <= L.MAX_TIER; t++){
+    const got = t <= save.bestTier;
+    html += '<div class="coll' + (got ? '' : ' locked') + '">' +
+      '<div class="orbC" style="background:' + orbBg(t) + ';box-shadow:0 0 26px ' + TIER_STYLE[t][2] + '"></div>' +
+      '<div class="cn">' + (got ? L.TIER_NAMES[t] : 'טרם התגלה') + '</div>' +
+      '<div class="cv">ערך ' + L.tierValue(t) + '</div></div>';
+  }
+  $('collGrid').innerHTML = html;
+  $('themeList').innerHTML = L.THEMES.map(th => {
+    const owned = save.ownedThemes.includes(th.id), active = save.theme === th.id;
+    return '<div class="card themeRow"><div class="swatch" style="background:' + THEME_SWATCH[th.id] + '"></div>' +
+      '<div class="grow"><b>' + th.name + '</b><div class="sub" style="margin:0">' +
+      (owned ? (active ? 'בשימוש כעת' : 'בבעלותכם') : th.cost + ' אבק־כוכבים') + '</div></div>' +
+      '<button class="miniBtn' + (active ? ' ghost' : '') + '" data-theme="' + th.id + '"' +
+      (active || (!owned && save.stardust < th.cost) ? ' disabled' : '') + '>' +
+      (active ? 'פעיל' : owned ? 'הפעילו' : 'קנו') + '</button></div>';
+  }).join('');
+  $('themeList').querySelectorAll('[data-theme]').forEach(b =>
+    b.addEventListener('click', () => {
+      const th = L.THEMES.find(x => x.id === b.dataset.theme);
+      if (!save.ownedThemes.includes(th.id)){
+        if (save.stardust < th.cost) return;
+        save.stardust -= th.cost; save.ownedThemes.push(th.id);
+      }
+      save.theme = th.id; document.body.dataset.theme = th.id;
+      persist(); AudioSys.click(); renderCollection();
+    }));
+}
+
+/* ---------- game state ---------- */
+let game = null, nextTileId = 1, animating = false, pulseArmed = false;
+
+function boardFromTiles(){
+  const b = L.emptyBoard(game.level.blocked);
+  game.tiles.forEach(t => { b[L.idx(t.r, t.c)] = t.tier; });
+  return b;
+}
+function startLevel(level, resume){
+  AudioSys.unlock();
+  if (resume && save.current && save.current.levelId === level.id){
+    game = { level, tiles: save.current.tiles, score: save.current.score,
+      movesUsed: save.current.movesUsed, energy: save.current.energy, over: false };
+    nextTileId = Math.max(0, ...game.tiles.map(t => t.id)) + 1;
+  } else {
+    const rng = level.daily ? L.seededRng(L.hashSeed('nitzotz-board-' + level.date)) : Math.random;
+    const board = L.newBoard(level, rng);
+    game = { level, tiles: [], score: 0, movesUsed: 0, energy: 0, over: false };
+    board.forEach((v, i) => { if (v > 0)
+      game.tiles.push({ id: nextTileId++, tier: v, r: L.rowOf(i), c: L.colOf(i) }); });
+    bumpMission('games', 1);
+  }
+  pulseArmed = false; animating = false;
+  $('gameTitle').textContent = level.daily ? 'אתגר יומי' : 'שלב ' + level.id + ' · ' + level.name;
+  buildCells(); show('scr-game'); renderGame();
+  setMsg(level.daily || level.id > 1 ? '' : 'החליקו כדי להזיז את הכוכבים. שניים זהים מתמזגים.');
+  saveCurrent();
+}
+function buildCells(){
+  $('cells').innerHTML = Array.from({length:16}, (_, i) =>
+    '<div class="cell' + (game.level.blocked.includes(i) ? ' blocked' : '') + '"></div>').join('');
+}
+function layoutBoard(){
+  const board = $('board'), inner = board.clientWidth - 20, gap = 10;
+  const cell = (inner - gap * 3) / 4;
+  document.querySelectorAll('.tile').forEach(el => {
+    const r = +el.dataset.r, c = +el.dataset.c;
+    el.style.width = cell + 'px'; el.style.height = cell + 'px';
+    /* RTL page: column 0 is on the right. transform from top-right origin. */
+    el.style.transform = 'translate(' + (-(c * (cell + gap))) + 'px,' + (r * (cell + gap)) + 'px)';
+  });
+  const fx = $('fx'); fx.width = board.clientWidth; fx.height = board.clientHeight;
+}
+function renderGame(spawnId, mergedIds){
+  const wrap = $('tiles');
+  const seen = new Set();
+  game.tiles.forEach(t => {
+    seen.add(t.id);
+    let el = wrap.querySelector('[data-tile="' + t.id + '"]');
+    if (!el){
+      el = document.createElement('div');
+      el.className = 'tile'; el.dataset.tile = t.id;
+      el.innerHTML = '<div class="orb"><span class="v"></span><span class="n"></span></div>';
+      el.addEventListener('click', () => onTileTap(t.id));
+      wrap.appendChild(el);
+    }
+    el.dataset.r = t.r; el.dataset.c = t.c;
+    const orb = el.firstChild, s = TIER_STYLE[t.tier];
+    orb.style.background = orbBg(t.tier);
+    orb.style.setProperty('--glow', s[2]);
+    orb.style.boxShadow = '0 0 22px ' + s[2] + ', inset 0 -8px 16px rgba(0,0,0,.35)';
+    orb.querySelector('.v').textContent = L.tierValue(t.tier);
+    orb.querySelector('.n').textContent = L.TIER_NAMES[t.tier];
+    el.classList.toggle('spawn', t.id === spawnId);
+    el.classList.toggle('merged', !!(mergedIds && mergedIds.includes(t.id)));
+    el.classList.toggle('pulsePick', pulseArmed);
+  });
+  wrap.querySelectorAll('.tile').forEach(el => {
+    if (!seen.has(+el.dataset.tile)) el.remove();
+  });
+  layoutBoard();
+  $('hudTarget').textContent = L.TIER_NAMES[game.level.target];
+  $('hudMoves').textContent = Math.max(0, game.level.moves - game.movesUsed);
+  $('hudScore').textContent = game.score;
+  $('energyFill').style.width = game.energy + '%';
+  $('energyWrap').classList.toggle('full', pulseArmed);
+  $('energyLab').textContent = pulseArmed
+    ? 'המד מלא! הקישו על כוכב לפעימת אור'
+    : game.energy + ' / ' + L.ENERGY_MAX;
+  refreshDust();
+}
+function setMsg(t){ $('gameMsg').textContent = t; }
+function saveCurrent(){
+  if (!game || game.over || game.level.daily){ if (game && game.over) save.current = null; }
+  else save.current = { levelId: game.level.id, levelName: 'שלב ' + game.level.id + ' · ' + game.level.name,
+    tiles: game.tiles, score: game.score, movesUsed: game.movesUsed, energy: game.energy };
+  persist();
+}
+
+/* particles */
+function burst(index, tier){
+  const fx = $('fx'), ctx = fx.getContext('2d');
+  const board = $('board'), inner = board.clientWidth - 20, gap = 10, cell = (inner - gap*3)/4;
+  const r = L.rowOf(index), c = L.colOf(index);
+  const x = board.clientWidth - 10 - (c * (cell + gap) + cell/2);
+  const y = 10 + r * (cell + gap) + cell/2;
+  const parts = Array.from({length: 26}, () => {
+    const a = Math.random() * Math.PI * 2, sp = 1 + Math.random() * 3.4;
+    return { x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1,
+      rad: 1.5 + Math.random()*2.6, col: TIER_STYLE[tier][0] };
+  });
+  let ring = 6;
+  (function anim(){
+    ctx.clearRect(0, 0, fx.width, fx.height);
+    ctx.globalAlpha = Math.max(0, 1 - ring/70);
+    ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y, ring, 0, 7); ctx.stroke();
+    ring += 4;
+    let alive = false;
+    parts.forEach(p => { if (p.life <= 0) return; alive = true;
+      p.x += p.vx; p.y += p.vy; p.vy += .05; p.life -= .03;
+      ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.rad, 0, 7); ctx.fill(); });
+    ctx.globalAlpha = 1;
+    if (alive || ring < 70) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, fx.width, fx.height);
+  })();
+}
+
+function doMove(dir){
+  if (!game || game.over || animating || pulseArmed) return;
+  const res = L.moveTiles(game.tiles, dir, game.level.blocked);
+  if (!res.moved){ setMsg('אי אפשר לזוז לשם. נסו כיוון אחר.'); return; }
+  animating = true;
+  game.tiles = res.tiles;
+  game.movesUsed++; game.score += res.gained;
+  game.energy = L.addEnergy(game.energy, res.energy);
+  const mergedIds = res.merges.map(m => {
+    const t = game.tiles.find(x => L.idx(x.r, x.c) === m.index); return t && t.id;
+  }).filter(Boolean);
+  if (res.merges.length){
+    const best = Math.max(...res.merges.map(m => m.tier));
+    AudioSys.merge(best); vibrate(best >= 6 ? 45 : 22);
+    bumpMission('merges', res.merges.length);
+    bumpMission('bestTier', best, true);
+    if (best > save.bestTier) save.bestTier = best;
+    setMsg('מיזוג! נוצר ' + L.TIER_NAMES[best]);
+  } else AudioSys.slide();
+  renderGame(null, mergedIds);
+  res.merges.forEach(m => burst(m.index, m.tier));
+  setTimeout(() => {
+    animating = false;
+    const board = boardFromTiles();
+    const cell = L.spawn(board);
+    let spawnId = null;
+    if (cell >= 0){
+      const t = { id: nextTileId++, tier: board[cell], r: L.rowOf(cell), c: L.colOf(cell) };
+      game.tiles.push(t); spawnId = t.id;
+    }
+    if (game.energy >= L.ENERGY_MAX && L.pulseTargets(boardFromTiles()).length){
+      pulseArmed = true;
+      setMsg('מד האור מלא! הקישו על כוכב — פעימת אור תזיז אותו לתא פנוי.');
+      AudioSys.pulse(); vibrate([30, 40, 30]);
+    }
+    renderGame(spawnId, null);
+    saveCurrent();
+    checkEnd();
+  }, 190);
+}
+function onTileTap(tileId){
+  if (!pulseArmed || !game || game.over) return;
+  const t = game.tiles.find(x => x.id === tileId);
+  if (!t) return;
+  const res = L.pulseMove(boardFromTiles(), L.idx(t.r, t.c));
+  if (!res){ setMsg('לכוכב הזה אין תא פנוי לידו. בחרו כוכב אחר.'); return; }
+  t.r = L.rowOf(res.to); t.c = L.colOf(res.to);
+  pulseArmed = false; game.energy = 0;
+  AudioSys.pulse(); vibrate(35);
+  setMsg('פעימת אור! הכוכב זז לתא פנוי.');
+  renderGame(); burst(res.to, t.tier); saveCurrent(); checkEnd();
+}
+function checkEnd(){
+  if (!game || game.over) return;
+  const board = boardFromTiles(), level = game.level;
+  if (L.isWin(board, level)){
+    game.over = true;
+    const stars = L.starsFor(level, game.movesUsed);
+    let reward = level.reward;
+    if (level.daily){
+      if (!save.dailyDone[level.date]){ save.dailyDone[level.date] = true; }
+      else reward = 0;
+    } else {
+      if (stars > (save.stars[level.id] || 0)) save.stars[level.id] = stars;
+      if (level.id >= save.unlockedLevel && level.id < L.LEVELS.length)
+        save.unlockedLevel = level.id + 1;
+    }
+    save.stardust += reward;
+    bumpMission('wins', 1);
+    save.current = null; persist();
+    AudioSys.win(); vibrate([50, 60, 90]);
+    $('resTitle').textContent = 'האור חזר לערפילית!';
+    $('resStars').innerHTML = '★'.repeat(stars) +
+      '<span class="off">' + '★'.repeat(3 - stars) + '</span>';
+    $('resText').textContent = 'יצרתם ' + L.TIER_NAMES[level.target] + ' ב־' + game.movesUsed +
+      ' מהלכים. ניקוד ' + game.score + (reward ? ' · +' + reward + ' אבק־כוכבים' : '');
+    $('resNext').style.display = (!level.daily && level.id < L.LEVELS.length) ? '' : 'none';
+    setTimeout(() => openModal('modalResult'), 450);
+  } else if (L.isLose(board, level, game.movesUsed)){
+    game.over = true; save.current = null; persist();
+    AudioSys.lose(); vibrate(80);
+    $('resTitle').textContent = 'הערפילית עדיין חשוכה';
+    $('resStars').innerHTML = '<span class="off">★★★</span>';
+    $('resText').textContent = (game.movesUsed >= level.moves
+      ? 'נגמרו המהלכים. ' : 'אין מהלכים אפשריים. ') +
+      'הגעתם ל' + L.TIER_NAMES[L.highestTier(board)] + ', היעד היה ' + L.TIER_NAMES[level.target] + '.';
+    $('resNext').style.display = 'none';
+    setTimeout(() => openModal('modalResult'), 450);
+  }
+}
+
+/* input: swipe + keyboard */
+(function input(){
+  const board = $('board'); let sx = 0, sy = 0, tracking = false;
+  board.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; tracking = true;
+  }, { passive: true });
+  board.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  board.addEventListener('touchend', e => {
+    if (!tracking) return; tracking = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    doMove(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  });
+  let mx = 0, my = 0, mDown = false;
+  board.addEventListener('pointerdown', e => { mx = e.clientX; my = e.clientY; mDown = true; });
+  board.addEventListener('pointerup', e => {
+    if (!mDown || e.pointerType === 'touch') return; mDown = false;
+    const dx = e.clientX - mx, dy = e.clientY - my;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    doMove(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  });
+  addEventListener('keydown', e => {
+    const map = { ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up', ArrowDown:'down' };
+    if (map[e.key] && $('scr-game').classList.contains('active')){ e.preventDefault(); doMove(map[e.key]); }
+  });
+  addEventListener('resize', () => { if (game) layoutBoard(); });
+})();
+
+/* ---------- wiring ---------- */
+$('btnContinue').addEventListener('click', () => {
+  if (save.current) startLevel(L.levelById(save.current.levelId), true);
+  else startLevel(L.levelById(save.unlockedLevel));
+});
+$('btnDaily').addEventListener('click', () => startLevel(L.dailyLevel(todayStr())));
+$('btnRestart').addEventListener('click', () => { if (game) startLevel(game.level); });
+$('btnHome2').addEventListener('click', () => { saveCurrent(); show('scr-home'); });
+$('btnPause').addEventListener('click', () => { saveCurrent(); openModal('modalPause'); });
+$('pauseResume').addEventListener('click', () => closeModal('modalPause'));
+$('pauseRestart').addEventListener('click', () => { closeModal('modalPause'); startLevel(game.level); });
+$('pauseHome').addEventListener('click', () => { closeModal('modalPause'); show('scr-home'); });
+$('resNext').addEventListener('click', () => {
+  closeModal('modalResult'); startLevel(L.levelById(game.level.id + 1)); });
+$('resRetry').addEventListener('click', () => { closeModal('modalResult'); startLevel(game.level); });
+$('resHome').addEventListener('click', () => { closeModal('modalResult'); show('scr-home'); });
+
+/* settings */
+function renderSettings(){
+  $('setMusic').value = Math.round(save.settings.music * 100);
+  $('setSfx').value = Math.round(save.settings.sfx * 100);
+  $('setVib').checked = save.settings.vibration;
+}
+$('setMusic').addEventListener('input', e => {
+  save.settings.music = e.target.value / 100; persist(); AudioSys.unlock(); AudioSys.applyVolumes(); });
+$('setSfx').addEventListener('input', e => {
+  save.settings.sfx = e.target.value / 100; persist(); AudioSys.unlock(); AudioSys.applyVolumes(); AudioSys.click(); });
+$('setVib').addEventListener('change', e => {
+  save.settings.vibration = e.target.checked; persist(); vibrate(30); });
+$('btnReset').addEventListener('click', () => {
+  if (!confirm('לאפס את כל ההתקדמות? אי אפשר לבטל.')) return;
+  save = L.defaultSave(); persist(); document.body.dataset.theme = save.theme;
+  renderSettings(); show('scr-home');
+});
+
+/* tutorial: 3 interactive steps */
+const TUT = [
+  ['ברוכים הבאים, שומרי הערפילית',
+   'הערפילית כבתה. המשימה שלכם: למזג כוכבים זהים לכוכבים גדולים יותר, עד שתיצרו את כוכב היעד של השלב.'],
+  ['החלקה ומיזוג',
+   'החליקו על הלוח לכל כיוון. כל הכוכבים זזים, ושני כוכבים זהים שנפגשים מתמזגים לכוכב אחד גדול יותר. שימו לב למספר המהלכים שנותרו.'],
+  ['פעימת אור',
+   'כל מיזוג ממלא את מד אנרגיית האור. כשהמד מלא, הקישו על כוכב לבחירתכם ופעימת אור תזיז אותו לתא פנוי סמוך — מהלך חכם שיכול להציל שלב.'],
+];
+let tutStep = 0;
+function showTutorial(){
+  tutStep = 0; renderTut(); openModal('modalTutorial');
+}
+function renderTut(){
+  $('tutTitle').textContent = TUT[tutStep][0];
+  $('tutText').textContent = TUT[tutStep][1];
+  $('tutNext').textContent = tutStep === TUT.length - 1 ? 'מתחילים לשחק' : 'הבא';
+}
+$('tutNext').addEventListener('click', () => {
+  AudioSys.click();
+  if (tutStep < TUT.length - 1){ tutStep++; renderTut(); }
+  else { closeModal('modalTutorial'); save.tutorialDone = true; persist();
+    if (!game) startLevel(L.levelById(save.unlockedLevel)); }
+});
+$('tutSkip').addEventListener('click', () => {
+  closeModal('modalTutorial'); save.tutorialDone = true; persist(); });
+$('btnTutorial').addEventListener('click', showTutorial);
+
+
+/* Android hardware back button */
+window.__nitzotzBack = function(){
+  const open = document.querySelector('.modal.open');
+  if (open){ open.classList.remove('open'); return true; }
+  if (!$('scr-home').classList.contains('active')){ saveCurrent(); show('scr-home'); return true; }
+  return false;
+};
+
+/* screenshot/demo hook: ?demo=game|levels|collection renders a rich state */
+(function demo(){
+  const q = new URLSearchParams(location.search).get('demo');
+  if (!q) return;
+  document.body.classList.add('demo');
+  save.tutorialDone = true; save.stardust = 240; save.bestTier = 7;
+  save.unlockedLevel = 6; save.stars = {1:3, 2:3, 3:2, 4:2, 5:1};
+  if (q === 'home'){ show('scr-home'); return; }
+  if (q === 'levels'){ show('scr-levels'); return; }
+  if (q === 'collection'){ show('scr-collection'); return; }
+  if (q === 'missions'){ bumpMission('merges', 18); bumpMission('games', 2); show('scr-missions'); return; }
+  startLevel(L.levelById(5));
+  const tiers = [3,2,1,0, 2,0,4,1, 1,0,3,2, 0,1,2,5];
+  game.tiles = [];
+  tiers.forEach((v,i) => { if (v > 0 && !game.level.blocked.includes(i))
+    game.tiles.push({ id: nextTileId++, tier: v, r: L.rowOf(i), c: L.colOf(i) }); });
+  game.score = 2480; game.movesUsed = 17; game.energy = 72;
+  renderGame(); setMsg('מזגו שני כוכבים זהים כדי למלא את מד האור');
+})();
+
+renderSettings();
+renderHome();
+if (!save.tutorialDone && !new URLSearchParams(location.search).get('demo'))
+  setTimeout(showTutorial, 500);
+</script>
+</body>
+</html>
