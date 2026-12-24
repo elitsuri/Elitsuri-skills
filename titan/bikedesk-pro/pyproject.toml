@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bikedesk-pro"
+version = "1.0.0"
+description = "Local-first bicycle repair shop management: customers with credit accounts, a bike registry (unique serial numbers, brand/model/type, frame size, declared value, condition, photo references), thirteen kinds of repair jobs (tune-up, brake service, drivetrain, wheel true/build, suspension service, e-bike diagnostics, custom build, safety check and more) on a guarded pipeline with estimate-approval and deposit gates and a QC gate that must pass fresh in the current epoch after rework, parts inventory with logged stock moves consumed all-or-nothing on jobs, flat and hourly labor catalog, mechanic assignments, shifts and hourly/piece/commission payroll with rate snapshots and no piece-plus-commission double-counting, gift cards with an exactly-once ledger, sequential VAT invoices and credit notes, retail sales with exact discounted-share returns, damage/loss claims capped by the frozen declared value, unclaimed-bike storage fees, warnings and disposal with write-off, service reminders, reports grouped by currency, CSV import/export and validated JSON backup with cross-table reconciliation. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - single-business use, see LICENSE" }
+authors = [{ name = "TITAN Software Labs" }]
+keywords = ["bicycle-repair", "bike-shop", "workshop", "local-first"]
+dependencies = []
+
+[project.scripts]
+bikedesk = "bikedesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,46 @@
+{
+  "settings": {"shop_name": "North Loop Cycle Workshop", "vat_bps": "2000"},
+  "customers": [
+    {"name": "Maya Chen", "phone": "555-0111", "email": "maya@example.com", "credit_limit_cents": 50000},
+    {"name": "Jonas Weber", "phone": "555-0122", "email": "jonas@example.com", "credit_limit_cents": 0},
+    {"name": "Priya Nair", "phone": "555-0133", "email": "priya@example.com", "credit_limit_cents": 100000}
+  ],
+  "staff": [
+    {"name": "Sam Ortiz", "role": "senior_mechanic", "email": "sam@example.com", "hourly_rate_cents": 3200, "piece_rate_cents": 2500, "commission_bps": 500, "certification": "Cytech Level 3", "certification_expires_on": "2027-06-30"},
+    {"name": "Lee Park", "role": "mechanic", "email": "lee@example.com", "hourly_rate_cents": 2600, "piece_rate_cents": 2000, "commission_bps": 400},
+    {"name": "Ana Ruiz", "role": "sales", "email": "ana@example.com", "hourly_rate_cents": 2000, "commission_bps": 300}
+  ],
+  "labor": [
+    {"code": "TUNE", "name": "Full tune-up", "job_kind": "tune_up", "pricing": "flat", "flat_cents": 8500, "default_minutes": 90},
+    {"code": "BRAKE", "name": "Brake service", "job_kind": "brake_service", "pricing": "flat", "flat_cents": 4500, "default_minutes": 45},
+    {"code": "DRIVE", "name": "Drivetrain service", "job_kind": "drivetrain", "pricing": "flat", "flat_cents": 6500, "default_minutes": 60},
+    {"code": "TRUE", "name": "Wheel true", "job_kind": "wheel_true", "pricing": "flat", "flat_cents": 3500, "default_minutes": 40},
+    {"code": "SUSP", "name": "Suspension service", "job_kind": "suspension_service", "pricing": "flat", "flat_cents": 12000, "default_minutes": 120},
+    {"code": "EBIKE-DIAG", "name": "E-bike diagnostics", "job_kind": "e_bike_diagnostics", "pricing": "hourly", "hourly_cents": 9000, "default_minutes": 60},
+    {"code": "SAFETY", "name": "Safety check", "job_kind": "safety_check", "pricing": "flat", "flat_cents": 2500, "default_minutes": 30},
+    {"code": "BUILD", "name": "Custom build", "job_kind": "custom_build", "pricing": "hourly", "hourly_cents": 8000, "default_minutes": 480}
+  ],
+  "parts": [
+    {"sku": "CHAIN-11S", "name": "11-speed chain", "category": "drivetrain", "stock": 24, "reorder_point": 6, "cost_cents": 1800, "price_cents": 3499, "supplier": "Cycle Supply Co"},
+    {"sku": "PAD-DISC", "name": "Disc brake pads (pair)", "category": "brake", "stock": 40, "reorder_point": 10, "cost_cents": 700, "price_cents": 1899, "supplier": "Cycle Supply Co"},
+    {"sku": "TUBE-700C", "name": "700c inner tube", "category": "tube", "stock": 60, "reorder_point": 15, "cost_cents": 300, "price_cents": 899},
+    {"sku": "TYRE-28", "name": "28mm road tyre", "category": "tyre", "stock": 12, "reorder_point": 4, "cost_cents": 2200, "price_cents": 4999},
+    {"sku": "CABLE-BRK", "name": "Brake cable kit", "category": "brake", "stock": 30, "reorder_point": 8, "cost_cents": 400, "price_cents": 1299},
+    {"sku": "HELMET-M", "name": "Helmet, medium", "category": "accessory", "stock": 9, "reorder_point": 3, "cost_cents": 3500, "price_cents": 7999}
+  ],
+  "bikes": [
+    {"customer_index": 0, "serial_number": "WTU123456A", "brand": "Trek", "model": "Domane AL 2", "bike_type": "road", "frame_size_cm_x10": 540, "wheel_size": "700c", "color": "blue", "model_year": 2023, "declared_value_cents": 120000, "condition_grade": "good"},
+    {"customer_index": 1, "serial_number": "SB987654B", "brand": "Specialized", "model": "Rockhopper", "bike_type": "mountain", "frame_size_cm_x10": 480, "wheel_size": "29in", "color": "black", "model_year": 2022, "declared_value_cents": 90000, "condition_grade": "fair"},
+    {"customer_index": 2, "serial_number": "EB555000C", "brand": "Cube", "model": "Kathmandu Hybrid", "bike_type": "e_bike", "frame_size_cm_x10": 500, "wheel_size": "700c", "color": "grey", "model_year": 2024, "declared_value_cents": 280000, "condition_grade": "excellent"}
+  ],
+  "jobs": [
+    {"customer_index": 0, "bike_index": 0, "kind": "tune_up", "lines": [{"service_code": "TUNE", "quantity": 1}]},
+    {"customer_index": 1, "bike_index": 1, "kind": "brake_service", "lines": [{"service_code": "BRAKE", "quantity": 1}]},
+    {"customer_index": 2, "bike_index": 2, "kind": "e_bike_diagnostics", "lines": [{"service_code": "EBIKE-DIAG", "quantity": 1, "minutes": 45}]}
+  ],
+  "gift_cards": [{"amount_cents": 10000, "notes": "Demo gift card"}],
+  "expenses": [
+    {"category": "parts", "description": "Chain and pad restock", "amount_cents": 42000},
+    {"category": "utilities", "description": "Workshop electricity", "amount_cents": 13500}
+  ]
+}
