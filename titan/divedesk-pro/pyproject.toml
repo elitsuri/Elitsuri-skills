@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "divedesk-pro"
+version = "1.0.0"
+description = "Local-first scuba diving shop management: certification-aware equipment rental (BCDs, regulators, wetsuits, fins, masks, dive computers, weights, tanks with permanent tags and serials), tank fills with air/nitrox/trimix analysis logs and VIP/hydro expiry gates, a regulator/BCD service workshop with a QC pressure-test gate, Open Water to Divemaster courses with medical/prerequisite gates and certification issuance, guided dives and boat trips with capacity and manifests, retail POS with tender-exact returns, gift cards, sequential VAT invoices, reports, CSV import/export and checksummed JSON backup/restore. Python standard library only, single SQLite file."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "DiveDesk Pro contributors" }]
+keywords = ["scuba-diving", "dive-shop", "rental-shop", "local-first"]
+dependencies = []
+
+[project.scripts]
+divedesk = "divedesk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
